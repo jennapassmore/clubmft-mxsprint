@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CLUB MFT App Wireframe v2</title>
+<style>
+:root{--ink:#1e1b18;--cream:#f9f5f2;--blush:#f2e4e4;--pink:#dc3fa0;--red:#e5103b;--plum:#4a1f2d;--line:#e9dfda;--mute:#756b66}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:14px/1.5 Poppins,system-ui,sans-serif;background:var(--blush);color:var(--ink);min-height:100vh;display:grid;place-items:center}
+h1,h2,h3,.logo{font-family:'Titan One',system-ui,sans-serif;font-weight:400;line-height:1.2}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;text-align:inherit}
+.phone{width:390px;height:min(800px,calc(100vh - 56px));border:9px solid var(--ink);border-radius:48px;overflow:hidden;background:var(--cream);display:flex;flex-direction:column}
+.screen{flex:1;overflow-y:auto;padding:22px 16px;display:flex;flex-direction:column;gap:14px}
+.screen>*{flex:none}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);background:#fff;padding:6px 0 12px;font-size:11px}
+.tabs a{text-align:center;text-decoration:none;color:var(--mute)}
+.tabs a.on{color:var(--red);font-weight:700}
+.tabs i{display:block;font-style:normal;font-size:20px}
+.row{display:flex;gap:10px;align-items:center}
+.grow{flex:1;min-width:0}
+.av{width:36px;height:36px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;display:block;width:100%}
+.tag{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
+.small{font-size:12px;color:var(--mute)}
+.media{display:flex;flex-direction:column;justify-content:flex-end;min-height:160px;border-radius:18px;padding:16px;color:#fff;text-decoration:none;width:100%;background:radial-gradient(circle at 80% 15%,#dc3fa0aa,transparent 55%),linear-gradient(140deg,#4a1f2d,#a8213f)}
+.moods{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.moods button{background:#fff;border:2px solid var(--line);border-radius:14px;padding:8px 2px;font-size:11px;text-align:center}
+.moods i{display:block;font-style:normal;font-size:22px}
+.moods button[aria-pressed=true]{border-color:var(--red);background:var(--blush)}
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{border-radius:18px;padding:14px;min-height:105px;display:flex;flex-direction:column;justify-content:space-between;background:var(--blush);text-decoration:none}
+.tile.dark{background:var(--ink);color:#fff}.tile.hot{background:var(--pink);color:#fff}.tile.white{background:#fff;border:1px solid var(--line)}
+.btn{display:inline-block;background:var(--red);color:#fff;border-radius:99px;padding:9px 20px;font-weight:600;text-decoration:none;text-align:center}
+.btn.alt{background:var(--blush);color:var(--ink)}
+.btn[aria-pressed=true]{background:var(--ink);color:#fff}
+.bubble{background:#fff;border-radius:16px;padding:10px 14px;max-width:85%;align-self:flex-start}
+.bubble.me{background:var(--plum);color:#fff;align-self:flex-end}
+.bubble b{display:block;font-size:12px}
+.compose{display:flex;gap:8px;margin-top:auto}
+.compose input{flex:1;min-width:0;border:1px solid var(--line);border-radius:99px;padding:9px 16px;background:#fff}
+.player{background:var(--plum);color:#fff;justify-content:center;align-items:center;text-align:center;border-radius:22px;padding:28px 18px;display:flex;flex-direction:column;gap:18px}
+.orb{width:130px;height:130px;border-radius:50%;background:var(--pink);opacity:.85}
+.playing .orb{animation:breathe 10s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(.7)}40%{transform:scale(1.08)}}
+.note{font-size:11px;color:var(--mute);text-align:center;padding-top:6px}
+@media(prefers-reduced-motion:reduce){.playing .orb{animation:none}}
+@media(max-width:500px){.phone{width:100%;height:100dvh;border:0;border-radius:0}.note{display:none}body{display:block}}
+
+/* low-fidelity wireframe overrides */
+:root{--ink:#222;--cream:#fff;--blush:#eee;--pink:#888;--red:#333;--plum:#444;--line:#bbb;--mute:#666}
+body,h1,h2,h3,.logo,button,input{font-family:Arial,Helvetica,sans-serif}
+h1,h2,h3,.logo{font-weight:700}
+.card,.media,.btn,.tile,.hero,.field,.av,.moods button,.chips button,.react button,.nav a,.bubble,.player,.compose input,.orb{box-shadow:none}
+.card,.tile,.nav a,.moods button,.bubble{border-radius:6px!important}
+.media,.hero,.player,.app,.tile.dark,.tile.hot{background:#eee!important;color:#222!important;border:1px solid #bbb;border-radius:6px}
+.app .small,.hero .tag,.app .tag,.tile .small,.tile span{color:#555!important}
+.orb{background:#bbb}
+.moods i,.tabs i{width:20px;height:20px;margin:0 auto 4px;border:1.5px solid currentColor;border-radius:4px}
+body{display:flex;flex-direction:column;height:100vh;height:100dvh;min-height:0}
+.topbar{width:100%;flex:none;background:#222;color:#fff}
+.topbar summary{cursor:pointer;padding:8px 16px;font-size:12px}
+.topbar nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0 16px 10px}
+.topbar span{font-size:12px;color:#ccc}
+.topbar button{border:1px solid #777;border-radius:99px;padding:4px 12px}
+.topbar button[aria-pressed=true]{background:#fff;color:#222;font-weight:700}
+.stage{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 0}
+.stage .phone{flex:1;min-height:0;height:auto;max-height:800px}
+@media(max-width:500px){.stage{padding:0;align-items:stretch}.stage .phone{width:100%;height:auto;max-height:none}}
+.card.row{display:flex}
+.strandbtn{background:#fff;border:1.5px solid #222;border-radius:12px;padding:12px 14px;box-shadow:0 3px 0 #222;text-decoration:none}
+.strandbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #222;background:#eee}
+.v2{} body.hl .v2{outline:2px dashed #d33;outline-offset:2px}
+.chiprow{display:flex;gap:6px;flex-wrap:wrap}.chiprow a{border:1px solid var(--line);border-radius:99px;padding:5px 12px;text-decoration:none;font-size:12px;background:#fff}
+.pinned{margin:0;border-left:4px solid var(--red);background:var(--blush);padding:8px 10px;font-size:12px;border-radius:4px}
+#lvl{-webkit-appearance:none;appearance:none;width:100%;height:16px;border-radius:99px;border:1.5px solid #222;outline:none;cursor:pointer;margin:10px 0 4px;background:linear-gradient(to right,#222 var(--p,44%),#e4e4e4 var(--p,44%))}
+#lvl::-webkit-slider-thumb{-webkit-appearance:none;width:38px;height:38px;border-radius:50%;background:#fff;border:4px solid #222;cursor:grab}
+#lvl::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:#fff;border:4px solid #222;cursor:grab}
+#lvl:active::-webkit-slider-thumb{cursor:grabbing}
+.ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);padding:0 4px}
+</style>
+</head>
+<body>
+<details class="topbar" open>
+  <summary>Mockup controls · v2</summary>
+  <nav id="hlbar"><span>Changes from v1</span><button type="button" id="hl" aria-pressed="false">Outline what's new</button></nav>
+  <nav id="visit" aria-label="Preview Today as"><span>Preview Today as</span><button type="button" aria-pressed="false">First visit</button><button type="button" aria-pressed="true">Regular</button><button type="button" aria-pressed="false">Returning</button></nav>
+</details>
+<div class="stage">
+  <div class="phone">
+    <main class="screen" id="screen"></main>
+    <nav class="tabs" id="tabs"></nav>
+  </div>
+  <p class="note">Companion app concept · names and posts are made up · <a href="club-mft-site-lofi-v2.html">back to the site</a></p>
+</div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const tabs=[['today','','Today'],['listen','','Practice'],['chat','','Connect'],['live','','Gather'],['reset','','Reset']];
+const moods={boil:['','Boiling over','Rage · Cold Reset','Anger Shift'],flood:['','Flooded','Dread · The 4-6 Breath','Anxiety Shift'],fray:['','Frayed','Touched out · Palm Press','Calm TF Down'],sim:['','Simmering','Guilt · Check the Facts','Confidence Boost']};
+const skills={boil:['Rage · Cold Reset'],flood:['Tears · 5-4-3-2-1','Dread · The 4-6 Breath','Overstimulated · Go Dark & Sigh'],fray:['Touched out · Palm Press','Mental load · Brain Dump','Wired · Squeeze & Release'],sim:['Guilt · Check the Facts']};
+let mood='sim', skill=moods.sim[2];
+const msgs=[['Elizabeth',"Week 1 is open: Arrive. Today's practice is Get Grounded with MB."],['Sample Member','Did it in my parked car. Highly recommend the parked car.'],['Another Sample','Anyone have ten minutes after bedtime tonight?']];
+const bar=t=>`<div class="row"><h2 class="grow">${t}</h2><a class="av" href="#me" aria-label="My profile">J</a></div>`;
+const crisis=`<p class="small">Not for emergencies. In crisis, call or text <a href="tel:988">988</a> or call <a href="tel:911">911</a>. Maternal Mental Health Hotline: <a href="tel:18338526262">1-833-TLC-MAMA</a>.</p>`;
+
+let visit='Regular';
+const done=new Set();
+const steps=[['form','Fill out your welcome form','About 3 minutes','welcome'],['practice','Try one practice',"\"You're In\" · about 4 min",'strand-start'],['hi','Say hi','Opens the club chat','chat']];
+const toRegular=label=>`<button class="btn alt" data-visit="Regular">${label}</button>`;
+const firstVisit=()=>bar("You're in,<br>Jenna.")+`<p>Three small things, in any order. There's no wrong way to do this.</p><p class="small" aria-live="polite">${done.size} of 3 done</p>`+
+ steps.map(([id,t,sub,go],i)=>`<button class="card row" data-step="${id}" data-go="${go}"><span class="av">${done.has(id)?'✓':i+1}</span><span class="grow"><b>${t}</b><br><span class="small">${done.has(id)?'Done':sub}</span></span></button>`).join('')+toRegular('Skip for now');
+const returning=()=>bar('Welcome back.<br>No catching up needed.')+`<p>Here's one thing, if you want it.</p>
+ <a class="media" href="#player" data-skill="Overstimulated · Go Dark &amp; Sigh"><span>One thing to try · 2–3 min</span><h2>▶ Overstimulated · Go Dark &amp; Sigh</h2><span>It works at almost any intensity.</span></a>
+ <a class="card" href="#live" style="text-decoration:none"><b>Or just come say hi</b><br><span class="small">Club Night, Wednesday 7:30pm MT. Cameras optional.</span></a>`+toRegular('Show me today');
+
+
+const strandsList=[['start','Start Here'],['move','Move'],['feel','Feel'],['play','Play'],['learn','Learn'],['together','Together']];
+const strandData={start:['Start Here',["You're In: How to Use CLUB MFT","Meet the CLUB MFT Faculty","Reset Button 101"]],move:['Move',['Recess with Shelby','Get Grounded with MB','The Drop with NRG · Learn It','The Drop with NRG · Dance It']],feel:['Feel',['Monthly Teaching · Rooting','Your First Exhale with Elizabeth']],play:['Play',[]],learn:['Learn',['My Smart Friend: Ann Odom']],together:['Together',[]]};
+const back=(r,l)=>`<a href="#${r}">← ${l}</a>`;
+const stub=(back_,title,sub)=>back(back_[0],back_[1])+bar(title)+`<p class="small">${sub}</p>`;
+const dayList=[['Mon','My Smart Friend replay'],['Tue','Mood playlist: Confidence Boost'],['Wed','Club Night, 7:30pm MT'],['Thu','Get Grounded with MB'],['Fri','The Drop with NRG'],['Sat','Mood playlist: Mood Boost'],['Sun',"Feelin' Journal, page 1"]];
+const extra={
+ week:()=>back('today','Today')+bar("Hey Jenna, here's your week.")+`<p class="small">Week 1 · Arrive. Take what fits today. New practices open every Sunday and wait in your replay library, so there's nothing to catch up on.</p><div class="card"><span class="tag">${dayIdx===3?'Today · ':''}${dayList[dayIdx][0]}</span><h3 style="margin:6px 0">${dayList[dayIdx][1]}</h3><div class="row" style="justify-content:space-between;margin-top:8px"><button type="button" class="btn alt" data-day="-1" aria-label="Previous day">‹</button><div class="row" style="gap:3px">${dayList.map(([d],i)=>`<button type="button" data-day-go="${i}" aria-label="${d}" style="width:9px;height:9px;border-radius:50%;border:1.5px solid #222;background:${i===dayIdx?'#222':'#fff'};padding:0"></button>`).join('')}</div><button type="button" class="btn alt" data-day="1" aria-label="Next day">›</button></div></div>`,
+ allclasses:()=>back('listen','Practice')+bar('All classes')+`<p class="small">Every practice in one place. No streaks, no catching up.</p>`+[['Start here',"You're In: How to Use CLUB MFT"],['Start here','Meet the Faculty'],['Start here','Reset Button 101'],['Move','Recess with Shelby'],['Move','Get Grounded with MB'],['Move','The Drop with NRG'],['Feel','Monthly Teaching · Rooting'],['Feel','Your First Exhale'],['Learn','My Smart Friend: Ann Odom'],['Reset','Rage · Cold Reset'],['Reset','Guilt · Check the Facts']].map(([a,b])=>`<a class="card row" href="#practice" style="text-decoration:none"><span class="grow"><span class="tag">${a}</span><b>${b}</b></span><span class="btn alt">▶</span></a>`).join(''),
+ resources:()=>back('listen','Practice')+bar('Resources')+['Your Rooting kit','The Feelin\' Journal','Conversation Cards','The Rooting card','Past months'].map(t=>`<div class="card row"><b class="grow">${t}</b><button class="btn alt">Open</button></div>`).join(''),
+ groups:()=>back('chat','Connect')+bar('Groups')+['10 Minutes Today','Pregnancy','Postpartum','Toddler Years','Big Kids','Teens & Grown Kids','Denver & Front Range','SF Bay Area','Find Your Local MFTs'].map(t=>`<div class="card row"><b class="grow">${t}</b><button class="btn alt" aria-pressed="false">Join</button></div>`).join(''),
+ members:()=>back('chat','Connect')+bar('Members')+['Sample Member','Another Sample','Third Sample','Fourth Sample'].map(n=>`<div class="card row"><span class="av">${n[0]}</span><b class="grow">${n}</b><button class="btn alt">Message</button></div>`).join(''),
+ activity:()=>back('chat','Connect')+bar('Activity')+`<div class="card"><b>Sample Member</b><p class="small">Hid in the pantry and did the 4-6 breath. Counting it.</p></div><div class="card"><b>Another Sample</b><p class="small">Walk around the lake Saturday morning?</p></div>`,
+ help:()=>back('chat','Connect')+bar('Chat & video 101')+`<div class="card"><b>How chat works</b><p class="small">Join a group, say what you need, add a content note before heavy topics.</p></div><div class="card"><b>How video calls work</b><p class="small">Cameras optional. Join on mute, no passcode.</p></div>`,
+ calendar:()=>back('live','Gather')+bar('Calendar')+`<div class="row" style="flex-wrap:wrap">${['Calendar','List'].map(m=>`<button type="button" class="btn ${calMode===m?'':'alt'}" data-calmode="${m}" style="padding:5px 14px">${m}</button>`).join('')}</div><div class="chiprow">${['All','Members only','Public'].map(m=>`<button type="button" data-calfilter="${m}" style="border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:12px;background:${calFilter===m?'#222':'#fff'};color:${calFilter===m?'#fff':'#222'}">${m}</button>`).join('')}</div>`+(calMode==='Calendar'?calView():[['Members only','Club Night'],['Members only','My Smart Friend: Ann Odom'],['Members only','Monthly Breakdown'],['Members only','Launch Party'],['Public','The Mom Dance Party']].filter(([a])=>calFilter==='All'||a===calFilter).map(([a,b])=>`<div class="card"><span class="tag">${a}</span><b>${b}</b></div>`).join('')),
+ tour:()=>back('live','Gather')+bar('Tour dates')+['Ohio','Boston · June 2027','Boston · September 2027','Boston · November 2027'].map(t=>`<div class="card row"><b class="grow">${t}</b><button class="btn alt">Tickets</button></div>`).join(''),
+ welcome:()=>back('me','Me')+bar('Welcome form')+['The basics','Your season of life',"What you're craving",'How you like to show up','Community and connection','Care note and agreement'].map((t,i)=>`<div class="card"><span class="tag">Section ${i+1} of 6</span><b>${t}</b></div>`).join(''),
+ prof:()=>stub(['me','Me'],'My profile','Activity, profile, notifications, messages, groups and settings.'),
+ acct:()=>stub(['me','Me'],'Account & subscription','Subscription, payment methods and orders.')+['Membership Agreement','Community Guidelines','Beta Terms','Accessibility & Privacy'].map(t=>`<a class="card row" href="#legalp" style="text-decoration:none"><b class="grow">${t}</b>→</a>`).join(''),
+ legalp:()=>stub(['acct','Account'],'Legal','Placeholder. The real text lives on the live site.'),
+ savedp:()=>stub(['me','Me'],'Saved','Nothing saved yet.'),
+ perksp:()=>stub(['me','Me'],'Perks','Club perks, faculty offers and brand partner offers.'),
+ fbk:()=>stub(['me','Me'],'Feedback','Anytime, a mid-month check-in and an end-of-month survey.')
+};
+let calFilter='All',resetLvl=null,dayIdx=3,calMode='Calendar',calM={y:2026,m:11};
+const levels=[[9,'Boiling over',"Okay. Hands off the lid.",['Rage · Cold Reset']],[7,'Flooded',"Big wave. You don't have to ride it alone.",['Tears · 5-4-3-2-1','Dread · The 4-6 Breath','Overstimulated · Go Dark & Sigh']],[5,'Frayed','Running on fumes and loose wires.',['Touched out · Palm Press','Mental load · Brain Dump','Wired · Squeeze & Release']],[3,'Simmering',"Not a crisis, but it's definitely there.",['Guilt · Check the Facts']],[1,'Pretty steady','Nice. Keep it that way.',[]]];
+const resetResult=()=>{if(!resetLvl)return `<div class="card"><p class="small" style="text-align:center">Drag the slider and we'll hand you something to try.</p></div>`;const [,name,line,sk]=levels.find(([m])=>resetLvl>=m);return `<div class="card"><span class="tag">${resetLvl} out of 10 · ${name}</span><h3>${line}</h3>${sk.length?sk.map(x=>`<a class="card row" href="#player" data-skill="${x}" style="text-decoration:none;margin-top:8px"><span class="grow"><b>${x}</b><br><span class="small">2–3 min</span></span><span class="btn alt">▶</span></a>`).join(''):`<p class="small" style="margin-top:8px">Nothing to reset. Put the Soundtrack on, or come say hi at Club Night.</p>`}</div>`;};
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const calEv=(y,m,d)=>{const o=[];if(calFilter==='Public')return o;if(new Date(y,m,d).getDay()===3)o.push('Club Night · 7:30');if(y===2026&&m===11&&d===14)o.push('Smart Friend · 10am');if(y===2026&&m===11&&d===30)o.push('Monthly Breakdown');if(y===2027&&m===0&&d===14)o.push('Launch Party · Denver');return o;};
+const calView=()=>{const {y,m}=calM,first=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate(),cells=[];for(let i=0;i<first;i++)cells.push('<div></div>');
+ for(let d=1;d<=n;d++){const e=calEv(y,m,d);cells.push(`<div style="min-height:34px;border:1px solid var(--line);background:#fff;font-size:11px;padding:2px 3px;text-align:center">${d}${e.length?`<div style="margin:3px auto 0;width:6px;height:6px;border-radius:50%;background:#222"></div>`:''}</div>`);}
+ const evs=[];for(let d=1;d<=n;d++)calEv(y,m,d).forEach(t=>evs.push([MON[m].slice(0,3)+' '+d,t]));
+ return `<div class="row" style="justify-content:space-between"><button type="button" class="btn alt" data-month="-1" aria-label="Previous month">‹</button><b>${MON[m]} ${y}</b><button type="button" class="btn alt" data-month="1" aria-label="Next month">›</button></div><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:2px;font-size:10px;text-align:center">${['S','M','T','W','T','F','S'].map(x=>`<b>${x}</b>`).join('')}${cells.join('')}</div>${evs.map(([a,b])=>`<div class="card row"><b style="width:56px">${a}</b><span class="grow">${b}</span></div>`).join('')}`;};
+const dayCarousel=()=>`<div class="card" style="min-height:300px;display:flex;flex-direction:column;justify-content:space-between"><span class="tag">This week · ${dayIdx===3?'Today · ':''}${dayList[dayIdx][0]}</span><div class="row" style="justify-content:space-between;gap:6px"><button type="button" class="btn alt" data-day="-1" aria-label="Previous day">‹</button><div class="grow" style="text-align:center"><div class="media" style="min-height:110px;margin-bottom:12px;justify-content:center;align-items:center;padding:8px">▶</div><h2 style="margin:0 0 10px">${dayList[dayIdx][1]}</h2><a class="btn" href="#practice">Open</a></div><button type="button" class="btn alt" data-day="1" aria-label="Next day">›</button></div><div class="row" style="justify-content:center;gap:5px">${dayList.map(([d],i)=>`<button type="button" data-day-go="${i}" aria-label="${d}" style="width:10px;height:10px;border-radius:50%;border:1.5px solid #222;background:${i===dayIdx?'#222':'#fff'};padding:0"></button>`).join('')}</div></div>`;
+const views={
+today:()=>{if(visit==='First visit') return firstVisit(); if(visit==='Returning') return returning();const [,,s,l]=moods[mood];return `<span class="tag">Week 3 · Dec 14–20</span>`+bar("Jenna, find your feet")+dayCarousel()+`<p class="small">Take what fits today. New practices open every Sunday, and everything waits in your replay library, so there's nothing to catch up on.</p>`+`<div class="card"><div class="row"><span class="av">E</span><div><b>Elizabeth + Sarah</b><div class="small">Pinned · A note · Beta welcome</div></div></div><p style="margin-top:8px">Use the club as much or as little as feels doable, then tell us what's working and what isn't.</p><div class="row" style="margin-top:8px"><button class="btn alt" aria-pressed="false">Rock on</button><a class="btn alt" href="#fbk">Share feedback</a></div></div>
+ <div class="card v2"><span class="tag">This month · Rooted</span><h2 style="margin:6px 0 2px">Rooted</h2><p class="small">Slow practices that root you into your body.</p><a class="btn" href="#strand-feel" style="display:block;margin:12px 0">▶ Watch Elizabeth's teaching</a><div class="row small" style="justify-content:space-between"><b>Your Rooting kit</b><a href="#resources" style="text-decoration:underline">See all →</a></div><div style="display:flex;gap:8px;overflow-x:auto;margin-top:8px;padding-bottom:4px">${[['resources',"Feelin' Journal"],['listen','Soundtrack'],['resources','Conversation Cards'],['resources','Rooting card']].map(([g,t])=>`<a href="#${g}" style="flex:none;width:96px;text-decoration:none;text-align:center"><div class="media" style="min-height:64px;margin-bottom:4px;padding:0"></div><span class="small">${t}</span></a>`).join('')}</div></div>
+ <div class="card v2"><span class="tag">Your community</span><div class="row" style="margin:6px 0"><div class="row" style="gap:0">${['S','A','T','M'].map((c,i)=>`<span class="av" style="margin-left:${i?-8:0}px;border:2px solid #fff;width:30px;height:30px">${c}</span>`).join('')}</div><b>12 moms around today</b></div><p class="small">"Walk around the lake Saturday morning? Strollers and bad moods welcome." · Denver &amp; Front Range</p><div class="row"><button class="btn alt" aria-pressed="false">10 Minutes Today · I'm in</button></div><a class="small" href="#activity" style="text-decoration:underline">See what everyone's saying →</a></div>`},
+reset:()=>bar('Reset')+`<h3>How hot is it in there?</h3><p class="small">Drag to where you are right now.</p>`+crisis+`<div class="card"><div class="row" style="justify-content:space-between"><span class="small">Pretty steady</span><b id="lvlnum" style="font-size:36px;line-height:1">${resetLvl||'–'}</b><span class="small">Boiling over</span></div><input type="range" id="lvl" min="1" max="10" step="1" value="${resetLvl||5}" style="--p:${resetLvl?(resetLvl-1)/9*100:44}%" aria-label="How intense is it right now, 1 to 10"><div class="ticks">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<span>${n}</span>`).join('')}</div></div><div id="resetres">`+resetResult()+`</div>`,
+player:()=>`<a href="#reset">← Back</a><div class="player" id="player"><div class="orb"></div><h2>${skill}</h2><p>Audio from Elizabeth would play here.</p><button class="btn" id="play">▶ Start</button></div>${crisis}`,
+practice:()=>`<a href="#listen">← Practice</a><div class="media" style="min-height:230px"><h2>▶ Get Grounded with MB</h2><span>Week 1: Arrive</span></div><p>Thursday's Move practice.</p><button class="btn" aria-pressed="false">I did it</button>`,
+live:()=>bar('Gather')+`<a class="card v2" href="#calendar" style="text-decoration:none"><span class="tag">Members only + public</span><b>Events calendar →</b></a>`+[['Wednesdays · 7:30pm MT','Club Night'],['Mon Dec 14 · 10am MT','My Smart Friend: Ann Odom'],['Wed Dec 30','Monthly Breakdown'],['Thu Jan 14 · Denver','Launch Party']].map(([a,b])=>`<div class="card row"><div class="grow"><span class="tag">${a}</span><b>${b}</b></div><button class="btn alt" aria-pressed="false" aria-label="Remind me about ${b}">Remind</button></div>`).join('')+`<a class="card v2" href="#tour" style="text-decoration:none"><span class="tag">Public</span><b>Mom Dance Party tour dates →</b></a>`,
+root:()=>`<a href="#today">← Today</a>`+bar('One small root')+`<p>What's one small way to choose yourself today? Pick one.</p>`+['Drink water sitting down','Step outside for one breath','Text a friend back','Put one song on, loud'].map(r=>`<button class="card" data-root aria-pressed="false">${r}</button>`).join('')+`<p class="small">No streaks. No catching up.</p>`,
+chat:()=>bar('Connect')+`<div class="chiprow v2"><a href="#groups">Groups</a><a href="#members">Members</a><a href="#activity">Activity</a><a href="#help">Chat &amp; video 101</a></div><h3>CLUB MFT Chat</h3><p class="small">What's said here stays here.</p><div class="pinned"><b>Pinned:</b> In crisis, call or text <a href="tel:988">988</a> or call 911. Maternal Mental Health Hotline: <a href="tel:18338526262">1-833-TLC-MAMA</a>.</div>${msgs.map(([w])=>`<div class="bubble${w==='Jenna'?' me':''}"><b>${w}</b><span class="msg"></span></div>`).join('')}<form class="compose"><input placeholder="Say what you need…" aria-label="Message"><button class="btn">Send</button></form>`,
+listen:()=>bar('Practice')+`<div class="v2" style="display:flex;flex-direction:column;gap:10px"><span class="tag">Five strands, one whole you</span>${[['move','Move','Out of your head, into your body.'],['feel','Feel','Use your feelings as fuel.'],['play','Play','Joy with no agenda.'],['learn','Learn','Without the 3am Google rabbit hole.'],['together','Together',"Let's get weird together."]].map(([k,n,b])=>`<a class="row strandbtn" href="#strand-${k}"><span class="grow"><b>${n}</b><br><span class="small">${b}</span></span><b>→</b></a>`).join('')}<a class="small" href="#strand-start" style="text-decoration:underline;display:block;margin-top:10px">New here? Open your guidebook →</a></div><a class="card v2" href="#allclasses" style="text-decoration:none"><span class="tag">Every practice</span><b>All classes →</b></a><a class="card v2" href="#resources" style="text-decoration:none"><span class="tag">This month</span><b>Resources · journal, cards, kit</b></a><div class="card v2"><span class="tag">Recently added</span>${[['Learn','My Smart Friend: Gravitational Security'],['Move','The Drop with NRG · Learn It'],['Move','Recess with Shelby'],['Reset','Guilt · Check the Facts']].map(([a,b])=>`<div class="small" style="margin-top:6px"><b>${a}</b> · ${b}</div>`).join('')}</div><a class="card" href="#practice" style="text-decoration:none"><span class="tag">Today's class · Move</span><b>▶ Get Grounded with MB</b></a><h3>Soundtrack</h3><div class="media"><span>December</span><h2>Rooting</h2></div>`+[...Object.values(moods).map(([,n,,l])=>[n,l]),['Heavy','Mood Boost'],['In-between','Vibin'],['Wednesdays','Mom Rage Jam mix']].map(([n,l])=>`<div class="card row"><div class="grow"><span class="tag">${n}</span><b>${l}</b></div><button class="btn alt" aria-pressed="false" aria-label="Play ${l}">▶</button></div>`).join(''),
+me:()=>bar('Me')+`<div class="card v2"><a class="row" href="#prof" style="text-decoration:none"><b class="grow">My profile</b>→</a><a class="row" href="#acct" style="text-decoration:none"><b class="grow">Account &amp; subscription</b>→</a><a class="row" href="#savedp" style="text-decoration:none"><b class="grow">Saved</b>→</a><a class="row" href="#perksp" style="text-decoration:none"><b class="grow">Perks</b>→</a><a class="row" href="#welcome" style="text-decoration:none"><b class="grow">Welcome form</b>→</a><a class="row" href="#fbk" style="text-decoration:none"><b class="grow">Feedback</b>→</a></div><div class="card"><span class="tag">This month's card</span><h3>The Rooting card</h3><button class="btn alt">Set as wallpaper</button></div><div class="card"><span class="tag">Journal</span><h3>This week's prompt</h3><p class="small">Opens the Feelin' Journal.</p></div><div class="card"><span class="tag">Notifications</span><label class="row"><span class="grow">Club Night reminder</span><input type="checkbox" checked></label><label class="row"><span class="grow">Sunday: new practices</span><input type="checkbox" checked></label><label class="row"><span class="grow">10 Minutes Today pings</span><input type="checkbox"></label></div><div class="card"><b>On the website</b><p class="small">Full library, perks, group browsing, account and billing.</p><a class="btn" href="club-mft-site-lofi-v2.html">Open the site</a></div>`
+};
+for(const k in strandData){views['strand-'+k]=()=>{const [n,ls]=strandData[k];return back('listen','Practice')+bar(n)+(ls.length?ls.map(t=>`<a class="card" href="#practice" style="text-decoration:none"><b>▶ ${t}</b></a>`).join(''):`<p class="small">Coming soon. New practices open every Sunday.</p>`);};}
+Object.assign(views,extra);
+const parent={player:'reset',practice:'listen',root:'today',week:'today',allclasses:'listen',resources:'listen',groups:'chat',members:'chat',activity:'chat',help:'chat',calendar:'live',tour:'live',welcome:'today',prof:'today',acct:'today',savedp:'today',perksp:'today',fbk:'today',legalp:'today'};
+for(const k in strandData) parent['strand-'+k]='listen';
+function render(){
+  const id=views[route]?route:'today';
+  $('#screen').innerHTML=views[id]();
+  $$('#visit button').forEach(x=>x.setAttribute('aria-pressed',x.textContent===visit));
+  $$('.msg').forEach((m,i)=>m.textContent=msgs[i][1]);
+  $('#tabs').innerHTML=tabs.map(([t,i,l])=>`<a href="#${t}" class="${t===(parent[id]||id)?'on':''}"><i>${i}</i>${l}</a>`).join('');
+  $('#screen').scrollTop=id==='chat'?1e6:0;
+}
+let route=location.hash.slice(1);
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]'); if(!a) return;
+  e.preventDefault();
+  route=a.getAttribute('href').slice(1);
+  if(location.protocol==='data:') render(); else location.hash=route;
+});
+$('#hl').onclick=e=>{const b=e.currentTarget,on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);document.body.classList.toggle('hl',on);};
+$$('#visit button').forEach(b=>b.onclick=()=>{visit=b.textContent;route='today';if(location.protocol!=='data:') location.hash=route;render();});
+addEventListener('hashchange',()=>{route=location.hash.slice(1);render();});render();
+
+$('#screen').addEventListener('click',e=>{
+  const link=e.target.closest('[data-skill]'); if(link) skill=link.dataset.skill;
+  const b=e.target.closest('button'); if(!b) return;
+  if(b.dataset.calfilter){calFilter=b.dataset.calfilter;render();return;}
+  if(b.dataset.calmode){calMode=b.dataset.calmode;render();return;}
+  if(b.dataset.lvl){resetLvl=+b.dataset.lvl;render();return;}
+  if(b.dataset.day||b.dataset.dayGo){dayIdx=b.dataset.dayGo!==undefined?+b.dataset.dayGo:(dayIdx+ +b.dataset.day+7)%7;render();return;}
+  if(b.dataset.month){calM={y:calM.y+Math.floor((calM.m+ +b.dataset.month)/12),m:(calM.m+ +b.dataset.month+12)%12};render();return;}
+  if(b.dataset.visit){visit=b.dataset.visit;render();}
+  else if(b.dataset.step){done.add(b.dataset.step);route=b.dataset.go;if(location.protocol!=='data:') location.hash=route;render();}
+  else if(b.id==='hl'){const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);document.body.classList.toggle('hl',on);}
+  else if(b.dataset.mood){mood=b.dataset.mood;render();}
+  else if(b.id==='play'){const on=$('#player').classList.toggle('playing');b.textContent=on?'❚❚ Pause':'▶ Start';}
+  else if(b.hasAttribute('data-root')){$$('[data-root]').forEach(x=>{x.setAttribute('aria-pressed',x===b);x.style.background=x===b?'var(--blush)':'';});}
+  else if(b.hasAttribute('aria-pressed')) b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');
+});
+$('#screen').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=e.target.querySelector('input').value.trim(); if(!v) return;
+  msgs.push(['Jenna',v]);render();
+});
+document.addEventListener('input',e=>{if(e.target.id!=='lvl')return;resetLvl=+e.target.value;e.target.style.setProperty('--p',(resetLvl-1)/9*100+'%');document.getElementById('lvlnum').textContent=resetLvl;document.getElementById('resetres').innerHTML=resetResult();});
+</script>
+</body>
+</html>

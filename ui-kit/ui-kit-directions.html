@@ -1,0 +1,959 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Club MFT · UI Kit Directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=DM+Sans:wght@400;500;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:ital,wght@0,400;0,500;0,700;1,500&family=Red+Hat+Display:ital,wght@0,400;0,500;0,700;0,800;1,500&family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600;700&family=Gabarito:wght@400;500;600;700;800&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets.css"><!-- Caprasimo + logo/icon masks -->
+<style>
+:root{
+  --red:#D33141; --petal:#F7D1E8; --lipstick:#ED79B9; --midnight:#443055;
+  --lilac:#E0CEFB; --sunshine:#F4B84F; --sand:#F5EDE2;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--midnight);font-family:"Jost",system-ui,sans-serif;line-height:1.45}
+.m{background-color:var(--fill);-webkit-mask:center/contain no-repeat;mask:center/contain no-repeat}
+.logo{aspect-ratio:2000/1296;-webkit-mask-image:var(--img-logo);mask-image:var(--img-logo)}
+[class*="i-"].m{aspect-ratio:4/3}
+.i-feel{-webkit-mask-image:var(--img-feel);mask-image:var(--img-feel)}
+.i-move{-webkit-mask-image:var(--img-move);mask-image:var(--img-move)}
+.i-play{-webkit-mask-image:var(--img-play);mask-image:var(--img-play)}
+.i-learn{-webkit-mask-image:var(--img-learn);mask-image:var(--img-learn)}
+.i-together{-webkit-mask-image:var(--img-together);mask-image:var(--img-together)}
+
+/* ---------- page chrome ---------- */
+.top{position:sticky;top:0;z-index:20;display:flex;gap:18px;align-items:center;padding:10px 28px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid #0001;font-size:14px;font-weight:600}
+.top .logo{width:54px;--fill:var(--red)}
+.top a{color:var(--midnight);text-decoration:none;padding:6px 12px;border-radius:99px}
+.top a:hover{background:var(--lilac)}
+.top .sp{flex:1}
+.intro{max-width:1100px;margin:0 auto;padding:56px 28px 28px}
+.intro h1{font-family:"Caprasimo";font-weight:400;font-size:clamp(38px,6vw,64px);line-height:1;margin:0 0 14px;color:var(--red)}
+.intro p{max-width:680px;font-size:18px;margin:0 0 10px}
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:28px}
+.compare a{text-decoration:none;color:inherit;border-radius:18px;overflow:hidden;border:1px solid #0002;display:block}
+.compare .strip{display:flex;height:64px}
+.compare .strip i{flex:var(--w)}
+.compare .cb{padding:14px 16px}
+.compare b{display:block;font-size:17px}
+.compare span{font-size:14px;opacity:.75}
+@media(max-width:800px){.compare{grid-template-columns:1fr}}
+
+.direction{padding:56px 0 72px;background:var(--canvas)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 28px}
+
+/* ---------- shared kit structure ---------- */
+.kit{
+  color:var(--ink);font-family:var(--body);font-weight:var(--bw,400);font-size:15px;
+}
+.kit h2,.kit h3,.kit h4,.kit p{margin:0}
+.k-head{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end;margin-bottom:44px}
+.k-eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--eyebrow)}
+.k-title{font-family:var(--display);font-weight:var(--dw);font-size:clamp(44px,7vw,84px);line-height:.95;letter-spacing:var(--dls,0);margin:10px 0 16px;color:var(--title)}
+.k-lede{font-size:18px;max-width:520px;color:var(--ink)}
+.k-dial{display:grid;gap:10px;font-size:13px}
+.k-dial .row{display:grid;grid-template-columns:92px 1fr 34px;gap:10px;align-items:center;color:var(--ink2)}
+.k-dial .bar{height:10px;border-radius:99px;background:var(--line-soft);overflow:hidden}
+.k-dial .bar i{box-shadow:0 0 0 1px rgba(68,48,85,.25);display:block;height:100%;width:var(--v);background:var(--c);border-radius:99px}
+.k-sec{margin-top:52px}
+.k-sec>h3{font-family:var(--display);font-weight:var(--dw);font-size:28px;margin-bottom:6px;color:var(--title)}
+.k-sec>p.n{max-width:640px;color:var(--ink2);margin-bottom:22px}
+
+/* type specimen */
+.specimen{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.spec-card{background:var(--surface);border:var(--bd);border-radius:var(--r);padding:26px;box-shadow:var(--sh)}
+.spec-card .big{font-size:120px;line-height:.9;color:var(--primary-text,var(--title));margin-bottom:10px}
+.spec-card .nm{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);font-weight:700}
+.spec-card .d{font-family:var(--display);font-weight:var(--dw);font-size:34px;line-height:1.05;margin:10px 0}
+.spec-card .b{font-family:var(--body);font-size:16px;line-height:1.5}
+.scale{display:grid;gap:12px}
+.scale div{display:grid;grid-template-columns:90px 1fr;gap:14px;align-items:baseline;border-bottom:1px solid var(--line-soft);padding-bottom:10px}
+.scale small{font-size:12px;color:var(--ink2);letter-spacing:.06em;text-transform:uppercase;font-weight:700}
+.s-h1{font-family:var(--display);font-weight:var(--dw);font-size:40px;line-height:1.02;color:var(--title)}
+.s-h2{font-family:var(--display);font-weight:var(--dw);font-size:26px;line-height:1.1}
+.s-voice{font-family:var(--voice);font-style:italic;font-size:20px}
+.s-body{font-size:16px}
+.s-label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+
+/* palette roles */
+.roles{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}
+.role{border-radius:var(--r-sm);padding:12px;min-height:128px;display:flex;flex-direction:column;justify-content:flex-end;font-size:12px;border:var(--bd-sw,1px solid #0001);color:var(--fg)}
+.role b{font-size:14px;display:block}
+.role em{font-style:normal;opacity:.85}
+@media(max-width:900px){.roles{grid-template-columns:repeat(4,1fr)}.k-head,.specimen{grid-template-columns:1fr}}
+
+/* components masonry */
+.comps{column-count:3;column-gap:22px}
+.comps>*{break-inside:avoid;margin-bottom:22px}
+@media(max-width:980px){.comps{column-count:2}}
+@media(max-width:640px){.comps{column-count:1}}
+.panel{background:var(--surface);border:var(--bd);border-radius:var(--r);padding:18px;box-shadow:var(--sh)}
+.panel>.cap{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--ink2);margin-bottom:12px;display:block}
+.stack{display:grid;gap:10px}
+
+/* buttons */
+.btn{font:inherit;font-weight:700;font-size:15px;border:0;border-radius:var(--rb);padding:13px 20px;cursor:pointer;text-align:center;display:flex;align-items:center;justify-content:center;gap:10px;letter-spacing:var(--bls,0);text-transform:var(--btt,none);transition:transform .12s}
+.btn:hover{transform:translateY(-1px)}
+.btn.p{background:var(--primary);color:var(--on-primary);border:var(--bbd,0);box-shadow:var(--bsh,none)}
+.btn.s{background:var(--accent);color:var(--on-accent);border:var(--bbd,0);box-shadow:var(--bsh,none)}
+.btn.t{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 var(--tw,1.5px) var(--ink)}
+.btn.g{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.g svg{width:18px;height:18px}
+.btn.sm{padding:8px 14px;font-size:13px}
+
+/* tab bar */
+.tabbar{display:flex;justify-content:space-between;background:var(--bar-bg);border-radius:var(--rb);padding:8px;border:var(--bd-bar,0)}
+.tabbar button{flex:1;border:0;background:transparent;display:grid;gap:3px;justify-items:center;padding:8px 2px;border-radius:calc(var(--rb) - 6px);font:inherit;font-size:11px;font-weight:700;color:var(--bar-fg);cursor:pointer}
+.tabbar .m{width:40px;--fill:var(--bar-fg)}
+.tabbar button.on{background:var(--bar-on-bg);color:var(--bar-on-fg)}
+.tabbar button.on .m{--fill:var(--bar-on-fg)}
+
+/* inputs */
+.field label{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin-bottom:6px}
+.input{display:flex;align-items:center;gap:10px;background:var(--field-bg);border:var(--field-bd);border-radius:var(--rf);padding:12px 14px;color:var(--ink)}
+.input span{flex:1;color:var(--ink2)}
+.input svg{width:18px;height:18px;flex:none;color:var(--ink2)}
+.helper{font-size:12px;color:var(--ink2);margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border-radius:99px;padding:6px 13px;font-size:13px;font-weight:700;background:var(--chip-bg);color:var(--chip-fg);border:var(--chip-bd,0)}
+.chip.on{background:var(--chip-on-bg);color:var(--chip-on-fg);border:var(--chip-on-bd,0)}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--seg-bg);border-radius:99px;padding:4px;border:var(--seg-bd,0)}
+.seg span{text-align:center;padding:9px;border-radius:99px;font-weight:700;font-size:14px;color:var(--ink2)}
+.seg span.on{background:var(--seg-on-bg);color:var(--seg-on-fg);box-shadow:var(--seg-sh,none)}
+.slider .lab{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:12px}
+.slider .track{height:8px;border-radius:99px;background:var(--line-soft);position:relative}
+.slider .fill{position:absolute;inset:0 38% 0 0;background:var(--primary);border-radius:99px}
+.slider .thumb{position:absolute;left:62%;top:50%;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:var(--thumb);border:var(--thumb-bd);box-shadow:var(--thumb-sh,none)}
+.slider .thumb::after{content:"4 mi";position:absolute;bottom:32px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:700;background:var(--ink);color:var(--canvas);padding:3px 8px;border-radius:8px;white-space:nowrap}
+.slider .ends{display:flex;justify-content:space-between;font-size:11px;color:var(--ink2);margin-top:8px}
+
+/* event card */
+.event{display:grid;gap:12px;background:var(--surface);border:var(--bd);border-radius:var(--r);padding:16px;box-shadow:var(--sh)}
+.event .hd{display:flex;gap:12px;align-items:center}
+.event .tile{width:54px;height:54px;border-radius:var(--r-sm);display:grid;place-items:center;background:var(--tile-bg);flex:none;border:var(--tile-bd,0)}
+.event .tile .m{width:42px;--fill:var(--tile-fg)}
+.event h4{font-family:var(--display);font-weight:var(--dw);font-size:19px;line-height:1.1}
+.event .meta{font-size:13px;color:var(--ink2)}
+.event .ft{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.spots{font-size:12px;font-weight:700;color:var(--ink2)}
+.spots b{color:var(--spot)}
+.next{background:var(--feat-bg);color:var(--feat-fg);border:var(--feat-bd,0);border-radius:var(--r);padding:18px;display:grid;gap:12px;box-shadow:var(--feat-sh,var(--sh));position:relative;overflow:hidden}
+.next .k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;opacity:.85}
+.next h4{font-family:var(--display);font-weight:var(--dw);font-size:26px;line-height:1.05}
+.next .row{display:flex;justify-content:space-between;align-items:end;font-size:13px}
+.next .btn{background:var(--feat-btn-bg);color:var(--feat-btn-fg);border:var(--bbd,0);box-shadow:var(--bsh,none)}
+.next .deco{position:absolute;right:-18px;top:-14px;width:96px;opacity:var(--deco-o,1);transform:rotate(10deg)}
+
+/* chat */
+.chat{display:grid;gap:8px}
+.bub{max-width:84%;padding:10px 14px;border-radius:var(--rbub);font-size:14px;line-height:1.4}
+.bub.in{background:var(--bub-in-bg);color:var(--bub-in-fg);border-bottom-left-radius:4px;justify-self:start}
+.bub.out{background:var(--bub-out-bg);color:var(--bub-out-fg);border-bottom-right-radius:4px;justify-self:end}
+.chat small{font-size:11px;color:var(--ink2);justify-self:end}
+
+/* calendar */
+.cal .mo{display:flex;justify-content:space-between;align-items:center;font-family:var(--display);font-weight:var(--dw);font-size:20px;margin-bottom:10px}
+.cal .mo span{font-family:var(--body);font-size:18px;color:var(--ink2)}
+.cal .g{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;font-size:13px}
+.cal .g b{font-size:11px;color:var(--ink2);padding:4px 0;font-weight:700}
+.cal .g i{font-style:normal;padding:7px 0;border-radius:50%;position:relative;aspect-ratio:1;display:grid;place-items:center}
+.cal .g i.dim{color:var(--ink2);opacity:.45}
+.cal .g i.ev::after{content:"";position:absolute;bottom:3px;width:4px;height:4px;border-radius:50%;background:var(--dot)}
+.cal .g i.today{background:var(--cal-today-bg);color:var(--cal-today-fg);font-weight:700}
+.cal .g i.sel{background:var(--cal-sel-bg);color:var(--cal-sel-fg);font-weight:700}
+.cal .g i.sel::after,.cal .g i.today::after{background:currentColor}
+
+/* people */
+.person{display:flex;gap:12px;align-items:center}
+.av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:16px;flex:none;border:var(--av-bd,0)}
+.person .who{flex:1;min-width:0}
+.person b{display:block;font-size:15px}
+.person small{color:var(--ink2);font-size:12px}
+.round{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--primary);color:var(--on-primary);border:var(--bbd,0);flex:none}
+.round svg{width:17px;height:17px}
+.avs{display:flex}
+.avs .av{width:32px;height:32px;font-size:12px;margin-left:-8px;border:2px solid var(--surface)}
+.avs .av:first-child{margin-left:0}
+
+/* toast */
+.toast{display:flex;gap:12px;align-items:flex-start;background:var(--toast-bg);color:var(--toast-fg);border-radius:var(--r-sm);padding:14px;border:var(--toast-bd,0);box-shadow:var(--sh)}
+.toast .m{width:44px;flex:none;--fill:var(--toast-ic)}
+.toast b{display:block;font-size:14px}
+.toast span{font-size:13px;opacity:.88}
+.toast time{font-size:11px;opacity:.7;margin-left:auto;white-space:nowrap}
+
+/* sticker badge row */
+.stk{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.sticker{display:grid;place-items:center;text-align:center;font-weight:800;line-height:1;transform:rotate(var(--rot,0));}
+.sticker.round-s{width:84px;height:84px;border-radius:50%;background:var(--st1);color:var(--on-st1);font-family:var(--display);font-weight:var(--dw);font-size:14px;padding:8px}
+.sticker.pill{padding:10px 16px;border-radius:99px;background:var(--st2);color:var(--on-st2);font-style:italic;font-size:15px;font-family:var(--voice)}
+.sticker.sq{width:78px;height:78px;border-radius:var(--r-sm);background:var(--st3);color:var(--on-st3);font-family:var(--display);font-weight:var(--dw);font-size:13px;padding:8px}
+.dot-live{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--live);margin-right:6px}
+
+/* ============================== A · COLOR-FORWARD ============================== */
+.dir-a{
+  --canvas:var(--petal);--surface:var(--sand);--ink:var(--midnight);--ink2:#6a5779;
+  --title:var(--red);--eyebrow:var(--midnight);--line:var(--midnight);--line-soft:#4430552e;
+  --display:"Caprasimo",serif;--voice:"Jost",sans-serif;--body:"Jost",sans-serif;--dw:400;--bw:500;
+  --bd:2px solid var(--midnight);--sh:4px 4px 0 var(--midnight);--r:22px;--r-sm:14px;--rb:99px;--rf:14px;--rbub:20px;
+  --primary:var(--red);--on-primary:var(--sand);--accent:var(--sunshine);--on-accent:var(--midnight);
+  --bbd:2px solid var(--midnight);--bsh:3px 3px 0 var(--midnight);--bls:.06em;--btt:uppercase;--tw:2px;
+  --bar-bg:var(--midnight);--bar-fg:var(--lilac);--bar-on-bg:var(--sunshine);--bar-on-fg:var(--midnight);
+  --field-bg:#fff;--field-bd:2px solid var(--midnight);
+  --chip-bg:var(--lilac);--chip-fg:var(--midnight);--chip-bd:2px solid var(--midnight);--chip-on-bg:var(--red);--chip-on-fg:var(--sand);--chip-on-bd:2px solid var(--midnight);
+  --seg-bg:var(--lilac);--seg-bd:2px solid var(--midnight);--seg-on-bg:var(--red);--seg-on-fg:var(--sand);
+  --thumb:var(--sunshine);--thumb-bd:3px solid var(--midnight);
+  --tile-bg:var(--lipstick);--tile-fg:var(--midnight);--tile-bd:2px solid var(--midnight);--spot:var(--red);
+  --feat-bg:var(--red);--feat-fg:var(--sand);--feat-bd:2px solid var(--midnight);--feat-sh:4px 4px 0 var(--midnight);--feat-btn-bg:var(--sunshine);--feat-btn-fg:var(--midnight);
+  --bub-in-bg:var(--lilac);--bub-in-fg:var(--midnight);--bub-out-bg:var(--red);--bub-out-fg:var(--sand);
+  --dot:var(--red);--cal-today-bg:var(--sunshine);--cal-today-fg:var(--midnight);--cal-sel-bg:var(--red);--cal-sel-fg:var(--sand);
+  --toast-bg:var(--sunshine);--toast-fg:var(--midnight);--toast-ic:var(--midnight);--toast-bd:2px solid var(--midnight);
+  --st1:var(--red);--on-st1:var(--sand);--st2:var(--lipstick);--on-st2:var(--midnight);--st3:var(--sunshine);--on-st3:var(--midnight);--live:var(--red);
+  --bd-sw:2px solid var(--midnight);--av-bd:2px solid var(--midnight);
+}
+.dir-a .btn{border-radius:99px}
+.dir-a .panel>.cap{color:var(--red)}
+.dir-a .btn.t{box-shadow:inset 0 0 0 2px var(--midnight);background:var(--surface)}
+.dir-a .btn.g{box-shadow:inset 0 0 0 2px var(--midnight),3px 3px 0 var(--midnight)}
+.dir-a .avs .av{border-color:var(--sand)}
+.dir-a .s-voice{color:var(--red)}
+.dir-a .spec-card .big{color:var(--red)}
+.dir-a .tabbar{border:2px solid var(--midnight);box-shadow:4px 4px 0 var(--midnight)}
+
+/* ============================== B · UNDERSTATED ============================== */
+.dir-b{
+  --canvas:var(--sand);--surface:#FBF7F0;--ink:var(--midnight);--ink2:#76658300;--ink2:rgba(68,48,85,.66);
+  --title:var(--midnight);--eyebrow:var(--red);--line:rgba(68,48,85,.28);--line-soft:rgba(68,48,85,.12);
+  --display:"Fraunces",serif;--voice:"Fraunces",serif;--body:"DM Sans",sans-serif;--dw:500;--bw:400;--dls:-.02em;
+  --bd:1px solid rgba(68,48,85,.16);--sh:none;--r:14px;--r-sm:10px;--rb:10px;--rf:10px;--rbub:16px;
+  --primary:var(--midnight);--on-primary:var(--sand);--accent:var(--lilac);--on-accent:var(--midnight);
+  --tw:1px;
+  --bar-bg:transparent;--bar-fg:rgba(68,48,85,.55);--bar-on-bg:var(--lilac);--bar-on-fg:var(--midnight);--bd-bar:1px solid rgba(68,48,85,.16);
+  --field-bg:var(--surface);--field-bd:1px solid rgba(68,48,85,.28);
+  --chip-bg:transparent;--chip-fg:var(--midnight);--chip-bd:1px solid rgba(68,48,85,.28);--chip-on-bg:var(--petal);--chip-on-fg:var(--midnight);--chip-on-bd:1px solid var(--petal);
+  --seg-bg:rgba(68,48,85,.07);--seg-on-bg:var(--surface);--seg-on-fg:var(--midnight);--seg-sh:0 1px 2px rgba(68,48,85,.18);
+  --thumb:var(--midnight);--thumb-bd:4px solid var(--sand);--thumb-sh:0 0 0 1px var(--midnight);
+  --tile-bg:var(--lilac);--tile-fg:var(--midnight);--spot:var(--red);
+  --feat-bg:var(--midnight);--feat-fg:var(--sand);--feat-btn-bg:var(--sand);--feat-btn-fg:var(--midnight);--deco-o:.9;
+  --bub-in-bg:rgba(68,48,85,.08);--bub-in-fg:var(--midnight);--bub-out-bg:var(--midnight);--bub-out-fg:var(--sand);
+  --dot:var(--red);--cal-today-bg:transparent;--cal-today-fg:var(--red);--cal-sel-bg:var(--midnight);--cal-sel-fg:var(--sand);
+  --toast-bg:var(--petal);--toast-fg:var(--midnight);--toast-ic:var(--red);
+  --st1:var(--lilac);--on-st1:var(--midnight);--st2:var(--petal);--on-st2:var(--midnight);--st3:var(--sunshine);--on-st3:var(--midnight);--live:var(--red);
+  --bd-sw:1px solid rgba(68,48,85,.22);
+}
+.dir-b .k-title{font-weight:400;font-style:normal}
+.dir-b .k-title em{font-style:italic;color:var(--red)}
+.dir-b .btn{font-weight:500}
+.dir-b .tabbar .m{width:36px}
+.dir-b .tabbar button.on{box-shadow:inset 0 0 0 1px rgba(68,48,85,.15)}
+.dir-b .tabbar button{font-weight:500}
+.dir-b .event h4,.dir-b .next h4{font-weight:500}
+.dir-b .spec-card .big{font-weight:400}
+.dir-b .btn.s{box-shadow:inset 0 0 0 1px rgba(68,48,85,.14)}
+.dir-b .panel>.cap{font-weight:500}
+.dir-b .next .deco{display:none}
+.dir-b .sticker{border:1px solid rgba(68,48,85,.14)}
+.dir-b .rule-red{display:inline-block;width:36px;height:3px;background:var(--red);border-radius:2px;vertical-align:middle;margin-right:10px}
+
+/* ============================== C · AFTER BEDTIME (dark) ============================== */
+.dir-c{
+  --canvas:#2D1F3C;--surface:var(--midnight);--ink:var(--sand);--ink2:#C9B6E6;
+  --title:var(--sunshine);--eyebrow:var(--lipstick);--line:rgba(224,206,251,.35);--line-soft:rgba(224,206,251,.16);
+  --display:"Bricolage Grotesque",sans-serif;--voice:"Figtree",sans-serif;--body:"Figtree",sans-serif;--dw:800;--bw:400;--dls:-.035em;
+  --bd:1px solid rgba(224,206,251,.18);--sh:0 10px 30px rgba(0,0,0,.28);--r:28px;--r-sm:18px;--rb:99px;--rf:16px;--rbub:22px;
+  --primary:var(--lipstick);--on-primary:var(--midnight);--accent:var(--sunshine);--on-accent:var(--midnight);--bsh:0 6px 20px rgba(237,121,185,.32);
+  --tw:1.5px;
+  --bar-bg:rgba(245,237,226,.06);--bar-fg:var(--lilac);--bar-on-bg:var(--lipstick);--bar-on-fg:var(--midnight);--bd-bar:1px solid rgba(224,206,251,.18);
+  --field-bg:rgba(245,237,226,.06);--field-bd:1px solid rgba(224,206,251,.3);
+  --chip-bg:rgba(224,206,251,.12);--chip-fg:var(--lilac);--chip-on-bg:var(--sunshine);--chip-on-fg:var(--midnight);
+  --seg-bg:rgba(245,237,226,.08);--seg-on-bg:var(--lilac);--seg-on-fg:var(--midnight);
+  --thumb:var(--sunshine);--thumb-bd:4px solid var(--canvas);--thumb-sh:0 0 0 2px var(--sunshine),0 0 18px rgba(244,184,79,.6);
+  --tile-bg:rgba(237,121,185,.18);--tile-fg:var(--lipstick);--spot:var(--sunshine);
+  --feat-bg:var(--sunshine);--feat-fg:var(--midnight);--feat-sh:0 14px 36px rgba(244,184,79,.28);--feat-btn-bg:var(--midnight);--feat-btn-fg:var(--sand);
+  --bub-in-bg:rgba(245,237,226,.1);--bub-in-fg:var(--sand);--bub-out-bg:var(--lipstick);--bub-out-fg:var(--midnight);
+  --dot:var(--lipstick);--cal-today-bg:transparent;--cal-today-fg:var(--sunshine);--cal-sel-bg:var(--lipstick);--cal-sel-fg:var(--midnight);
+  --toast-bg:var(--lilac);--toast-fg:var(--midnight);--toast-ic:var(--red);
+  --st1:var(--lipstick);--on-st1:var(--midnight);--st2:var(--sunshine);--on-st2:var(--midnight);--st3:var(--lilac);--on-st3:var(--midnight);--live:var(--sunshine);
+  --bd-sw:1px solid rgba(224,206,251,.25);--av-bd:0;
+}
+.dir-c .btn.t{box-shadow:inset 0 0 0 1.5px var(--lilac);color:var(--lilac)}
+.dir-c .btn.g{background:rgba(245,237,226,.06);color:var(--sand)}
+.dir-c .cal .g i.today{box-shadow:inset 0 0 0 1.5px var(--sunshine)}
+.dir-c .event h4,.dir-c .next h4{letter-spacing:-.02em}
+.dir-c .avs .av{border-color:var(--midnight)}
+.dir-c .spec-card .big{background:linear-gradient(135deg,var(--lipstick),var(--sunshine));-webkit-background-clip:text;background-clip:text;color:transparent}
+.dir-c .k-title{background:linear-gradient(100deg,var(--sunshine),var(--lipstick) 60%,var(--lilac));-webkit-background-clip:text;background-clip:text;color:transparent}
+.dir-c .panel,.dir-c .event,.dir-c .spec-card{backdrop-filter:blur(4px)}
+.dir-c .tabbar .m{width:38px}
+.dir-c .next .dot-live{background:var(--midnight)}
+.dir-c .person b,.dir-c .toast b{font-weight:700}
+
+/* ============================== ROUND 2 ============================== */
+.sigbox{display:block}
+/* D · Floating widgets */
+.dir-d{
+  --canvas:var(--sand);--surface:#FBF7F0;--ink:var(--midnight);--ink2:rgba(68,48,85,.62);
+  --title:var(--midnight);--eyebrow:var(--red);--line:rgba(68,48,85,.25);--line-soft:rgba(68,48,85,.12);
+  --display:"Red Hat Display",sans-serif;--voice:"Red Hat Display",sans-serif;--body:"Red Hat Display",sans-serif;--dw:700;--bw:400;--dls:-.02em;
+  --bd:0;--sh:0 18px 40px rgba(68,48,85,.10),0 2px 6px rgba(68,48,85,.05);--r:24px;--r-sm:16px;--rb:99px;--rf:14px;--rbub:20px;
+  --primary:var(--red);--on-primary:var(--sand);--accent:var(--sunshine);--on-accent:var(--midnight);--tw:1.5px;
+  --bar-bg:var(--surface);--bar-fg:rgba(68,48,85,.5);--bar-on-bg:var(--petal);--bar-on-fg:var(--red);
+  --field-bg:var(--surface);--field-bd:1px solid rgba(68,48,85,.14);
+  --chip-bg:rgba(68,48,85,.07);--chip-fg:var(--midnight);--chip-on-bg:var(--red);--chip-on-fg:var(--sand);
+  --seg-bg:rgba(68,48,85,.07);--seg-on-bg:var(--surface);--seg-on-fg:var(--midnight);--seg-sh:0 4px 12px rgba(68,48,85,.14);
+  --thumb:var(--red);--thumb-bd:4px solid var(--surface);--thumb-sh:0 4px 12px rgba(211,49,65,.4);
+  --tile-bg:var(--petal);--tile-fg:var(--red);--spot:var(--red);
+  --feat-bg:var(--lilac);--feat-fg:var(--midnight);--feat-sh:0 20px 44px rgba(150,110,220,.35);--feat-btn-bg:var(--midnight);--feat-btn-fg:var(--sand);
+  --bub-in-bg:rgba(68,48,85,.07);--bub-in-fg:var(--midnight);--bub-out-bg:var(--lilac);--bub-out-fg:var(--midnight);
+  --dot:var(--red);--cal-today-bg:var(--petal);--cal-today-fg:var(--red);--cal-sel-bg:var(--red);--cal-sel-fg:var(--sand);
+  --toast-bg:var(--sunshine);--toast-fg:var(--midnight);--toast-ic:var(--midnight);
+  --st1:var(--petal);--on-st1:var(--red);--st2:var(--lilac);--on-st2:var(--midnight);--st3:var(--sunshine);--on-st3:var(--midnight);--live:var(--red);
+  --bd-sw:1px solid rgba(68,48,85,.12);
+}
+.dir-d .btn.t{color:var(--red);box-shadow:inset 0 0 0 1.5px var(--red)}
+.dir-d .btn{font-weight:700}
+.dir-d .toast{box-shadow:0 18px 40px rgba(244,184,79,.45)}
+.dir-d .next .deco{--deco-o:.9}
+.bento{column-count:3;column-gap:22px}
+.bento>*{break-inside:avoid;margin-bottom:22px}
+@media(max-width:980px){.bento{column-count:2}}@media(max-width:640px){.bento{column-count:1}}
+.w{background:var(--surface);border-radius:24px;padding:20px;box-shadow:var(--sh);color:var(--ink)}
+.w .big{font-size:58px;font-weight:800;line-height:1;letter-spacing:-.04em}
+.w .sm{font-size:13px;color:var(--ink2)}
+.w .two{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:18px;padding-top:14px;border-top:1px dashed rgba(68,48,85,.18)}
+.w .two div+div{border-left:1px solid rgba(68,48,85,.14);padding-left:16px}
+.w .two b{font-size:26px;font-weight:500;display:block;line-height:1}
+.w.glow-y{background:var(--sunshine);box-shadow:0 20px 44px rgba(244,184,79,.5);color:var(--midnight)}
+.w.glow-l{background:var(--lilac);box-shadow:0 20px 44px rgba(160,120,230,.35);color:var(--midnight)}
+.w .who{display:flex;gap:12px;align-items:center}
+.w .logo-c{width:46px;height:46px;border-radius:50%;background:var(--red);display:grid;place-items:center}
+.w .logo-c .m{width:30px;--fill:var(--sand)}
+.w .act{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;padding:12px 0;border-bottom:1px dashed rgba(68,48,85,.18)}
+.w .act:last-child{border:0;padding-bottom:0}
+.w .act .c{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+.w .act .c .m{width:26px}
+.w .act small{display:block;font-size:11px;color:var(--ink2)}
+.ringw{display:flex;gap:18px;align-items:center}
+.ringw svg{width:96px;height:96px;flex:none}
+.pillbtn{display:inline-block;border:1.5px solid var(--red);color:var(--red);border-radius:99px;padding:6px 16px;font-size:13px;font-weight:700}
+
+/* E · Sunrise glow */
+.dir-e{
+  --canvas:var(--sand);--surface:rgba(251,247,240,.62);--ink:var(--midnight);--ink2:rgba(68,48,85,.66);
+  --title:var(--midnight);--eyebrow:var(--red);--line:rgba(68,48,85,.25);--line-soft:rgba(68,48,85,.14);
+  --display:"Instrument Serif",serif;--voice:"Instrument Serif",serif;--body:"Hanken Grotesk",sans-serif;--dw:400;--bw:400;--dls:-.01em;
+  --bd:1px solid rgba(255,255,255,.75);--sh:0 14px 40px rgba(237,121,185,.18);--r:26px;--r-sm:16px;--rb:99px;--rf:14px;--rbub:20px;
+  --primary:var(--midnight);--on-primary:var(--sand);--accent:var(--lipstick);--on-accent:var(--midnight);--tw:1.5px;
+  --bar-bg:rgba(251,247,240,.7);--bar-fg:rgba(68,48,85,.55);--bar-on-bg:var(--midnight);--bar-on-fg:var(--sand);--bd-bar:1px solid rgba(255,255,255,.8);
+  --field-bg:rgba(251,247,240,.7);--field-bd:1px solid rgba(68,48,85,.16);
+  --chip-bg:rgba(251,247,240,.7);--chip-fg:var(--midnight);--chip-bd:1px solid rgba(68,48,85,.14);--chip-on-bg:var(--midnight);--chip-on-fg:var(--sand);--chip-on-bd:1px solid var(--midnight);
+  --seg-bg:rgba(68,48,85,.07);--seg-on-bg:var(--midnight);--seg-on-fg:var(--sand);
+  --thumb:var(--surface);--thumb-bd:3px solid var(--midnight);
+  --tile-bg:rgba(237,121,185,.28);--tile-fg:var(--midnight);--spot:var(--red);
+  --feat-bg:linear-gradient(120deg,var(--lipstick),var(--sunshine));--feat-fg:var(--midnight);--feat-sh:0 18px 44px rgba(244,184,79,.4);--feat-btn-bg:var(--midnight);--feat-btn-fg:var(--sand);
+  --bub-in-bg:rgba(251,247,240,.8);--bub-in-fg:var(--midnight);--bub-out-bg:var(--lilac);--bub-out-fg:var(--midnight);
+  --dot:var(--red);--cal-today-bg:transparent;--cal-today-fg:var(--red);--cal-sel-bg:var(--midnight);--cal-sel-fg:var(--sand);
+  --toast-bg:rgba(247,209,232,.85);--toast-fg:var(--midnight);--toast-ic:var(--red);
+  --st1:var(--lipstick);--on-st1:var(--midnight);--st2:var(--sunshine);--on-st2:var(--midnight);--st3:var(--lilac);--on-st3:var(--midnight);--live:var(--red);
+  --bd-sw:1px solid rgba(68,48,85,.12);
+}
+.direction.dir-e{background:radial-gradient(55% 40% at 12% 8%,rgba(237,121,185,.45),transparent 70%),radial-gradient(45% 38% at 92% 22%,rgba(244,184,79,.5),transparent 70%),radial-gradient(60% 40% at 55% 62%,rgba(224,206,251,.75),transparent 70%),radial-gradient(50% 40% at 10% 92%,rgba(247,209,232,.9),transparent 70%),var(--sand)}
+.dir-e .panel,.dir-e .event,.dir-e .spec-card,.dir-e .toast{backdrop-filter:blur(14px)}
+.dir-e .event h4,.dir-e .next h4,.dir-e .cal .mo{font-size:25px}
+.dir-e .btn.s{background:linear-gradient(100deg,var(--lipstick),var(--sunshine))}
+.dir-e .btn.g{box-shadow:inset 0 0 0 1px rgba(68,48,85,.18)}
+.dir-e .s-h1{font-size:50px}.dir-e .s-h2{font-size:32px}.dir-e .s-voice{font-size:24px}
+.dir-e .k-title{font-size:clamp(54px,8vw,100px)}
+.dir-e .spec-card .big{font-size:150px}
+.dir-e .panel>.cap{font-weight:600}
+.phones{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;align-items:flex-start}
+.phone{width:290px;border:9px solid var(--midnight);border-radius:44px;padding:30px 14px 16px;position:relative;overflow:hidden;box-shadow:0 30px 60px rgba(68,48,85,.22);background:var(--pbg,var(--sand));color:var(--midnight)}
+.phone::before{content:"";position:absolute;top:8px;left:50%;width:76px;height:20px;margin-left:-38px;border-radius:99px;background:var(--midnight)}
+.phone .sb{display:flex;justify-content:space-between;font-size:11px;font-weight:700;position:absolute;top:10px;left:22px;right:22px;font-family:var(--body)}
+.ph-h{font-family:var(--display);font-weight:var(--dw);font-size:30px;line-height:1.02;text-align:center;margin:14px 0 14px;letter-spacing:-.01em}
+.pcard{background:rgba(251,247,240,.78);border:1px solid rgba(255,255,255,.8);border-radius:18px;padding:12px;margin-bottom:10px;box-shadow:0 8px 20px rgba(237,121,185,.14)}
+.pcard .t{font-size:12px;font-weight:700;display:flex;justify-content:space-between;margin-bottom:6px}
+.prow{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;font-size:12px;padding:7px 0}
+.prow+.prow{border-top:1px dashed rgba(68,48,85,.18)}
+.prow .sq{width:30px;height:30px;border-radius:10px;display:grid;place-items:center}
+.prow .sq .m{width:20px}
+.prow small{display:block;font-size:10px;color:var(--ink2)}
+.prow .spark{width:56px;height:18px}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:10px;font-weight:700;margin-bottom:10px}
+.wk i{display:block;width:100%;aspect-ratio:1;border-radius:50%;margin-top:4px;border:2px solid rgba(68,48,85,.15)}
+.wk i.d{background:var(--sunshine);border-color:var(--sunshine)}.wk i.p{background:var(--lipstick);border-color:var(--lipstick)}
+.pglow{border-radius:18px;padding:14px;margin-bottom:10px;background:linear-gradient(120deg,var(--lipstick),var(--sunshine));display:flex;justify-content:space-between;align-items:center;font-family:var(--display);font-size:22px;line-height:1}
+.pglow small{font-family:var(--body);font-size:10px;display:block;margin-top:4px}
+.pglow .m{width:42px;--fill:var(--midnight)}
+
+/* F · Blob pop */
+.dir-f{
+  --canvas:var(--sand);--surface:#FBF7F0;--ink:var(--midnight);--ink2:rgba(68,48,85,.62);
+  --title:var(--midnight);--eyebrow:var(--red);--line:rgba(68,48,85,.25);--line-soft:rgba(68,48,85,.12);
+  --display:"Gabarito",sans-serif;--voice:"Gabarito",sans-serif;--body:"Gabarito",sans-serif;--dw:700;--bw:500;--dls:-.03em;
+  --bd:0;--sh:none;--r:28px;--r-sm:18px;--rb:99px;--rf:16px;--rbub:22px;
+  --primary:var(--midnight);--on-primary:var(--sand);--accent:var(--lipstick);--on-accent:var(--midnight);--tw:0;
+  --bar-bg:var(--midnight);--bar-fg:var(--lilac);--bar-on-bg:var(--lipstick);--bar-on-fg:var(--midnight);
+  --field-bg:var(--surface);--field-bd:0;
+  --chip-bg:var(--lilac);--chip-fg:var(--midnight);--chip-on-bg:var(--sunshine);--chip-on-fg:var(--midnight);
+  --seg-bg:rgba(68,48,85,.08);--seg-on-bg:var(--midnight);--seg-on-fg:var(--sand);
+  --thumb:var(--lipstick);--thumb-bd:4px solid var(--midnight);
+  --tile-bg:var(--sunshine);--tile-fg:var(--midnight);--spot:var(--red);
+  --feat-bg:var(--petal);--feat-fg:var(--midnight);--feat-btn-bg:var(--midnight);--feat-btn-fg:var(--sand);
+  --bub-in-bg:var(--lilac);--bub-in-fg:var(--midnight);--bub-out-bg:var(--midnight);--bub-out-fg:var(--sand);
+  --dot:var(--red);--cal-today-bg:var(--sunshine);--cal-today-fg:var(--midnight);--cal-sel-bg:var(--midnight);--cal-sel-fg:var(--sand);
+  --toast-bg:var(--lilac);--toast-fg:var(--midnight);--toast-ic:var(--midnight);
+  --st1:var(--sunshine);--on-st1:var(--midnight);--st2:var(--lipstick);--on-st2:var(--midnight);--st3:var(--lilac);--on-st3:var(--midnight);--live:var(--red);
+  --bd-sw:1px solid rgba(68,48,85,.12);
+}
+.dir-f .tile{border-radius:50% 50% 50% 50%/55% 55% 45% 45%!important}
+.dir-f .btn{font-weight:700}
+.dir-f .btn.t{box-shadow:inset 0 0 0 2px var(--midnight)}
+.dir-f .tabbar{border-radius:99px;padding:8px 10px}
+.dir-f .event{background:rgba(68,48,85,.06)}
+.dir-f .panel{background:rgba(68,48,85,.06)}
+.dir-f .panel.cal,.dir-f .panel.slider{background:var(--surface)}
+.dir-f .sticker.round-s{clip-path:polygon(50% 0,61% 14%,79% 8%,82% 27%,100% 31%,91% 48%,100% 65%,82% 71%,79% 91%,61% 85%,50% 100%,39% 85%,21% 91%,18% 71%,0 65%,9% 48%,0 31%,18% 27%,21% 8%,39% 14%);border-radius:0;width:96px;height:96px}
+.dir-f .k-title{letter-spacing:-.05em}
+.blobs{display:block;width:100%;height:auto}
+.blobs text{font-family:var(--body);font-weight:700;fill:var(--midnight);text-anchor:middle}
+.fgrid{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:start}
+@media(max-width:820px){.fgrid{grid-template-columns:1fr}}
+.pnav{position:absolute;left:12px;right:12px;bottom:12px;height:56px;border-radius:99px;background:var(--midnight);display:flex;justify-content:space-around;align-items:center}
+.pnav .m{width:26px;--fill:var(--lilac)}
+.pnav .plus{width:52px;height:52px;border-radius:50%;background:var(--lipstick);display:grid;place-items:center;margin-top:-26px;border:4px solid var(--sand);font-size:30px;font-weight:700;color:var(--midnight);line-height:1}
+.dir-f .phone{--pbg:var(--sand);padding-bottom:84px}
+.dir-f .ph-h{text-align:left;font-size:34px;margin:6px 0 4px}
+.rowc{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;background:rgba(68,48,85,.07);border-radius:20px;padding:10px 12px;margin-top:10px}
+.rowc .c{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+.rowc .c .m{width:28px}
+.rowc b{font-size:14px;display:block}.rowc small{font-size:11px;opacity:.7}
+.rowc .go{background:var(--lipstick);border-radius:14px;padding:8px 12px;font-size:12px;font-weight:700;text-align:center}
+.ringc{background:var(--surface);border-radius:28px;padding:22px;display:grid;justify-items:center;gap:8px;text-align:center}
+.ringc svg{width:230px;height:230px}
+.ringc .num{font-size:64px;font-weight:800;letter-spacing:-.05em;line-height:1}
+.watchc{background:var(--lilac);border-radius:36px;padding:22px;text-align:center;position:relative;overflow:hidden;border:7px solid var(--midnight)}
+.watchc svg{position:absolute;left:50%;top:50%;width:150px;margin:-75px 0 0 -75px;opacity:.55}
+.watchc>*{position:relative}
+.watchc .num{font-size:54px;font-weight:800;letter-spacing:-.05em;line-height:1}
+.watchc .pl{display:inline-block;background:var(--sand);border-radius:99px;padding:4px 16px;font-size:12px;font-weight:700;margin-top:6px}
+
+/* G · Home base */
+.dir-g{
+  --canvas:var(--sand);--surface:#FBF7F0;--ink:var(--midnight);--ink2:rgba(68,48,85,.62);
+  --title:var(--midnight);--eyebrow:var(--red);--line:rgba(68,48,85,.25);--line-soft:rgba(68,48,85,.12);
+  --display:"Rubik",sans-serif;--voice:"Rubik",sans-serif;--body:"Rubik",sans-serif;--dw:500;--bw:400;--dls:-.02em;
+  --bd:0;--sh:0 10px 30px rgba(68,48,85,.07);--r:20px;--r-sm:14px;--rb:14px;--rf:12px;--rbub:16px;
+  --primary:var(--midnight);--on-primary:var(--sand);--accent:var(--petal);--on-accent:var(--midnight);--tw:1.5px;
+  --bar-bg:transparent;--bar-fg:rgba(68,48,85,.55);--bar-on-bg:var(--surface);--bar-on-fg:var(--midnight);
+  --field-bg:var(--surface);--field-bd:1px solid rgba(68,48,85,.12);
+  --chip-bg:var(--surface);--chip-fg:var(--midnight);--chip-bd:1px solid rgba(68,48,85,.12);--chip-on-bg:var(--lilac);--chip-on-fg:var(--midnight);--chip-on-bd:1px solid var(--lilac);
+  --seg-bg:rgba(68,48,85,.07);--seg-on-bg:var(--midnight);--seg-on-fg:var(--sand);
+  --thumb:var(--midnight);--thumb-bd:4px solid var(--surface);
+  --tile-bg:var(--lilac);--tile-fg:var(--midnight);--spot:var(--red);
+  --feat-bg:var(--petal);--feat-fg:var(--midnight);--feat-btn-bg:var(--midnight);--feat-btn-fg:var(--sand);
+  --bub-in-bg:rgba(68,48,85,.07);--bub-in-fg:var(--midnight);--bub-out-bg:var(--midnight);--bub-out-fg:var(--sand);
+  --dot:var(--red);--cal-today-bg:var(--surface);--cal-today-fg:var(--midnight);--cal-sel-bg:var(--midnight);--cal-sel-fg:var(--sand);
+  --toast-bg:var(--lilac);--toast-fg:var(--midnight);--toast-ic:var(--midnight);
+  --st1:var(--lilac);--on-st1:var(--midnight);--st2:var(--sunshine);--on-st2:var(--midnight);--st3:var(--petal);--on-st3:var(--midnight);--live:var(--red);
+  --bd-sw:1px solid rgba(68,48,85,.12);
+}
+.dir-g .cal .g i.today{box-shadow:var(--sh)}
+.win{display:grid;grid-template-columns:220px 1fr;border-radius:22px;overflow:hidden;background:var(--surface);box-shadow:0 30px 60px rgba(68,48,85,.16);border:1px solid rgba(68,48,85,.08);color:var(--ink);font-family:var(--body)}
+@media(max-width:860px){.win{grid-template-columns:1fr}}
+.side{background:var(--sand);border-right:1px solid rgba(68,48,85,.1);padding:24px 16px;display:flex;flex-direction:column;gap:22px}
+.side .logo{width:70px;--fill:var(--red);margin:0 auto}
+.side .me{text-align:center;font-weight:500;font-size:15px}
+.side .me .ava{width:76px;height:76px;border-radius:50%;margin:0 auto 10px;background:var(--petal);display:grid;place-items:center;font-size:24px;font-weight:500;box-shadow:0 0 0 4px var(--sand),0 0 0 6px var(--sunshine)}
+.side nav{display:grid;gap:4px}
+.side nav a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;font-size:14px;color:rgba(68,48,85,.7);text-decoration:none}
+.side nav a .m{width:26px;--fill:rgba(68,48,85,.6)}
+.side nav a.on{background:var(--surface);color:var(--midnight);font-weight:500;box-shadow:var(--sh)}
+.side nav a.on .m{--fill:var(--red)}
+.side .join{margin-top:auto;font-size:12px;text-align:center;color:var(--ink2);display:grid;gap:8px;justify-items:center}
+.gmain{padding:24px 28px 28px;display:grid;gap:22px;background:var(--surface)}
+.gtop{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.gsearch{display:flex;gap:10px;align-items:center;border-radius:99px;background:rgba(68,48,85,.06);padding:10px 16px;font-size:13px;color:var(--ink2);flex:1;max-width:300px}
+.ghero{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;align-items:center}
+@media(max-width:860px){.ghero{grid-template-columns:1fr}}
+.ghero h4{font-size:38px;line-height:1.05;font-weight:500;letter-spacing:-.03em;margin-bottom:10px}
+.ghero p{color:var(--ink2);max-width:360px;margin-bottom:16px}
+.gcards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.gc{border-radius:22px;padding:16px;position:relative;overflow:hidden;min-height:150px;display:grid;align-content:space-between;gap:14px}
+.gc .ic{width:38px;height:38px;border-radius:50%;background:rgba(251,247,240,.7);display:grid;place-items:center}
+.gc .ic .m{width:24px;--fill:var(--midnight)}
+.gc b{font-size:16px;font-weight:500;line-height:1.15;display:block;position:relative}
+.gc .seg4{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:8px 0}
+.gc .seg4 i{height:4px;border-radius:9px;background:rgba(68,48,85,.15)}.gc .seg4 i.f{background:var(--midnight)}
+.gc svg.shape{position:absolute;right:-26px;top:-22px;width:120px;opacity:.7}
+.gc .avs .av{width:24px;height:24px;font-size:9px;border:2px solid transparent;margin-left:-6px}
+.gring{background:var(--surface);border-radius:22px;padding:16px;display:grid;justify-items:center;gap:6px;text-align:center;box-shadow:var(--sh);min-height:150px;align-content:center}
+.gring svg{width:84px;height:84px}
+.g2{display:grid;grid-template-columns:1.1fr 1fr;gap:22px}
+@media(max-width:860px){.g2,.gcards{grid-template-columns:1fr}}
+.gsec h5{font-size:16px;font-weight:500;margin:0 0 12px;display:flex;justify-content:space-between}
+.gsec h5 span{font-size:12px;color:var(--ink2);font-weight:400}
+.cats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.cats>div{background:var(--surface);border-radius:14px;box-shadow:var(--sh);padding:12px 4px 10px;text-align:center;font-size:12px}
+.cats .m{width:40px;margin:0 auto 4px;display:block}
+.wkstrip{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:12px;color:var(--ink2);gap:4px}
+.wkstrip>div{padding:8px 0;border-radius:12px;display:grid;gap:4px;font-size:14px;color:var(--midnight)}
+.wkstrip small{font-size:11px;color:var(--ink2)}
+.wkstrip .sel{background:var(--surface);box-shadow:var(--sh)}
+.wkstrip .sel::after{content:"";width:4px;height:4px;border-radius:50%;background:var(--red);margin:0 auto}
+.glist{display:grid;gap:12px}
+.glist>div{display:grid;grid-template-columns:42px 1fr auto;gap:12px;align-items:center;font-size:14px}
+.glist .t{width:42px;height:42px;border-radius:12px;display:grid;place-items:center}
+.glist .t .m{width:28px}
+.glist small{display:block;font-size:11px;color:var(--ink2)}
+.glist em{font-style:normal;font-size:12px;color:var(--ink2)}
+
+
+/* ---------- signature screen: Home from the lo-fi wireframe ---------- */
+.hs-label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--ink2);margin-bottom:12px}
+.hs{display:grid;grid-template-columns:172px minmax(0,1fr) 232px;gap:20px;padding:22px;background:var(--hs-bg,var(--canvas));border:var(--bd);border-radius:calc(var(--r) + 6px);box-shadow:var(--sh);outline:1px solid var(--line-soft);outline-offset:-1px;align-items:start}
+@media(max-width:940px){.hs{grid-template-columns:1fr}.hs-right{display:grid;grid-template-columns:1fr 1fr;gap:14px}}
+.hs-left{display:grid;gap:18px;position:sticky;top:60px}
+.hs-logo{--fill:var(--red);width:92px}
+.dir-c .hs-logo{--fill:var(--sunshine)}
+.hs-nav{display:grid;gap:4px}
+.hs-nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--r-sm);font-weight:700;font-size:14px;color:var(--ink);cursor:pointer}
+.hs-nav a .m{width:28px;--fill:currentColor}
+.hs-nav a.on{background:var(--bar-on-bg);color:var(--bar-on-fg)}
+.hs-main,.hs-right{display:grid;gap:14px;min-width:0}
+.hs-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.hs-card{background:var(--surface);border:var(--bd);border-radius:var(--r);box-shadow:var(--sh);padding:16px;color:var(--ink)}
+.hs-card h4{font-family:var(--display);font-weight:var(--dw);font-size:20px;line-height:1.1;margin:6px 0 2px;letter-spacing:var(--dls,0)}
+.hs-card b{font-weight:700}
+.hs-row{display:flex;gap:12px;align-items:center}
+.hs-sm{font-size:12px;color:var(--ink2)}
+.hs-tag{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--eyebrow);display:block}
+.dir-c .hs-tag{color:var(--lipstick)}
+.hs-media{background:var(--feat-bg);color:var(--feat-fg);border:var(--feat-bd,0);border-radius:var(--r-sm);padding:30px 18px;margin:10px 0 0}
+.hs-media h4{font-size:24px;margin:0 0 4px}
+.hs-media span{font-size:13px;opacity:.85}
+.hs-convo{background:var(--toast-bg);color:var(--toast-fg)}
+.hs-convo .hs-tag{color:inherit;opacity:.8}
+.hs-convo h4{font-size:24px;margin:8px 0 12px}
+.hs-convo .input{background:rgba(255,255,255,.55);border:0;color:var(--toast-fg)}
+.hs-app{background:var(--feat-bg);color:var(--feat-fg)}
+.hs-app .hs-tag,.hs-app .hs-sm{color:inherit;opacity:.85}
+.hs-app .btn{background:var(--feat-btn-bg);color:var(--feat-btn-fg)}
+.hs-phone{--pbg:var(--canvas);width:300px;padding-bottom:84px}
+.hs-tabs{position:absolute;left:10px;right:10px;bottom:10px;padding:6px}
+.hs-tabs .m{width:30px}
+.hs-tabs button{font-size:10px;padding:6px 0}
+.hs-tabs .rs{background:var(--accent);color:var(--on-accent);border-radius:var(--rb);margin-top:-14px;box-shadow:0 6px 14px rgba(0,0,0,.2)}
+.hs-tabs .rs .m{--fill:var(--on-accent)}
+.dir-f .hs-tabs .rs{background:var(--sunshine);color:var(--midnight)}.dir-f .hs-tabs .rs .m{--fill:var(--midnight)}
+.hs-notes{background:var(--surface);border:var(--bd);border-radius:var(--r);padding:18px;font-size:14px;align-self:start;color:var(--ink)}
+.hs-notes ul{margin:8px 0 0;padding-left:18px;display:grid;gap:6px}
+.phone{background:var(--pbg,var(--canvas));color:var(--ink)}
+.dir-e .hs{--hs-bg:rgba(251,247,240,.45)}
+.dir-e .hs-phone{--pbg:linear-gradient(180deg,var(--sand),var(--petal))}
+.dir-f .hs-phone{--pbg:var(--sand)}
+.dir-f .hs-card{background:rgba(68,48,85,.06)}
+.dir-f .hs-convo{background:var(--lilac)}
+.dir-f .hs-app,.dir-f .hs-media{background:var(--petal);color:var(--midnight)}
+.dir-c .phone{border-color:#1b1226}
+.dir-g .hs-nav a.on{box-shadow:var(--sh)}
+
+/* ---------- compare ---------- */
+.cmp{padding-top:20px;padding-bottom:60px}
+.cmp h2{font-family:"Caprasimo";font-weight:400;font-size:40px;color:var(--red);margin:0 0 6px}
+.cmp h3{font-family:"Caprasimo";font-weight:400;font-size:26px;margin:44px 0 14px;color:var(--midnight)}
+.cmp-n{max-width:640px;margin:0 0 22px}
+.cmp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}.cmp-item{min-width:0}
+@media(max-width:900px){.cmp-grid{grid-template-columns:minmax(0,1fr)}}
+.cmp-item a.lbl{display:flex;align-items:baseline;gap:10px;margin-bottom:8px;text-decoration:none;color:var(--midnight);font-weight:700}
+.cmp-item .lbl b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--midnight);color:var(--sand);font-size:14px}
+.cmp-item .lbl span{font-size:17px}.cmp-item .lbl small{font-weight:500;opacity:.7}
+.cmp-view{border-radius:16px;overflow:hidden;border:1px solid #0002;position:relative}
+.cmp-view::after{content:"";position:absolute;left:0;right:0;bottom:0;height:60px;background:linear-gradient(transparent,rgba(255,255,255,.9));pointer-events:none}
+.cmp-in{width:1100px;padding:20px;background:var(--canvas)}
+.cmp-in.dir-e{background:radial-gradient(55% 40% at 12% 8%,rgba(237,121,185,.45),transparent 70%),radial-gradient(45% 38% at 92% 22%,rgba(244,184,79,.5),transparent 70%),radial-gradient(60% 40% at 55% 62%,rgba(224,206,251,.75),transparent 70%),var(--sand)}
+.cmp-in .hs{grid-template-columns:172px minmax(0,1fr) 232px!important}
+.cmp-in .hs-left{position:static}
+.cmp-phones{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:20px}
+.cmp-ph .lbl{font-weight:700;font-size:14px;margin-bottom:6px;color:var(--midnight)}
+.cmp-phbox{border-radius:20px;overflow:hidden;display:grid;place-items:start center;padding:12px 0 0;background:var(--canvas)}
+.cmp-phbox.dir-e{background:linear-gradient(180deg,var(--sand),var(--petal))}
+.cmp-phbox .hs-phone{margin:0}
+.cmp-tbl-wrap{overflow-x:auto;border:1px solid #0002;border-radius:16px}
+.cmp-tbl{border-collapse:collapse;min-width:1000px;width:100%;font-size:14px}
+.cmp-tbl th,.cmp-tbl td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid #0001}
+.cmp-tbl thead th{background:var(--midnight);color:var(--sand);position:sticky;top:0;font-size:14px}
+.cmp-tbl tbody th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#443055aa;width:96px;background:#faf6f0}
+.cmp-tbl tr:last-child td,.cmp-tbl tr:last-child th{border-bottom:0}
+.cmp-sw{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:1px solid #0003}
+</style>
+</head>
+<body>
+
+<nav class="top" aria-label="Directions">
+  <div class="m logo" role="img" aria-label="Club MFT"></div>
+  <strong>UI kit directions</strong>
+  <span class="sp"></span>
+  <a href="#compare">Compare</a><a href="#a">A Hot Mom Summer</a><a href="#b">B Nap Time</a><a href="#c">C After Bedtime</a>
+  <a href="#d">D Baby Mobile</a><a href="#e">E Morning Snuggles</a><a href="#f">F Sticker Chart</a><a href="#g">G Family Calendar</a>
+</nav>
+
+<header class="intro">
+  <h1>Seven ways to wear the palette.</h1>
+  <p>Round 1 (A–C) turned the volume up and down. Round 2 (D–G) is built from the UI snippets you collected: floating widgets, a peachy glow, blob stickers and a sidebar dashboard. Same seven Club MFT colors and the same components throughout. Each board follows the layout you liked (type, color roles, then a components library) and shows the pieces the Club MFT app and site will actually need: events, RSVP, chat, calendar, mom friends, notifications.</p>
+  <p style="font-size:15px;opacity:.75">Every direction swaps typography. Fonts here are Google Fonts stand-ins you can preview right now; Caprasimo is the brand's own. The only colors outside your seven are two derived tints, flagged below where used (a lighter paper in B, a deeper midnight canvas in C).</p>
+  <div class="compare">
+    <a href="#a"><div class="strip"><i style="--w:5;background:#D33141"></i><i style="--w:3;background:#F4B84F"></i><i style="--w:2;background:#ED79B9"></i><i style="--w:2;background:#E0CEFB"></i><i style="--w:1;background:#443055"></i></div><div class="cb"><b>A · Hot Mom Summer</b><span>Color-forward. Red on petal, sticker shadows, Caprasimo everywhere.</span></div></a>
+    <a href="#b"><div class="strip"><i style="--w:10;background:#F5EDE2"></i><i style="--w:4;background:#443055"></i><i style="--w:2;background:#E0CEFB"></i><i style="--w:1;background:#F7D1E8"></i><i style="--w:.6;background:#D33141"></i></div><div class="cb"><b>B · Nap Time</b><span>Understated. Sand and ink, red used like a pen mark. Serif headlines.</span></div></a>
+    <a href="#c"><div class="strip"><i style="--w:8;background:#2D1F3C"></i><i style="--w:5;background:#443055"></i><i style="--w:3;background:#ED79B9"></i><i style="--w:2;background:#F4B84F"></i><i style="--w:1;background:#E0CEFB"></i></div><div class="cb"><b>C · After Bedtime</b><span>The third option: dark mode. Midnight takes over, pink and sunshine glow.</span></div></a>
+    <a href="#d"><div class="strip"><i style="--w:9;background:#F5EDE2"></i><i style="--w:3;background:#443055"></i><i style="--w:2;background:#D33141"></i><i style="--w:2;background:#F4B84F"></i><i style="--w:2;background:#E0CEFB"></i></div><div class="cb"><b>D · Baby Mobile</b><span>Round 2. Soft bento cards with colored glows. Red Hat Display.</span></div></a>
+    <a href="#e"><div class="strip"><i style="--w:3;background:#F5EDE2"></i><i style="--w:3;background:#F7D1E8"></i><i style="--w:3;background:#ED79B9"></i><i style="--w:3;background:#F4B84F"></i><i style="--w:2;background:#E0CEFB"></i></div><div class="cb"><b>E · Morning Snuggles</b><span>Round 2. Blurry gradients, frosted cards, centered serif.</span></div></a>
+    <a href="#f"><div class="strip"><i style="--w:8;background:#F5EDE2"></i><i style="--w:3;background:#443055"></i><i style="--w:2;background:#E0CEFB"></i><i style="--w:2;background:#F4B84F"></i><i style="--w:2;background:#F7D1E8"></i></div><div class="cb"><b>F · Sticker Chart</b><span>Round 2. Sticker blobs, pill tab bar, cheeky headlines. Gabarito.</span></div></a>
+    <a href="#g"><div class="strip"><i style="--w:6;background:#F5EDE2"></i><i style="--w:3;background:#FBF7F0"></i><i style="--w:2;background:#E0CEFB"></i><i style="--w:2;background:#F7D1E8"></i><i style="--w:2;background:#443055"></i></div><div class="cb"><b>G · Family Calendar</b><span>Round 2. Web dashboard: sidebar, greeting, pastel cards. Rubik.</span></div></a>
+  </div>
+</header>
+
+<section class="cmp wrap" id="compare">
+  <h2>Signature screens, side by side</h2>
+  <p class="cmp-n">The Home feed from your wireframe in all seven directions, then the mobile view, then a cheat sheet. Scroll down to a letter for the full board.</p>
+  <div class="cmp-grid" id="cmp-grid"></div>
+  <h3>Mobile</h3>
+  <div class="cmp-phones" id="cmp-phones"></div>
+  <h3>Cheat sheet</h3>
+  <div class="cmp-tbl-wrap"><table class="cmp-tbl" id="cmp-tbl"></table></div>
+</section>
+<div id="mount"></div>
+
+<template id="tpl">
+<div class="kit wrap">
+  <div class="k-head">
+    <div>
+      <div class="k-eyebrow">{{eyebrow}}</div>
+      <h2 class="k-title">{{title}}</h2>
+      <p class="k-lede">{{lede}}</p>
+    </div>
+    <div class="k-dial" aria-label="How much of each color">{{dial}}</div>
+  </div>
+
+  <section class="k-sec" style="margin-top:0">
+    <h3>Typography</h3>
+    <p class="n">{{typeNote}}</p>
+    <div class="specimen">
+      <div class="spec-card">
+        <div class="nm">{{dispName}} · display</div>
+        <div class="big" style="font-family:var(--display);font-weight:var(--dw)">Aa</div>
+        <div class="d">It goes so fast.</div>
+        <div class="b">{{bodyName}} for everything else. Moms deserve joy, identity, connection and mental-health support that doesn't create more work for them.</div>
+      </div>
+      <div class="spec-card scale">
+        <div><small>Headline</small><span class="s-h1">Find your people</span></div>
+        <div><small>Title</small><span class="s-h2">Stroller Strut &amp; Stretch</span></div>
+        <div><small>Voice</small><span class="s-voice">No goals. No catching up. Just start where you are.</span></div>
+        <div><small>Body</small><span class="s-body">Bring the baby, a coffee, and whatever mood you're in.</span></div>
+        <div><small>Label</small><span class="s-label">{{labelSample}}</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="k-sec">
+    <h3>Color roles</h3>
+    <p class="n">{{roleNote}}</p>
+    <div class="roles">{{roles}}</div>
+  </section>
+
+  {{sigsec}}
+  <section class="k-sec">
+    <h3>Components library</h3>
+    <p class="n">{{compNote}}</p>
+    <div class="comps">
+
+      <div class="panel"><span class="cap">Buttons</span>
+        <div class="stack">
+          <button class="btn p">{{cta}}</button>
+          <button class="btn s">Add to calendar</button>
+          <button class="btn t">Not now</button>
+          <button class="btn g"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.5 12.2c0-.8-.1-1.5-.2-2.2H12v4.3h5.9a5 5 0 0 1-2.2 3.3v2.7h3.5c2.1-1.9 3.3-4.7 3.3-8.1z"/><path fill="#34A853" d="M12 23c3 0 5.4-1 7.2-2.7l-3.5-2.7c-1 .7-2.2 1-3.7 1-2.8 0-5.2-1.9-6-4.5H2.4v2.8A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M6 14.1a6.6 6.6 0 0 1 0-4.2V7.1H2.4a11 11 0 0 0 0 9.8z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3 .6 4.2 1.6l3.1-3.1A11 11 0 0 0 2.4 7.1L6 9.9c.8-2.6 3.200-4.500 6-4.500z"/></svg>Sign up with Google</button>
+        </div>
+      </div>
+
+      <div class="panel"><span class="cap">Tab bar · the five icons</span>
+        <div class="tabbar">
+          <button class="on"><div class="m i-feel"></div>Feel</button>
+          <button><div class="m i-move"></div>Move</button>
+          <button><div class="m i-play"></div>Play</button>
+          <button><div class="m i-learn"></div>Learn</button>
+          <button><div class="m i-together"></div>Together</button>
+        </div>
+      </div>
+
+      <div class="next"><div class="m i-play deco" style="--fill:{{decoFill}}"></div>
+        <div class="k"><span class="dot-live"></span>Up next · tomorrow 10:00</div>
+        <h4>Glitter &amp; Glue Playdate</h4>
+        <div class="row"><span>Maple Park pavilion<br>6 moms going</span><button class="btn sm">I'm in</button></div>
+      </div>
+
+      <div class="event">
+        <div class="hd"><div class="tile"><div class="m i-move"></div></div>
+          <div><h4>Stroller Strut</h4><div class="meta">Sat, Dec 19 · 9:00 am · 1.2 mi</div></div></div>
+        <div class="chips"><span class="chip on">Move</span><span class="chip">Babies 0–12 mo</span><span class="chip">Free</span></div>
+        <div class="ft"><span class="spots"><b>4 spots</b> left of 12</span><button class="btn p sm">RSVP</button></div>
+      </div>
+
+      <div class="panel cal"><span class="cap">Calendar</span>
+        <div class="mo">December 2026<span>‹ &nbsp;›</span></div>
+        <div class="g" data-cal></div>
+      </div>
+
+      <div class="panel slider"><span class="cap">Filters</span>
+        <div class="lab"><span>Distance from you</span><span>4 mi</span></div>
+        <div class="track"><div class="fill"></div><div class="thumb"></div></div>
+        <div class="ends"><span>1 mi</span><span>25 mi</span></div>
+        <div style="height:18px"></div>
+        <div class="seg"><span class="on">Events</span><span>Groups</span></div>
+      </div>
+
+      <div class="panel"><span class="cap">Fields &amp; chips</span>
+        <div class="stack">
+          <div class="field"><label>Search</label><div class="input"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Events, groups, moms…</span></div></div>
+          <div class="field"><label>Your name</label><div class="input" style="color:var(--ink)"><span style="color:var(--ink)">Jordan</span></div><div class="helper">Just a first name is fine.</div></div>
+          <div class="chips"><span class="chip on">Today</span><span class="chip">This weekend</span><span class="chip">Evenings</span><span class="chip">Virtual</span></div>
+        </div>
+      </div>
+
+      <div class="panel"><span class="cap">Chat · mom friends</span>
+        <div class="chat">
+          <div class="bub in">Anyone else running on iced coffee and spite? Stroller Strut tomorrow?</div>
+          <div class="bub out">Yes. I'll bring the good snacks.</div>
+          <div class="bub in">You're an angel. Save me a spot 💛</div>
+          <small>Delivered · 8:41 pm</small>
+        </div>
+      </div>
+
+      <div class="panel"><span class="cap">Mom friends nearby</span>
+        <div class="stack" style="gap:14px">
+          <div class="person"><div class="av" style="background:var(--p1);color:var(--on-p1)">MR</div><div class="who"><b>Maya R.</b><small>Baby 7 mo · 0.8 mi · loves Move</small></div><div class="round"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div></div>
+          <div class="person"><div class="av" style="background:var(--p2);color:var(--on-p2)">PK</div><div class="who"><b>Priya K.</b><small>Toddler 2 yr · 1.4 mi · loves Play</small></div><div class="round"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div></div>
+          <div class="person"><div class="avs"><div class="av" style="background:var(--p1);color:var(--on-p1)">A</div><div class="av" style="background:var(--p2);color:var(--on-p2)">S</div><div class="av" style="background:var(--p3);color:var(--on-p3)">T</div></div><div class="who"><b>Tuesday Together</b><small>+ 18 moms · meets weekly</small></div></div>
+        </div>
+      </div>
+
+      <div class="toast"><div class="m i-feel"></div><div><b>You're on the list</b><span>Stroller Strut, Sat 9:00 am. We'll nudge you the night before.</span></div></div>
+
+      <div class="panel"><span class="cap">Stickers &amp; badges</span>
+        <div class="stk">
+          <div class="sticker round-s" style="--rot:-6deg">YOU'RE NOT BEHIND</div>
+          <div class="sticker pill" style="--rot:3deg">cry when the baby cries</div>
+          <div class="sticker sq" style="--rot:5deg">KITCHEN DANCE FLOOR</div>
+        </div>
+      </div>
+
+      <div class="panel"><span class="cap">Section header · voice</span>
+        <h4 style="font-family:var(--display);font-weight:var(--dw);font-size:30px;line-height:1.02;letter-spacing:var(--dls,0);color:var(--title)">{{sectionHead}}</h4>
+        <p style="font-family:var(--voice);font-style:italic;font-size:17px;margin-top:8px;color:var(--ink2)">No goals. No catching up. Just start where you are.</p>
+      </div>
+
+    </div>
+  </section>
+</div>
+</template>
+
+<template id="sig-home">
+<div class="hs-label">Desktop · Home (regular member)</div>
+<div class="hs">
+ <aside class="hs-left"><div class="m logo hs-logo"></div>
+  <nav class="hs-nav"><a class="on"><div class="m i-together"></div>Home</a><a><div class="m i-move"></div>Practice</a><a><div class="m i-play"></div>Connect</a><a><div class="m i-learn"></div>Gather</a></nav>
+  <button class="btn s" style="width:100%">I need a reset</button></aside>
+ <main class="hs-main">
+  <div class="hs-top"><div class="chips"><span class="chip on">Everything</span><span class="chip">Practices</span><span class="chip">From moms</span><span class="chip">From hosts</span></div><div class="av" style="background:var(--p1);color:var(--on-p1)">J</div></div>
+  <div class="hs-card"><div class="hs-row"><div class="av" style="background:var(--p1);color:var(--on-p1)">J</div><div class="input" style="flex:1"><span>What's one small root you chose today?</span></div><button class="btn p sm">Post</button></div>
+   <div style="margin-top:12px"><div class="chips"><span class="chip on">Just sharing</span><span class="chip">Just venting</span><span class="chip">Has anyone been through this?</span></div></div></div>
+  <div class="hs-card"><span class="hs-tag">Today · Thu Dec 3 · Move</span><div class="hs-media"><h4>▶ Get Grounded with MB</h4><span>Week 1: Arrive</span></div><div class="chips" style="margin-top:12px"><span class="chip">Needed this</span><span class="chip">Did it</span><span class="chip">Save</span></div></div>
+  <div class="hs-card"><div class="hs-row"><div class="av" style="background:var(--p2);color:var(--on-p2)">E</div><div><b>Elizabeth + Sarah</b><div class="hs-sm">Pinned · Beta welcome</div></div></div><p style="margin-top:10px">Use the club as much or as little as feels doable, then tell us what's working and what isn't.</p><div class="chips" style="margin-top:12px"><span class="chip">Rock on</span><span class="chip">Share feedback</span></div></div>
+  <div class="hs-card hs-convo"><span class="hs-tag">Conversation card · Week 1</span><h4>This week's question goes here</h4><div class="input"><span style="color:inherit;opacity:.7">My answer…</span></div></div>
+  <div class="hs-card"><div class="hs-row"><div class="av" style="background:var(--p3);color:var(--on-p3)">S</div><div><b>Sample Member</b><div class="hs-sm">Toddler Years · 2h · Just venting</div></div></div><p style="margin-top:10px">Hid in the pantry and did the 4-6 breath. Ate three crackers. Counting it.</p><div class="chips" style="margin-top:12px"><span class="chip">Same</span><span class="chip">Go you</span><span class="chip">4 replies</span></div></div>
+  <div class="hs-card hs-row"><div class="av" style="background:var(--p2);color:var(--on-p2)">10</div><div style="flex:1"><b>10 Minutes Today</b><div class="hs-sm">Someone has ten minutes free. Practice together?</div></div><button class="btn s sm">I'm in</button></div>
+  <p class="hs-sm" style="text-align:center">You're caught up. Go be a person.</p>
+ </main>
+ <aside class="hs-right">
+  <div class="hs-card"><span class="hs-tag">Wednesdays · 7:30pm MT</span><h4>Club Night</h4><div class="hs-sm">9:30 ET · 8:30 CT · 6:30 PT</div><button class="btn p sm" style="margin-top:12px;width:100%">Join live</button></div>
+  <div class="hs-card"><span class="hs-tag">Coming up</span><p style="margin:6px 0 0;line-height:1.7"><b>Dec 14</b> · My Smart Friend: Ann Odom<br><b>Dec 30</b> · Monthly Breakdown<br><b>Jan 14</b> · Launch Party, Denver</p><div class="hs-sm" style="margin-top:6px">See all →</div></div>
+  <div class="hs-card"><span class="hs-tag">December soundtrack</span><h4>Rooting</h4><div class="hs-sm">Open →</div></div>
+  <div class="hs-card hs-app"><span class="hs-tag">Companion app · idea</span><h4>CLUB MFT in your pocket</h4><div class="hs-sm">Reset skills, today's practice and chat, one thumb away.</div><button class="btn p sm" style="margin-top:12px;width:100%">Preview the app</button></div>
+ </aside>
+</div>
+<div class="hs-label" style="margin-top:34px">Mobile · Home with bottom nav</div>
+<div class="phones" style="justify-content:flex-start">
+ <div class="phone hs-phone"><div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+  <div class="hs-row" style="justify-content:space-between;margin:6px 0 10px"><div class="m logo hs-logo" style="width:54px"></div><div class="av" style="background:var(--p1);color:var(--on-p1);width:34px;height:34px;font-size:13px">J</div></div>
+  <div style="margin-bottom:10px"><div class="chips"><span class="chip on">Everything</span><span class="chip">Practices</span><span class="chip">From moms</span></div></div>
+  <div class="hs-card" style="padding:12px"><span class="hs-tag">Today · Move</span><div class="hs-media" style="padding:16px 12px"><h4 style="font-size:17px">▶ Get Grounded with MB</h4><span>Week 1: Arrive</span></div><div class="chips" style="margin-top:12px"><span class="chip">Needed this</span><span class="chip">Did it</span></div></div>
+  <div class="hs-card" style="padding:12px;margin-top:10px"><div class="hs-row"><div class="av" style="background:var(--p3);color:var(--on-p3)">S</div><div><b style="font-size:13px">Sample Member</b><div class="hs-sm">Toddler Years · 2h</div></div></div><p style="margin:8px 0 0;font-size:13px">Hid in the pantry and did the 4-6 breath. Counting it.</p></div>
+  <div class="tabbar hs-tabs"><button class="on"><div class="m i-together"></div>Home</button><button><div class="m i-move"></div>Practice</button><button class="rs"><div class="m i-feel"></div>Reset</button><button><div class="m i-play"></div>Connect</button><button><div class="m i-learn"></div>Gather</button></div>
+ </div>
+ <div style="flex:1;min-width:260px;max-width:420px" class="hs-notes"><b>What this shows</b><ul><li>Home is a feed: practice of the day, host posts, mom posts, plus a conversation card.</li><li>"I need a reset" is always one tap away: a button on desktop, the center tab on mobile.</li><li>Right rail on desktop (Club Night, Coming up, soundtrack, app teaser) disappears on mobile.</li><li>Icons on the nav are placeholders from the five brand icons; the wireframe has text only.</li></ul></div>
+</div></template>
+<script>
+const SWATCH = {red:"#D33141",petal:"#F7D1E8",lipstick:"#ED79B9",midnight:"#443055",lilac:"#E0CEFB",sunshine:"#F4B84F",sand:"#F5EDE2"};
+const roleBox=(name,role,hex,fg,extra='')=>`<div class="role" style="background:${hex};--fg:${fg};${extra}"><b>${name}</b><em>${role}</em><em>${hex}</em></div>`;
+const dial=(rows)=>rows.map(([n,v,c])=>`<div class="row"><span>${n}</span><div class="bar"><i style="--v:${v}%;--c:${c}"></i></div><span>${v}%</span></div>`).join('');
+
+const DIRS=[
+ {id:'a',cls:'dir-a',
+  sigNote:'The Home feed from the lo-fi wireframe, in sticker mode: outlined cards with offset shadows, a sunshine active tab, a red \'Post\' and a loud Reset button. Reset is the center tab on mobile.',
+  eyebrow:'Direction A · Color-forward',
+  title:'Hot Mom Summer',
+  lede:'Trapper-keeper energy turned all the way up. Red is the hero, petal is the canvas, and every card gets a hard midnight outline and offset shadow like a sticker you just slapped on. Joy first, restraint never.',
+  dial:dial([['Red',34,SWATCH.red],['Petal',26,SWATCH.petal],['Sunshine',14,SWATCH.sunshine],['Lipstick',10,SWATCH.lipstick],['Lilac',8,SWATCH.lilac],['Midnight',8,SWATCH.midnight]]),
+  typeNote:'Caprasimo carries every headline, plus Jost (a Futura cousin) for body and ALL-CAPS buttons. Big, round, a little groovy, and it matches the logo.',
+  dispName:'Caprasimo', bodyName:'Jost Medium', labelSample:"LET'S GO · NOT NOW",
+  roleNote:'Played up: Red, Sunshine, Lipstick. Played down: Lilac and Sand stay in supporting roles. Midnight is outline-and-ink only, never a fill except the tab bar.',
+  roles:[roleBox('Red','Primary, headlines','#D33141','#F5EDE2'),roleBox('Petal','Canvas','#F7D1E8','#443055'),roleBox('Sunshine','Secondary, active','#F4B84F','#443055'),roleBox('Lipstick','Icon tiles, stickers','#ED79B9','#443055'),roleBox('Lilac','Chips, incoming','#E0CEFB','#443055'),roleBox('Sand','Cards','#F5EDE2','#443055'),roleBox('Midnight','Ink, outlines','#443055','#F5EDE2')].join(''),
+  compNote:'2px midnight outlines, 4px offset shadows, pill buttons, saturated fills. Everything looks like it could peel off.',
+  cta:"LET'S GO", decoFill:'#F4B84F', sectionHead:'Find your people.',
+  p:['#ED79B9|#443055','#F4B84F|#443055','#E0CEFB|#443055']},
+ {id:'b',cls:'dir-b',
+  sigNote:'The Home feed from the lo-fi wireframe, quiet: hairline cards, midnight buttons and a lilac active state. Red only appears in the logo. Best for a feed that carries heavy topics.',
+  eyebrow:'Direction B · Understated',
+  title:'Nap <em>Time</em>',
+  lede:'Same warmth, lower volume. Sand is the paper, midnight is the ink, and red appears the way a pen mark does: one deliberate moment per screen. Serif headlines give it a grown-up, editorial calm. The quirk lives in the icons and one sticker.',
+  dial:dial([['Sand',62,SWATCH.sand],['Midnight',22,SWATCH.midnight],['Lilac',8,SWATCH.lilac],['Petal',5,SWATCH.petal],['Red',3,SWATCH.red]]),
+  typeNote:'Fraunces, a soft, warm serif, for headlines and the italic voice; DM Sans for body and labels. Sentence case, no all-caps buttons, lots of air.',
+  dispName:'Fraunces', bodyName:'DM Sans', labelSample:'Let’s go · Not now',
+  roleNote:'Played up: Midnight and Sand. Played down: Red shrinks to accents (live dot, “spots left”, today’s date), Sunshine only on a single sticker. One derived tint, a slightly lighter paper (#FBF7F0), lets cards separate from the Sand canvas without shadows.',
+  roles:[roleBox('Sand','Canvas','#F5EDE2','#443055'),roleBox('Paper tint','Cards (derived)','#FBF7F0','#443055'),roleBox('Midnight','Ink, primary button','#443055','#F5EDE2'),roleBox('Lilac','Selected, tiles','#E0CEFB','#443055'),roleBox('Petal','Chips, toasts','#F7D1E8','#443055'),roleBox('Red','Accent only','#D33141','#F5EDE2'),roleBox('Sunshine','One sticker','#F4B84F','#443055')].join(''),
+  compNote:'Hairline borders, no shadows, 10–14px corners, midnight primary buttons. Color shows up as small tints rather than big fills.',
+  cta:"Let’s go", decoFill:'#F7D1E8', sectionHead:'Find your people.',
+  p:['#E0CEFB|#443055','#F7D1E8|#443055','#E0CEFB|#443055']},
+ {id:'c',cls:'dir-c',
+  sigNote:'The Home feed from the lo-fi wireframe, after dark: midnight cards on a deeper canvas, a glowing lipstick action color and a sunshine Club Night moment. Good for late-night scrolling.',
+  eyebrow:'Direction C · The wildcard',
+  title:'After Bedtime',
+  lede:'A dark mode for the hour when the baby is finally asleep and mom is finally a person again. Midnight becomes the whole room, pink and sunshine glow like a nightlight, and the shapes go soft and bubbly.',
+  dial:dial([['Midnight',58,SWATCH.midnight],['Lipstick',14,SWATCH.lipstick],['Sunshine',12,SWATCH.sunshine],['Lilac',10,SWATCH.lilac],['Sand',6,SWATCH.sand]]),
+  typeNote:'Bricolage Grotesque, a chunky, characterful grotesque with a retro wink, for headlines; Figtree for friendly, rounded body text. Tight tracking on big type.',
+  dispName:'Bricolage Grotesque', bodyName:'Figtree', labelSample:'Let’s go · Not now',
+  roleNote:'Played up: Midnight (as the surface), Lipstick and Sunshine as glow colors. Played down: Red and Petal nearly vanish, since Red on midnight fails contrast. One derived shade, a deeper midnight (#2D1F3C), sits behind the cards as the canvas.',
+  roles:[roleBox('Deep midnight','Canvas (derived)','#2D1F3C','#F5EDE2','border:1px solid rgba(224,206,251,.3)'),roleBox('Midnight','Cards','#443055','#F5EDE2','border:1px solid rgba(224,206,251,.3)'),roleBox('Lipstick','Primary, outgoing','#ED79B9','#443055'),roleBox('Sunshine','Accent, featured','#F4B84F','#443055'),roleBox('Lilac','Secondary text','#E0CEFB','#443055'),roleBox('Sand','Primary text','#F5EDE2','#443055'),roleBox('Red','Alerts only','#D33141','#F5EDE2')].join(''),
+  compNote:'Soft glow shadows, 18–28px corners, translucent fills, one gradient moment per screen. The featured card is solid Sunshine, like a lit window.',
+  cta:"Let’s go", decoFill:'#443055', sectionHead:'Find your people.',
+  p:['#ED79B9|#443055','#F4B84F|#443055','#E0CEFB|#443055']}
+
+ ,{id:'d',cls:'dir-d',
+  sigNote:'The Home feed from the lo-fi wireframe as soft floating cards. The conversation card glows sunshine, the app teaser glows lilac, and every card separates by shadow alone.',
+  eyebrow:'Direction D · Floating widgets',
+  title:'Baby Mobile',
+  lede:'The app as a wall of small, friendly widgets: today, your village, a quote you needed, a stroller-miles ring. Calm paper background, soft shadows, and two or three cards per screen allowed to glow.',
+  dial:dial([['Sand',54,SWATCH.sand],['Midnight',18,SWATCH.midnight],['Red',10,SWATCH.red],['Sunshine',8,SWATCH.sunshine],['Lilac',7,SWATCH.lilac],['Petal',3,SWATCH.petal]]),
+  typeNote:'Red Hat Display throughout (the same open geometric feel as your reference): bold, tightly tracked for big numbers, regular for body. No second typeface; the numbers do the talking.',
+  dispName:'Red Hat Display', bodyName:'Red Hat Display Regular', labelSample:'Join · Follow · RSVP',
+  roleNote:'Played up: Sunshine and Lilac as glowing feature cards; Red as the single action color (outlined or solid). Played down: Midnight is text only; Lipstick is absent. Cards use the same lighter paper tint (#FBF7F0) as direction B.',
+  roles:[roleBox('Sand','Canvas','#F5EDE2','#443055'),roleBox('Paper tint','Widgets (derived)','#FBF7F0','#443055'),roleBox('Red','Actions, one accent','#D33141','#F5EDE2'),roleBox('Sunshine','Glow card','#F4B84F','#443055'),roleBox('Lilac','Glow card, chat','#E0CEFB','#443055'),roleBox('Petal','Icon circles, today','#F7D1E8','#443055'),roleBox('Midnight','Text','#443055','#F5EDE2')].join(''),
+  compNote:'No borders anywhere, 24px corners, shadows doing the separating. Buttons are pills; the outlined red pill is the signature ("Join", "Follow").',
+  cta:'Join the club', decoFill:'#D33141', sectionHead:'Find your people.',
+  p:['#F7D1E8|#D33141','#F4B84F|#443055','#E0CEFB|#443055']}
+ ,{id:'e',cls:'dir-e',
+  sigNote:'The Home feed from the lo-fi wireframe over a sunrise gradient, with frosted cards and serif card titles. The conversation card picks up the petal glow.',
+  eyebrow:'Direction E · Glow',
+  title:'Morning Snuggles',
+  lede:'The gentlest option and the most editorial. Big italic-friendly serif headlines, a gradient that feels like the sun coming up on a rough morning, and frosted glass cards that let it show through.',
+  dial:dial([['Sand',36,SWATCH.sand],['Petal',16,SWATCH.petal],['Lipstick',14,SWATCH.lipstick],['Sunshine',12,SWATCH.sunshine],['Lilac',12,SWATCH.lilac],['Midnight',9,SWATCH.midnight],['Red',1,SWATCH.red]]),
+  typeNote:'Instrument Serif for headlines at large sizes (it needs room), centered; Hanken Grotesk for body, labels and numbers. Serif headline over sans details is the whole look.',
+  dispName:'Instrument Serif', bodyName:'Hanken Grotesk', labelSample:'Let’s go · Not now',
+  roleNote:'Played up: Petal, Lipstick, Sunshine and Lilac, used as blurred gradients rather than flat fills. Played down: Red nearly disappears (an alert dot), Midnight becomes the button color only. Text stays Midnight on every gradient so contrast holds.',
+  roles:[roleBox('Sand','Base under glow','#F5EDE2','#443055'),roleBox('Petal','Glow, toasts','#F7D1E8','#443055'),roleBox('Lipstick','Glow, accent','#ED79B9','#443055'),roleBox('Sunshine','Glow, streak','#F4B84F','#443055'),roleBox('Lilac','Glow, chat','#E0CEFB','#443055'),roleBox('Midnight','Buttons, text','#443055','#F5EDE2'),roleBox('Red','Tiny alerts','#D33141','#F5EDE2')].join(''),
+  compNote:'Frosted translucent cards with a white hairline, 26px corners, pink-tinted shadows. Primary button is a Midnight pill; the secondary is the gradient.',
+  cta:'Let’s go', decoFill:'#443055', sectionHead:'Find your people.',
+  p:['#ED79B9|#443055','#F4B84F|#443055','#E0CEFB|#443055']}
+ ,{id:'f',cls:'dir-f',
+  sigNote:'The Home feed from the lo-fi wireframe in blob mode: flat, borderless cards, a midnight pill tab bar and a lipstick Reset tab, which is the center tab on mobile.',
+  eyebrow:'Direction F · Blob pop',
+  title:'Sticker Chart',
+  lede:'The sticker sheet becomes the interface. Data shows up as fat colorful blobs instead of charts, the nav is a chunky midnight pill, and the headlines are short and cheeky ("Stay playful!").',
+  dial:dial([['Sand',48,SWATCH.sand],['Midnight',16,SWATCH.midnight],['Lilac',11,SWATCH.lilac],['Sunshine',10,SWATCH.sunshine],['Petal',8,SWATCH.petal],['Lipstick',7,SWATCH.lipstick]]),
+  typeNote:'Gabarito, a rounded geometric sans with a little attitude, for everything. Heavy and tightly tracked for headlines, medium for body. The blobs bring the character, so the type can stay simple.',
+  dispName:'Gabarito', bodyName:'Gabarito Medium', labelSample:'Add to calendar · RSVP',
+  roleNote:'Played up: Lilac, Sunshine, Petal and Lipstick as an even, candy-colored set of blobs. Played down: Red is gone from the UI and lives only in the logo and one alert; Midnight is the nav and primary button.',
+  roles:[roleBox('Sand','Canvas','#F5EDE2','#443055'),roleBox('Midnight','Nav, buttons','#443055','#F5EDE2'),roleBox('Lilac','Blob, incoming','#E0CEFB','#443055'),roleBox('Sunshine','Blob, active','#F4B84F','#443055'),roleBox('Petal','Blob, feature card','#F7D1E8','#443055'),roleBox('Lipstick','Blob, center +','#ED79B9','#443055'),roleBox('Red','Alert only','#D33141','#F5EDE2')].join(''),
+  compNote:'Flat fills, no borders or shadows, huge radii, blob-shaped icon tiles and a burst-shaped sticker. Primary button is Midnight, like the reference.',
+  cta:'Add to calendar', decoFill:'#D33141', sectionHead:'Stay playful!',
+  p:['#E0CEFB|#443055','#F4B84F|#443055','#ED79B9|#443055']}
+ ,{id:'g',cls:'dir-g',
+  sigNote:'The Home feed from the lo-fi wireframe with Family Calendar styling: a sand sidebar, roomy white-ish cards and small rectangular buttons. The closest to the wireframe\'s own layout.',
+  eyebrow:'Direction G · Web dashboard',
+  title:'Family Calendar',
+  lede:'For the website and any desktop view. A calm, roomy dashboard that says good morning to mom, shows her week at a glance and lets pastel cards (with the brand’s sticker shapes tucked in the corners) do the talking.',
+  dial:dial([['Sand',48,SWATCH.sand],['Paper tint',22,'#FBF7F0'],['Midnight',9,SWATCH.midnight],['Lilac',8,SWATCH.lilac],['Petal',7,SWATCH.petal],['Sunshine',5,SWATCH.sunshine],['Red',1,SWATCH.red]]),
+  typeNote:'Rubik, slightly rounded and very legible at small sizes, for everything. Medium weight, tight tracking at 38px for the greeting. Numbers and labels stay quiet so the cards carry the color.',
+  dispName:'Rubik', bodyName:'Rubik Regular', labelSample:'Add event · See what’s on',
+  roleNote:'Played up: Lilac, Petal and Sunshine as pastel course-style cards. Played down: Red is only the active nav icon and a date dot; Midnight is the primary button. Uses the lighter paper tint (#FBF7F0) for the main panel.',
+  roles:[roleBox('Sand','Sidebar, canvas','#F5EDE2','#443055'),roleBox('Paper tint','Main panel (derived)','#FBF7F0','#443055'),roleBox('Midnight','Primary button','#443055','#F5EDE2'),roleBox('Lilac','Card, selected','#E0CEFB','#443055'),roleBox('Petal','Card, accent','#F7D1E8','#443055'),roleBox('Sunshine','Card, progress','#F4B84F','#443055'),roleBox('Red','Active icon, dot','#D33141','#F5EDE2')].join(''),
+  compNote:'Quiet, 14–20px corners, soft shadows only on raised items, small Midnight rectangle buttons (not pills) for a more grown-up desktop feel.',
+  cta:'See what’s on', decoFill:'#D33141', sectionHead:'Good morning, Jordan.',
+  p:['#F7D1E8|#443055','#F4B84F|#443055','#E0CEFB|#443055']}
+];
+
+DIRS.forEach(d=>{d.sig=document.getElementById('sig-home').innerHTML});
+const tpl=document.getElementById('tpl').innerHTML;
+const mount=document.getElementById('mount');
+DIRS.forEach(d=>{
+  let html=tpl;
+  html=html.split('{{sigsec}}').join(d.sig?`<section class="k-sec"><h3>Signature screen · Home</h3><p class="n">${d.sigNote}</p>${d.sig}</section>`:'');
+  for(const k of ['eyebrow','title','lede','dial','typeNote','dispName','bodyName','labelSample','roleNote','roles','compNote','cta','decoFill','sectionHead']) html=html.split('{{'+k+'}}').join(d[k]);
+  const sec=document.createElement('section');
+  sec.id=d.id; sec.className='direction '+d.cls;
+  sec.innerHTML=html;
+  d.p.forEach((pair,i)=>{const [bg,fg]=pair.split('|');sec.style.setProperty('--p'+(i+1),bg);sec.style.setProperty('--on-p'+(i+1),fg);});
+  // calendar: Dec 2026 starts on Tuesday
+  const g=sec.querySelector('[data-cal]');
+  let cells='<b>S</b><b>M</b><b>T</b><b>W</b><b>T</b><b>F</b><b>S</b>';
+  cells+='<i class="dim">29</i><i class="dim">30</i>'.repeat(1);
+  for(let day=1;day<=31;day++){
+    let cls=[]; if([5,12,19,22].includes(day)) cls.push('ev'); if(day===18) cls.push('today'); if(day===19) cls.push('sel');
+    cells+=`<i class="${cls.join(' ')}">${day}</i>`;
+  }
+  g.innerHTML=cells;
+  mount.appendChild(sec);
+});
+
+/* ---- compare section ---- */
+(function(){
+  const ROWS=[
+   ['Mood',['Loud, joyful, sticker-sheet','Calm, editorial, grown-up','Cozy, glowing, late-night','Soft, airy, floating','Dreamy, gentle, reflective','Playful, chunky, cheeky','Tidy, roomy, organized']],
+   ['Type',['Caprasimo + Jost','Fraunces + DM Sans','Bricolage Grotesque + Figtree','Red Hat Display','Instrument Serif + Hanken Grotesk','Gabarito','Rubik']],
+   ['Cards',['Sand, 2px outline, offset shadow, on petal','Paper tint, hairline border, no shadow','Midnight on deep midnight, soft glow','Paper tint, big soft shadow, no border','Frosted glass over a gradient','Flat tinted fills, no border or shadow','Paper tint, light shadow, 20px corners']],
+   ['Main action',['<i class="cmp-sw" style="background:#D33141"></i>Red pill','<i class="cmp-sw" style="background:#443055"></i>Midnight rectangle','<i class="cmp-sw" style="background:#ED79B9"></i>Lipstick pill','<i class="cmp-sw" style="background:#D33141"></i>Red pill, outlined variant','<i class="cmp-sw" style="background:#443055"></i>Midnight pill','<i class="cmp-sw" style="background:#443055"></i>Midnight pill','<i class="cmp-sw" style="background:#443055"></i>Midnight rectangle']],
+   ['"I need a reset"',['Sunshine pill, outlined','Lilac, flat','Sunshine glow, raised center tab','Sunshine pill','Pink-to-sunshine gradient','Sunshine center tab','Petal, flat']],
+   ['Red is used for',['Primary action, headlines','One accent per screen','Almost nothing (alerts)','Actions and today','Almost nothing','Almost nothing','Logo and a date dot']],
+   ['Best for',['First impressions, events, the public site','The feed, heavy topics, long reading','Night-time use in the member app','Home dashboards and widgets','Onboarding, hero moments, reflection','The mobile app, bite-size content','The logged-in desktop site']],
+   ['Watch out for',['Visually loud for long reading','Least of the middle-school quirk; leans on icons','Needs a light-mode twin; adds a derived dark shade','Everything weighs the same; shadows are soft','Text contrast over gradients; small serif text','Blob data needs care to stay readable','Least brand personality unless shapes are added']],
+  ];
+  const order=DIRS.map(d=>({id:d.id,name:d.title.replace(/<[^>]+>/g,'').replace(/&amp;/g,'&'),sec:document.getElementById(d.id)}));
+  const grid=document.getElementById('cmp-grid'), phones=document.getElementById('cmp-phones');
+  const fit=[];
+  order.forEach(o=>{
+    const cls=o.sec.className.replace('direction','').trim(), style=o.sec.getAttribute('style')||'';
+    const hs=o.sec.querySelector('.hs'), ph=o.sec.querySelector('.hs-phone');
+    const it=document.createElement('div'); it.className='cmp-item';
+    it.innerHTML=`<a class="lbl" href="#${o.id}"><b>${o.id.toUpperCase()}</b><span>${o.name}</span><small>full board →</small></a><div class="cmp-view"><div class="cmp-in ${cls}" style="${style}"></div></div>`;
+    it.querySelector('.cmp-in').appendChild(hs.cloneNode(true));
+    grid.appendChild(it); fit.push([it.querySelector('.cmp-view'),it.querySelector('.cmp-in')]);
+    const pi=document.createElement('div'); pi.className='cmp-ph';
+    pi.innerHTML=`<div class="lbl">${o.id.toUpperCase()} · ${o.name}</div><div class="cmp-phbox ${cls}" style="${style}"></div>`;
+    pi.querySelector('.cmp-phbox').appendChild(ph.cloneNode(true));
+    phones.appendChild(pi);
+  });
+  const tbl=document.getElementById('cmp-tbl');
+  tbl.innerHTML='<thead><tr><th></th>'+order.map(o=>`<th>${o.id.toUpperCase()} · ${o.name}</th>`).join('')+'</tr></thead><tbody>'+ROWS.map(([h,c])=>`<tr><th>${h}</th>${c.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')+'</tbody>';
+  function resize(){
+    fit.forEach(([v,i])=>{const z=v.clientWidth/1100;i.style.zoom=z;v.style.maxHeight=Math.round(1050*z)+'px';});
+    const pw=phones.firstElementChild?phones.firstElementChild.clientWidth:190, z=Math.min(.62,pw/330);
+    phones.querySelectorAll('.hs-phone').forEach(p=>p.style.zoom=z);
+  }
+  resize(); addEventListener('resize',resize);
+})();
+</script>
+</body>
+</html>
