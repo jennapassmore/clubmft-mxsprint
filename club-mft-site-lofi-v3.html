@@ -107,11 +107,8 @@ label.lb{display:block;font-size:12px;color:var(--mute);margin-bottom:3px}
 .strandbtn:hover{background:#eee}
 .strandbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #222}
 .strandsgrid{grid-template-columns:1fr!important}
-.mobthumb{display:flex;min-height:170px;margin:0 0 18px;justify-content:center;align-items:center;font-size:28px}
 @media(max-width:960px){
  .strandsgrid{grid-template-columns:1fr!important}
- #daycar{min-height:300px;display:flex;flex-direction:column;justify-content:space-between}
- #daycar .btn{font-size:16px}
 }
 @media(max-width:960px){.bottom{overflow:visible;align-items:flex-end}}
 /* reset: center and bigger */
@@ -156,6 +153,62 @@ label.lb{display:block;font-size:12px;color:var(--mute);margin-bottom:3px}
 .dotpair a:hover{background:#eee}
 .dotpair .pic{flex:none;width:64px;height:48px;background:#ddd;border-radius:6px;display:grid;place-items:center;font-size:10px;color:#555}
 @media(prefers-reduced-motion:reduce){.dotpad .thedot{transition:none}.dotpad .thedot::after{animation:none!important}}
+/* v3: this week, by day or by length */
+.wk{container-type:inline-size}
+.wk button{font:inherit;color:#222;cursor:pointer;background:none;border:0;padding:0}
+.wk button:focus-visible{outline:3px solid #222;outline-offset:2px}
+.wk .wksw{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:44px;margin-bottom:14px}
+.wksw span{flex:1;font-size:14px;color:#666;line-height:1.25;text-align:left}
+.wksw span:first-child{text-align:right}
+.wksw span.on{color:#222;font-weight:700}
+.wksw small{display:block;font-size:12px;font-weight:400}
+.wksw i{flex:none;position:relative;width:56px;height:30px;border-radius:99px;border:2px solid #222;background:#eee;transition:background .2s}
+.wksw i::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#222;transition:transform .22s}
+.wksw.len i{background:#bbb}.wksw.len i::after{transform:translateX(26px)}
+.wkstage{position:relative;overflow:hidden;border-radius:6px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.wkpic{display:grid;place-items:center;background:#ddd;aspect-ratio:2/1;font-size:30px;color:#222}
+.wk .wkarr{position:absolute;top:50%;width:44px;height:44px;margin-top:-22px;border-radius:50%;background:#fff;border:1.5px solid #222;font-size:18px;line-height:1}
+.wk .wkarr:hover{background:#eee}.wkarr.prev{left:12px}.wkarr.next{right:12px}
+.wk .wkarr[aria-disabled=true]{opacity:.35;cursor:default;background:#fff}
+.wkwhat{text-align:center}.wkwhat .tag{margin-top:14px}
+.wkwhat h2{font-size:23px;line-height:1.2;margin:6px 0 14px}
+.wkwhat .evcta{justify-content:center;margin-top:0}
+.wkwin{margin-top:18px}.wkwin:first-child{margin-top:0}
+.wkwin h3{font-size:15px;line-height:1.3;margin:0 0 7px}
+.wkwin h3 span{font-weight:400;color:#666;margin-left:6px}
+.wkwin.none{background:#eee;border:1px dashed #bbb;border-radius:8px;padding:11px 14px}
+.wkwin.none h3{margin:0;color:#767676}.wkwin.none h3 span{color:#767676}
+.wkr{border:1px solid #bbb;border-radius:8px;overflow:hidden;background:#fff}
+.wkr+.wkr{margin-top:7px}
+.wkr.on{border-color:#222;box-shadow:inset 0 0 0 1px #222}
+.wk .wkr>button{position:relative;display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 14px;min-height:58px;line-height:1.4}
+.wk .wkr>button:hover{background:#f6f6f6}
+.wk .wkr>button:focus-visible{outline-offset:-4px}
+.wkbar{position:absolute;inset:1px auto 1px 1px;background:#e4e4e4;border-radius:7px 0 0 7px;transform-origin:left;animation:wkgrow .45s ease-out}
+.wkstill .wkbar{animation:none}
+.wkn,.wke{position:relative}
+.wkn{flex:1;min-width:0}.wkn b{display:block}.wkn small{font-size:12px;color:#555}
+.wke{font-size:13px;color:#444;white-space:nowrap}
+.wkmore{padding:12px 14px 14px}.wkmore .evcta{margin-top:0}
+.wkflip{animation:wkflip .28s ease-out;transform-origin:top}
+.wkR{animation:wkR .24s ease-out}.wkL{animation:wkL .24s ease-out}
+@keyframes wkgrow{from{transform:scaleX(0)}}
+@keyframes wkflip{from{transform:rotateX(-80deg);opacity:0}}
+@keyframes wkR{from{transform:translateX(40px);opacity:0}}
+@keyframes wkL{from{transform:translateX(-40px);opacity:0}}
+@container (max-width:560px){
+ .wkwhat h2{font-size:20px}
+ .wkarr.prev{left:8px}.wkarr.next{right:8px}
+}
+@media(prefers-reduced-motion:reduce){.wk *{transition:none!important;animation:none!important}}
+/* v3: add to calendar */
+.cal{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center;vertical-align:middle}
+.cal button{border:1.5px solid #222;border-radius:99px;background:#fff;color:#222;padding:6px 14px;font-size:13px;font-weight:600;cursor:pointer}
+.cal button:hover{background:#eee}
+.cal .calin{border-color:#bbb;font-weight:400;padding:6px 11px}
+.cal .ok{font-size:13px;font-weight:600}
+.cal .undo{border:0;padding:6px 4px;font-weight:400;text-decoration:underline;color:#666}
+.evcta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
 </style>
 </head>
 <body>
@@ -163,6 +216,7 @@ label.lb{display:block;font-size:12px;color:var(--mute);margin-bottom:3px}
   <summary>Mockup controls · v3</summary>
   <nav class="chips" id="visit" aria-label="Preview Home as"><span>Preview Home as</span><button type="button" aria-pressed="false">First visit</button><button type="button" aria-pressed="true">Regular</button><button type="button" aria-pressed="false">Returning</button></nav>
   <nav class="chips" id="auth" aria-label="Preview as"><span>Preview as</span><button type="button" aria-pressed="true">Member</button><button type="button" aria-pressed="false">Visitor</button></nav>
+  <nav class="chips" aria-label="Sample week"><span>This Week has</span><button type="button" data-wk="sample:full" aria-pressed="true">Something for every time</button><button type="button" data-wk="sample:gap" aria-pressed="false">Nothing at 45 mins</button></nav>
   <nav class="chips" id="hlbar"><span>Changes from v2</span><button type="button" id="hl" aria-pressed="false">Outline what's new</button></nav>
 </details>
 <header class="topnav">
@@ -177,8 +231,8 @@ label.lb{display:block;font-size:12px;color:var(--mute);margin-bottom:3px}
     <main class="col" id="main"></main>
   </div>
   <aside class="side right">
-    <div class="card"><span class="tag">Wednesdays · 7:30pm MT</span><h3>Club Night</h3><p class="small">9:30 ET · 8:30 CT · 6:30 PT</p><a class="btn" href="#live" style="margin-top:8px">Join live</a></div>
-    <div class="card"><span class="tag">Coming up</span><div class="row" style="margin:8px 0"><span role="img" aria-label="Image" style="flex:none;width:48px;height:48px;background:#ddd;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;color:#555">image</span><span class="grow"><b>Dec 30</b> · Monthly Breakdown</span></div><div class="row" style="margin:8px 0"><span role="img" aria-label="Image" style="flex:none;width:48px;height:48px;background:#ddd;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;color:#555">image</span><span class="grow"><b>Jan 14</b> · Launch Party, Denver</span></div><a class="small" href="#calendar">See all →</a></div>
+    <div class="card"><span class="tag">Wednesdays · 7:30pm MT</span><h3>Club Night</h3><p class="small">9:30 ET · 8:30 CT · 6:30 PT</p><div class="evcta"><a class="btn" href="#live">Join live</a><span data-calslot="club-night"></span></div></div>
+    <div class="card"><span class="tag">Coming up</span><div class="row" style="margin:8px 0"><span role="img" aria-label="Image" style="flex:none;width:48px;height:48px;background:#ddd;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;color:#555">image</span><span class="grow"><b>Dec 30</b> · Monthly Breakdown<span class="evcta" data-calslot="breakdown"></span></span></div><div class="row" style="margin:8px 0"><span role="img" aria-label="Image" style="flex:none;width:48px;height:48px;background:#ddd;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;color:#555">image</span><span class="grow"><b>Jan 14</b> · Launch Party, Denver<span class="evcta" data-calslot="launch"></span></span></div><a class="small" href="#calendar">See all →</a></div>
     <div class="card"><span class="tag">December soundtrack</span><div id="sideplayer"></div><a class="small" href="#music">Open →</a></div>
     <div class="card app"><span class="tag" style="color:#f7a8d4">Companion app · idea</span><h3>CLUB MFT in your pocket</h3><p class="small">Reset skills, today's practice and chat, one thumb away.</p><a class="btn" href="club-mft-app-lofi-v3.html" style="margin-top:8px">Preview the app</a></div>
     <p class="small">Concept mockup, v2. Member names, posts and counts are made up.</p>
@@ -205,6 +259,12 @@ const tabsets={
 };
 const section=id=>id.startsWith('ev-')?'live':id.startsWith('class-')?'library':id.startsWith('skill-')?'reset':['move','feel','play','learn','together','archive'].includes(id)?'library':(Object.keys(tabsets).find(k=>tabsets[k].some(([p])=>p===id))||id);
 const head=(tag,title,sub)=>`<div class="hero"><span class="tag" style="color:#f7a8d4">${tag}</span><h1>${title}</h1><p>${sub}</p></div>`;
+// v3: add to calendar, the same button for every event. "tbd-" events have no date yet.
+const calState={};
+const calInner=k=>{const s=calState[k];if(!s)return `<button type="button" data-calgo="open">Add to calendar</button>`;if(s==='open')return ['Google','Apple','Outlook'].map(n=>`<button type="button" class="calin" data-calgo="${n}">${n}</button>`).join('');return `<span class="ok">✓ ${s==='tbd'?"We'll add it when there's a date":'On your calendar'}</span><button type="button" class="undo" data-calgo="undo">Undo</button>`;};
+const addCal=k=>`<span class="cal v3" data-cal="${k}" aria-live="polite">${calInner(k)}</span>`;
+const evPast=(y,m,d)=>new Date(y,m,d)<new Date(2026,11,24);
+const evKey=t=>/Club Night/.test(t)?'club-night':/Smart Friend/.test(t)?'smart-friend':/Breakdown/.test(t)?'breakdown':/Launch/.test(t)?'launch':'tbd-tour';
 const tile=(tag,title,text='',btn='',href='',v2=false)=>`<div class="card${v2?' v2':''}"><span class="tag">${tag}</span><h3>${title}</h3><p class="small">${text}</p>${btn?(href?`<a class="btn alt" href="#${href}" style="margin-top:10px">${btn}</a>`:`<button class="btn alt" style="margin-top:10px">${btn}</button>`):''}</div>`;
 const reacts=(...r)=>`<div class="react">${r.map(x=>`<button aria-pressed="false">${x}</button>`).join('')}</div>`;
 const post=(who,meta,body,r,type)=>`<article class="card" data-type="${type}"><div class="row"><div class="av">${who[0]}</div><div><b>${who}</b><div class="small">${meta}</div></div></div><p style="margin-top:10px">${body}</p>${reacts(...r)}</article>`;
@@ -235,7 +295,7 @@ const events={
 function bigPic(label='image'){return `<div role="img" aria-label="Image" style="aspect-ratio:16/9;width:100%;background:#ddd;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;color:#555">${label}</div>`;}
 function thumb(label='image'){return `<span role="img" aria-label="Image" style="flex:none;width:56px;height:56px;background:#ddd;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;color:#555">${label}</span>`;}
 function picCard(html,label){return html.replace('>','><div style="margin-bottom:8px">'+bigPic(label)+'</div>');}
-const eventView=k=>{const [a,b,c]=events[k];return head('Members only · '+a,b,c)+bigPic()+`<div class="card row"><div class="grow"><h3>${a}</h3><p class="small">9:30 ET · 8:30 CT · 6:30 PT</p></div><button class="btn alt" aria-pressed="false">Remind me</button><a class="btn" href="#live">Join live</a></div><p class="small">Mockup copy. Real details come from the events calendar.</p>`;};
+const eventView=k=>{const [a,b,c]=events[k];return head('Members only · '+a,b,c)+bigPic()+`<div class="card row"><div class="grow"><h3>${a}</h3><p class="small">9:30 ET · 8:30 CT · 6:30 PT</p></div>${k==='smart-friend'?'<a class="btn" href="#class-my-smart-friend-ann-odom">Watch the replay</a>':addCal(k)+'<a class="btn" href="#live">Join live</a>'}</div><p class="small">Mockup copy. Real details come from the events calendar.</p>`;};
 
 const threads={'CLUB MFT Chat':[['Elizabeth',"Week 1 is open: Arrive."],['Sample Member','Did it in my parked car.']],'Toddler Years':[['Another Sample','Anyone else up at 4am?']],'Denver & Front Range':[['Sample Member','Lake walk Saturday?']],'Private message':[['Another Sample','Want to practice together this week?']]};
 let thread='CLUB MFT Chat';
@@ -252,15 +312,8 @@ const firstVisit=()=>head('Start here',"You're in, Jenna.","Three small things, 
  steps.map(([id,title,text,action,go],i)=>`<div class="card row"><div class="av">${done.has(id)?'✓':i+1}</div><div class="grow"><h3>${title}</h3><p class="small">${text}</p></div><button type="button" class="btn ${done.has(id)?'alt':''}" data-step="${id}" data-go="${go}">${done.has(id)?'Done':action}</button></div>`).join('')+skip;
 const returning=()=>head('Welcome back',"No catching up needed.","It's good to see you. Here's one thing, if you want it.")+
  `<article class="card"><span class="tag">One thing to try · 2–3 min</span><div class="media"><h2>▶ Overstimulated · Go Dark &amp; Sigh</h2>Watch or just listen</div><p class="small">It works at almost any intensity.</p></article>
- <div class="card row"><div class="grow"><h3>Or just come say hi</h3><p class="small">Club Night is Wednesday, 7:30pm MT. Cameras optional.</p></div><a class="btn alt" href="#ev-club-night">Details</a></div>`+
+ <div class="card row"><div class="grow"><h3>Or just come say hi</h3><p class="small">Club Night is Wednesday, 7:30pm MT. Cameras optional.</p><div class="evcta">${addCal('club-night')}</div></div><a class="btn alt" href="#ev-club-night">Details</a></div>`+
  skip.replace('Skip to this week','Show me this week');
-const days=[['Mon','Learn','My Smart Friend replay: Ann Odom','class-my-smart-friend-ann-odom'],['Tue','Play','Mood playlist: Confidence Boost','music'],['Wed','Live','Club Night: The Mom Rage Jam, 7:30pm MT','ev-club-night'],['Thu','Move','Get Grounded with MB','class-get-grounded-with-mb'],['Fri','Move','The Drop with NRG: Freek-a-Leek','class-the-drop-with-nrg'],['Sat','Play','Mood playlist: Mood Boost','music'],['Sun','Feel',"Feelin' Journal, page 1",'resources']];
-let dayIdx=3;
-const dayMins=[45,3,60,20,15,3,5];
-let timeMax=0,timeOpen=false;
-const fitRow=fits=>`<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px">${[...fits].sort((x,y)=>dayMins[y]-dayMins[x]).slice(0,3).map(i=>`<button type="button" class="card" data-day-go="${i}" style="padding:8px 6px;text-align:center;cursor:pointer;font:inherit;display:flex;flex-direction:column;font-size:12px;line-height:1.35;overflow-wrap:anywhere"><span role="img" aria-label="Image" style="display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;width:100%;flex:none;background:#ddd;border-radius:4px;margin-bottom:6px;font-size:16px">▶</span><span class="tag" style="font-size:10px">${days[i][0]} · ${dayMins[i]} min</span><b>${days[i][2]}</b></button>`).join('')}</div>`;
-const timePick=()=>{const len=dayMins[dayIdx],opts=[5,10,15].filter(m=>m<len);if(!opts.length)return '';const link=(a,l)=>`<button type="button" ${a} style="border:0;background:none;padding:6px;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer">${l}</button>`;const fits=days.map((x,i)=>i).filter(i=>i!==dayIdx&&dayMins[i]<=timeMax);return `<div class="v2" style="margin-top:14px;text-align:center" aria-live="polite">${!timeOpen?link('data-notime="open"','Short on time?'):`<div style="border-top:1px solid var(--line);padding-top:12px"><b class="small" style="display:block;margin-bottom:6px">That's okay. How much time do you have?</b><div class="row" style="justify-content:center;gap:6px">${opts.map(m=>`<button type="button" class="btn ${timeMax===m?'':'alt'}" data-mins="${m}" aria-pressed="${timeMax===m}" style="padding:4px 12px;font-size:12px">${m} min</button>`).join('')}</div>${timeMax&&fits.length?fitRow(fits):''}${link('data-notime="close"','Never mind, keep this one')}</div>`}</div>`;};
-const dayCard=()=>{const [d,t,x,g]=days[dayIdx];return `<div class="row daydots" style="justify-content:center;margin-bottom:18px;gap:6px;flex-wrap:wrap">${days.map(([dd],i)=>`<button type="button" class="btn ${i===dayIdx?'':'alt'}" data-day-go="${i}" style="padding:3px 9px;font-size:12px" aria-label="${dd}" ${i===dayIdx?'aria-current="true"':''}>${dd}</button>`).join('')}</div><div class="row dayrow" style="justify-content:space-between;gap:18px;align-items:center"><button type="button" class="btn alt" data-day="-1" aria-label="Previous day">‹</button><div class="grow" style="text-align:center"><div class="media mobthumb">▶</div><span class="tag">${dayIdx===3?'Today · ':''}${d} · ${t} · about ${dayMins[dayIdx]} min</span><h2 style="margin:12px 0 18px">${x}</h2><a class="btn" href="#${g}">Open</a></div><button type="button" class="btn alt" data-day="1" aria-label="Next day">›</button></div>${timePick()}`;};
 const strandsCard=`<div class="card v2"><span class="tag">Five strands, one whole you</span><div class="grid strandsgrid">${[['move','Move','Get out of your head and into your body.'],['feel','Feel','Use your feelings as fuel.'],['play','Play','Joy with no agenda.'],['learn','Learn','Without the 3am Google rabbit hole.'],['together','Together',"Let's get weird together."]].map(([g,a,b])=>`<a class="card strandbtn" href="#${g}"><span role="img" aria-label="Icon" style="flex:none;width:44px;height:44px;border:1.5px dashed #666;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:10px;color:#666">icon</span><span style="flex:1;min-width:0"><h3>${a}</h3><p class="small">${b}</p></span><b>→</b></a>`).join('')}</div><a class="small" href="#start-here">New here? Open your guidebook →</a></div>`;
 const classMins=t=>({"You're In: How to Use CLUB MFT":4,'Meet the Faculty':6,'Reset Button 101':1,'Recess with Shelby':15,'Get Grounded with MB':20,'The Drop with NRG':10,'Monthly Teaching · Rooting':45,'Your First Exhale with Elizabeth':3,'Your First Exhale':3,'My Smart Friend: Ann Odom':60})[t]||(/^(Rage|Dread|Guilt|Overwhelm|Numb|Shame|Lonely|Over|Anx|Sad|Touched)/.test(t)?2:5);
 const sortBar=()=>`<div style="display:flex;justify-content:flex-end;margin:8px 0"><label class="small" style="display:flex;align-items:center;gap:6px">Sort by<select data-sort style="border:1px solid #bbb;border-radius:6px;padding:6px 8px;font:inherit;font-size:12px;background:#fff;color:#222;cursor:pointer"><option value="">Featured</option><option value="up">Time: shortest first</option><option value="down">Time: longest first</option></select></label></div>`;
@@ -312,9 +365,35 @@ const checkins=()=>{const list=allChecks(),keep=`<div class="card v3"><b>Only yo
  return `<div class="card v3"><span class="tag">December</span><h2 style="margin:4px 0 2px">${lone?`A lot of "${most[0][0]}" lately.`:"You've been all over the map."}</h2><p class="small" style="margin-bottom:10px">${lone?"No fixing required. Just good to know.":"That's allowed."}</p><div class="dotax">Feeling good</div><div class="dotpad histpad" role="img" aria-label="Your December check-ins: ${most.filter(m=>m[1]).map(m=>m[0]+', '+m[1]).join('; ')}"><span class="edge" style="left:4px">Low energy</span><span class="edge" style="right:4px">Buzzing</span>${feels.map(([n,x,y],i)=>{const d=by(i);return `<span class="spot ${d.length?'has':''}" style="left:${x}%;top:${y}%">${face(n)}${n}${d.length?'<br>'+d.map(([,j])=>`<i style="background:${j===0?'#222':j<4?'#999':'#ddd'}"></i>`).join(''):''}</span>`;}).join('')}</div><div class="dotax">Having a rough one</div><p class="small" style="margin-top:8px">Darker dots are more recent.</p></div>
  <div class="card v3"><h3 style="margin-bottom:8px">Lately</h3>${list.map(([d,i,t],j)=>`<div class="histrow"><span class="day">${d}</span><span class="grow"><b>${face(feels[i][0])}${feels[i][0]}</b>${t?`<br><span class="small">Then: ${t}</span>`:''}</span><button type="button" data-forget="${j}" aria-label="Forget ${d}, ${feels[i][0]}">Forget</button></div>`).join('')}</div>`+keep;};
 const dropDot=()=>{const [x,y]=feelSpot();return `<div class="card v3"><span class="tag">Or, start with how you feel</span><h2 style="margin:4px 0 2px">Where are you today?</h2><p class="small" style="margin-bottom:10px">Drag the dot. That's the whole practice.</p><div class="dotax">Feeling good</div><div class="dotpad ${feelIdx<0?'':'done'}" tabindex="0" role="group" aria-label="Feelings map. Use the arrow keys to move between feelings."><span class="edge" style="left:4px">Low energy</span><span class="edge" style="right:4px">Buzzing</span>${feels.map(([n,a,b],i)=>`<span class="spot ${i===feelIdx?'on':''}" style="left:${a}%;top:${b}%">${face(n)}${n}</span>`).join('')}<span class="thedot" style="left:${x}%;top:${y}%"></span></div><div class="dotax">Having a rough one</div><div class="dotres" aria-live="polite">${feelRes()}</div></div>`;};
-const week=()=>`<div class="card v2"><span class="tag">Week 4 · Dec 21–27</span><h1 style="margin:8px 0 22px;font-size:32px">Jenna, find your feet</h1><div id="daycar">${dayCard()}</div><p class="small" style="margin-top:26px;line-height:1.5">Take what fits today. New practices open every Sunday, and everything waits in your replay library, so there\'s nothing to catch up on.</p></div>`+
+// v3: this week, by day (carousel) or by length (ranked list). The time names are placeholders for Elizabeth and Sarah.
+const wkFull={d:'Mon',day:'Monday',s:'Learn',t:'My Smart Friend replay: Ann Odom',m:45,g:'class-my-smart-friend-ann-odom'};
+const wkGap={...wkFull,s:'Reset',t:'Overstimulated: Go Dark & Sigh',m:3,g:'reset'};
+const week7=[
+ wkFull,
+ {d:'Tue',day:'Tuesday',s:'Play',t:'Mood playlist: Confidence Boost',m:3,g:'music'},
+ {d:'Wed',day:'Wednesday',s:'Live',t:'Club Night: The Mom Rage Jam',m:60,live:1,g:'ev-club-night'},
+ {d:'Thu',day:'Thursday',s:'Move',t:'Get Grounded with MB',m:20,g:'class-get-grounded-with-mb'},
+ {d:'Fri',day:'Friday',s:'Move',t:'The Drop with NRG: Freek-a-Leek',m:15,g:'class-the-drop-with-nrg'},
+ {d:'Sat',day:'Saturday',s:'Play',t:'Mood playlist: Mood Boost',m:3,g:'music'},
+ {d:'Sun',day:'Sunday',s:'Feel',t:"Feelin' Journal, page 1",m:5,g:'resources'}
+];
+// lo = shortest practice that counts for this heading, m = longest
+const wkTimes=[
+ {lo:0,m:3,t:'2–3 mins',n:'Hiding in the bathroom'},
+ {lo:4,m:5,t:'5 mins',n:'Reheating your coffee'},
+ {lo:6,m:20,t:'20 mins',n:'Early for pickup'},
+ {lo:21,m:45,t:'45 mins',n:'An actual nap'},
+ {lo:46,m:60,t:'An hour',n:'Someone else has them'}
+];
+const wkToday=3;let dayIdx=wkToday,wkOpen=wkToday,wkLen=false;
+const wkMins=m=>m<=3?'2–3 mins':m+' mins';
+const wkCta=x=>`<div class="evcta"><a class="btn" href="#${x.g}" data-cls="${x.t}">Open</a>${x.live?addCal('club-night'):''}</div>`;
+const wkDay=dir=>{const x=week7[dayIdx],c=dir>0?'wkR':dir<0?'wkL':'';return `<div aria-live="polite"><div class="wkwhat"><div class="wkstage"><div class="wkpic ${c}" role="img" aria-label="Image">▶</div><button type="button" class="wkarr prev" data-wk="step:-1" aria-label="Previous day" aria-disabled="${dayIdx===0}">←</button><button type="button" class="wkarr next" data-wk="step:1" aria-label="Next day" aria-disabled="${dayIdx===6}">→</button></div><div class="${c}"><span class="tag">${x.live?'Wed 7:30pm MT · live':x.d+(dayIdx===wkToday?' · today':'')+' · '+x.s} · about ${wkMins(x.m)}</span><h2>${x.t}</h2>${wkCta(x)}</div></div></div>`;};
+const wkRow=i=>{const x=week7[i],on=i===wkOpen;return `<div class="wkr ${on?'on':''}"><button type="button" data-wk="row:${i}" aria-expanded="${on}"><span class="wkbar" style="width:${Math.max(4,x.m/60*100)}%"></span><span class="wkn"><b>${x.t}</b><small>${x.live?'Live · Wed 7:30pm MT':x.s+' · '+x.d+(i===wkToday?' · today':'')}</small></span><span class="wke">${wkMins(x.m)}</span></button>${on?`<div class="wkmore">${wkCta(x)}</div>`:''}</div>`;};
+const wkList=flip=>`<div class="${flip?'wkflip':'wkstill'}">${wkTimes.map(l=>{const it=week7.map((x,i)=>i).filter(i=>week7[i].m>=l.lo&&week7[i].m<=l.m).sort((a,b)=>week7[a].m-week7[b].m||a-b);return `<section class="wkwin ${it.length?'':'none'}"><h3>${l.t}<span>${it.length?l.n:'Not this week'}</span></h3>${it.map(wkRow).join('')}</section>`;}).join('')}</div>`;
+const weekMod=()=>`<div class="wk v3"><button type="button" class="wksw ${wkLen?'len':''}" data-wk="sw" role="switch" aria-checked="${wkLen}" aria-label="Show this week by length"><span class="${wkLen?'':'on'}">By day<small>feelin' cute</small></span><i></i><span class="${wkLen?'on':''}">By length<small>feelin' realistic</small></span></button><div class="wkview">${wkLen?wkList():wkDay()}</div></div>`;
+const week=()=>`<div class="card v2"><span class="tag">Week 4 · Dec 21–27</span><h1 style="margin:8px 0 14px;font-size:32px">Jenna, find your feet</h1>${weekMod()}<p class="small" style="margin-top:26px;line-height:1.5">Take what fits today. New practices open every Sunday, and everything waits in your replay library, so there\'s nothing to catch up on.</p></div>`+
  dropDot()+
- post('Elizabeth + Sarah','Pinned · A note · Beta welcome',"Use the club as much or as little as feels doable, then tell us what's working and what isn't.",['Rock on','Share feedback'],'hosts')+
  `<div class="card v2"><span class="tag">This month · Rooted</span><a href="#feel" aria-label="Watch Elizabeth's teaching" style="aspect-ratio:16/9;background:#ddd;border-radius:6px;display:flex;align-items:center;justify-content:center;margin:8px 0 10px;text-decoration:none"><span aria-hidden="true" style="width:64px;height:64px;border-radius:50%;background:#222;color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;padding-left:4px">▶</span></a><h2 style="margin:6px 0 2px">Rooted</h2><p class="small" style="margin-bottom:10px">Watch Elizabeth's teaching on slow practices that root you into your body.</p>${rootingKit()}</div>
  <div class="card v2"><span class="tag">Your community</span><div class="row" style="margin:6px 0"><div class="row" style="gap:0">${['S','A','T','M','K'].map((c,i)=>`<div class="av" style="margin-left:${i?-8:0}px;border:2px solid #fff">${c}</div>`).join('')}</div><b>12 moms around today</b></div>
  <div class="card"><span class="tag">Denver &amp; Front Range · 5h</span><p>"Walk around the lake Saturday morning? Strollers and bad moods welcome."</p><div class="react"><a class="btn alt" href="#activity">Reply</a></div></div>
@@ -340,14 +419,17 @@ let calMode='Calendar',calFilter='All',calM={y:2026,m:11};
 const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const calEv=(y,m,d)=>{const o=[];if(new Date(y,m,d).getDay()===3)o.push(['club-night','Club Night · 7:30']);if(y===2026&&m===11&&d===14)o.push(['smart-friend','Smart Friend · 10am']);if(y===2026&&m===11&&d===30)o.push(['breakdown','Monthly Breakdown']);if(y===2027&&m===0&&d===14)o.push(['launch','Launch Party · Denver']);return o;};
 const pubNotes={'2027-5':'The Mom Dance Party · Boston, date to come','2027-8':'The Mom Dance Party · Boston, date to come','2027-10':'The Mom Dance Party · Boston, date to come'};
+const monthEvents=(y,m)=>{if(calFilter==='Public')return '';const seen={};for(let d=1;d<=new Date(y,m+1,0).getDate();d++)if(!evPast(y,m,d))calEv(y,m,d).forEach(([k])=>seen[k]??=d);const ks=Object.keys(seen);return ks.length?`<h3>Still to come in ${MON[m]}</h3>${ks.map(k=>`<div class="card row"><div class="grow"><span class="tag">${events[k][0]}</span><b>${events[k][1]}</b></div>${addCal(k)}</div>`).join('')}`:'';};
 const calGrid=()=>{const {y,m}=calM,first=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate(),cells=[];for(let i=0;i<first;i++)cells.push('<div style="min-height:84px;background:#f6f6f6"></div>');
  for(let d=1;d<=n;d++){const ev=calFilter==='Public'?[]:calEv(y,m,d);cells.push(`<div style="min-height:84px;padding:4px;border:1px solid var(--line);background:#fff"><b class="small" ${y===2026&&m===11&&d===3?'style="background:#222;color:#fff;border-radius:99px;padding:1px 6px"':''}>${d}</b>${ev.map(([k,l])=>`<a href="#ev-${k}" style="display:block;margin-top:3px;padding:2px 4px;font-size:11px;line-height:1.25;border:1px solid #888;border-radius:4px;text-decoration:none;background:#eee">${l}</a>`).join('')}</div>`);}
  while(cells.length%7)cells.push('<div style="background:#f6f6f6"></div>');
  const note=calFilter==='Members only'?'':pubNotes[y+'-'+m];
- return `<div class="v2 stack"><div class="row" style="justify-content:space-between"><button type="button" class="btn alt" data-month="-1" aria-label="Previous month">‹</button><h2>${MON[m]} ${y}</h2><button type="button" class="btn alt" data-month="1" aria-label="Next month">›</button></div><div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<b class="small" style="text-align:center">${d}</b>`).join('')}${cells.join('')}</div>${note?`<div class="card"><span class="tag">Public · date to come</span><b>${note}</b> <a class="small" href="#tour" style="text-decoration:underline">Tour dates</a></div>`:''}<p class="small">Times in Mountain. Tap an event for details and Remind me.</p></div>`;};
-const calList=()=>`<div class="v2 stack">${calFilter==='Public'?'':Object.keys(events).map(k=>`<div class="card row"><div class="grow"><span class="tag">Members only · ${events[k][0]}</span><h3>${events[k][1]}</h3></div><a class="btn alt" href="#ev-${k}">Details</a></div>`).join('')}${calFilter==='Members only'?'':`<div class="card row"><div class="grow"><span class="tag">Public · 2027</span><h3>The Mom Dance Party</h3></div><a class="btn alt" href="#tour">Tour dates</a></div>`}</div>`;
+ return `<div class="v2 stack"><div class="row" style="justify-content:space-between"><button type="button" class="btn alt" data-month="-1" aria-label="Previous month">‹</button><h2>${MON[m]} ${y}</h2><button type="button" class="btn alt" data-month="1" aria-label="Next month">›</button></div><div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<b class="small" style="text-align:center">${d}</b>`).join('')}${cells.join('')}</div>${note?`<div class="card"><span class="tag">Public · date to come</span><b>${note}</b> <a class="small" href="#tour" style="text-decoration:underline">Tour dates</a><div class="evcta">${addCal('tbd-tour')}</div></div>`:''}${monthEvents(y,m)}<p class="small">Times in Mountain. Tap an event for details.</p></div>`;};
+const calList=()=>`<div class="v2 stack">${calFilter==='Public'?'':Object.keys(events).map(k=>`<div class="card row"><div class="grow"><span class="tag">Members only · ${events[k][0]}</span><h3>${events[k][1]}</h3>${k==='smart-friend'?'<p class="small">This one\'s done. The replay is in your library.</p>':'<div class="evcta">'+addCal(k)+'</div>'}</div><a class="btn alt" href="#ev-${k}">Details</a></div>`).join('')}${calFilter==='Members only'?'':`<div class="card row"><div class="grow"><span class="tag">Public · 2027</span><h3>The Mom Dance Party</h3><div class="evcta">${addCal('tbd-tour')}</div></div><a class="btn alt" href="#tour">Tour dates</a></div>`}</div>`;
 let resetLvl=1;
 const levels=[[9,'Boiling over',"Okay. Hands off the lid.",['Rage · Cold Reset']],[7,'Flooded',"Big wave. You don't have to ride it alone.",['Tears · 5-4-3-2-1','Dread · The 4-6 Breath','Overstimulated · Go Dark & Sigh']],[5,'Frayed','Running on fumes and loose wires.',['Touched out · Palm Press','Mental load · Brain Dump','Wired · Squeeze & Release']],[3,'Simmering',"Not a crisis, but it's definitely there.",['Guilt · Check the Facts']],[1,'Pretty steady','Nice. Keep it that way.',[]]];
+// v3: Reset 101, a quiet way in for first timers
+const reset101=()=>`<a class="card row v3" href="#class-reset-button-101" style="text-decoration:none"><span aria-hidden="true" style="flex:none;width:64px;height:48px;background:#ddd;border-radius:6px;display:flex;align-items:center;justify-content:center">▶</span><span class="grow"><span class="tag">New to Reset?</span><b style="display:block">Reset Button 101</b><span class="small">How it works, in 1 minute</span></span><span class="btn alt">Watch</span></a>`;
 const resetResult=()=>{if(!resetLvl)return `<div class="card"><p class="small" style="text-align:center">Drag the slider and we'll hand you something to try.</p></div>`;const [,name,line,sk]=levels.find(([m])=>resetLvl>=m);return `<div class="card"><span class="tag">${resetLvl} out of 10 · ${name}</span><h2>${line}</h2>${sk.length?`<div class="stack" style="margin-top:10px">${sk.map(x=>`<div class="card row"><span role="img" aria-label="Image" style="flex:none;width:64px;height:48px;background:#ddd;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:10px;color:#555">image</span><div class="grow"><h3>${x}</h3><p class="small">2–3 minutes · watch or just listen</p></div><a class="btn" href="#skill-${slug(x)}">▶ Try it</a></div>`).join('')}</div>${sk.length>1?`<button type="button" class="btn alt" data-surprise style="margin-top:10px">Surprise me</button>`:''}`:`<p class="small" style="margin-top:8px">Nothing to reset. Put the Soundtrack on, or come say hi at <a href="#ev-club-night" style="text-decoration:underline">Club Night</a>.</p>`}</div>`;};
 const views={
 home:()=>(visit==='First visit'?firstVisit():visit==='Returning'?returning():week()),
@@ -374,13 +456,13 @@ members:()=>head('Connect','Members','67 members. Names below are made up.')+`<d
 activity:()=>feed(),
 chat101:()=>head('Help','Chat & video calls 101','How to talk to each other here, in plain words.')+`<div class="v2 stack">${tile('Chat','How chat works','Join a group, say what you need, and use content notes before heavy topics.')+tile('Video','How video calls work','Cameras are optional. You join on mute, no passcode.')+`<div class="card"><span class="tag">Before you post</span><ul><li>No judgment.</li><li>Share your experience, not advice.</li><li>What's said here stays here.</li></ul></div>`}</div>`,
 live:()=>head('Gather','Show up for yourself.','Cameras optional. You join on mute, no passcode.')+
- `<div class="card"><span class="tag">Club Night · Wednesdays · 7:30pm MT</span><h3>Ten minutes of the Mom Rage Jam, then the night's session.</h3><p class="small">9:30 ET · 8:30 CT · 6:30 PT</p><div class="react"><button class="btn">Join live</button><button class="btn alt" aria-pressed="false">Remind me</button><a class="btn alt" href="#ev-club-night">Details</a></div></div>
- <h2>Live sessions</h2>${['breakdown','launch'].map(k=>`<div class="card row"><span role="img" aria-label="Image" style="flex:none;width:80px;height:60px;background:#ddd;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;color:#555">image</span><div class="grow"><span class="tag">${events[k][0]}</span><h3>${events[k][1]}</h3></div><a class="btn alt" href="#ev-${k}">Details</a></div>`).join('')}
- <div class="card v2"><span class="tag">Put it on your calendar</span><p class="small">Add every Club Night and live session to Google, Apple or Outlook calendar.</p><button class="btn alt" style="margin-top:8px">Add to calendar</button></div>`,
+ `<div class="card"><span class="tag">Club Night · Wednesdays · 7:30pm MT</span><h3>Ten minutes of the Mom Rage Jam, then the night's session.</h3><p class="small">9:30 ET · 8:30 CT · 6:30 PT</p><div class="evcta"><button class="btn">Join live</button>${addCal('club-night')}<a class="btn alt" href="#ev-club-night">Details</a></div></div>
+ <h2>Live sessions</h2>${['breakdown','launch'].map(k=>`<div class="card row"><span role="img" aria-label="Image" style="flex:none;width:80px;height:60px;background:#ddd;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;color:#555">image</span><div class="grow"><span class="tag">${events[k][0]}</span><h3>${events[k][1]}</h3><div class="evcta">${addCal(k)}</div></div><a class="btn alt" href="#ev-${k}">Details</a></div>`).join('')}
+ <div class="card v2"><span class="tag">Put it on your calendar</span><p class="small">Add every Club Night and live session to Google, Apple or Outlook calendar.</p><div class="evcta">${addCal('all')}</div></div>`,
 calendar:()=>head('Gather','Events calendar','Members-only sessions, plus public events.')+
  `<div class="row" style="justify-content:space-between;flex-wrap:wrap"><div class="chips" id="calmode" aria-label="View"><button aria-pressed="${calMode==='Calendar'}">Calendar</button><button aria-pressed="${calMode==='List'}">List</button></div><div class="chips" id="evf"><button aria-pressed="${calFilter==='All'}">All</button><button aria-pressed="${calFilter==='Members only'}">Members only</button><button aria-pressed="${calFilter==='Public'}">Public</button></div></div>`+(calMode==='Calendar'?calGrid():calList()),
-tour:()=>head('Public','The Mom Dance Party tour dates','Members get early access and member pricing.')+`<div class="v2 stack">${[['Ohio',''],['Boston','June 2027'],['Boston','September 2027'],['Boston','November 2027']].map(([c,d])=>`<div class="card row">${thumb()}<div class="grow"><span class="tag">${d||'Date to come'}</span><h3>${c}</h3></div><button class="btn alt">Tickets</button></div>`).join('')}</div>`,
-reset:()=>head('The Reset Button',"How hot is it in there?",'Drag to where you are right now. Two to three minutes, no judgment.')+crisis+
+tour:()=>head('Public','The Mom Dance Party tour dates','Members get early access and member pricing.')+`<div class="v2 stack">${[['Ohio',''],['Boston','June 2027'],['Boston','September 2027'],['Boston','November 2027']].map(([c,d])=>`<div class="card row">${thumb()}<div class="grow"><span class="tag">${d||'Date to come'}</span><h3>${c}</h3><div class="evcta">${addCal('tbd-'+slug(c+d))}</div></div><button class="btn alt">Tickets</button></div>`).join('')}</div>`,
+reset:()=>head('The Reset Button',"How hot is it in there?",'Drag to where you are right now. Two to three minutes, no judgment.')+crisis+reset101()+
  `<div class="card"><div class="row" style="justify-content:space-between"><span class="small" style="display:flex;flex-direction:column;align-items:flex-start;gap:4px"><span role="img" aria-label="Icon" style="flex:none;width:44px;height:44px;border:1.5px dashed #666;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:10px;color:#666">icon</span>Pretty steady</span><b id="lvlnum" style="font-size:44px;line-height:1">${resetLvl||'–'}</b><span class="small" style="display:flex;flex-direction:column;align-items:flex-end;gap:4px"><span role="img" aria-label="Icon" style="flex:none;width:44px;height:44px;border:1.5px dashed #666;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:10px;color:#666">icon</span>Boiling over</span></div><input type="range" id="lvl" min="1" max="10" step="1" value="${resetLvl||5}" style="--p:${resetLvl?(resetLvl-1)/9*100:44}%" aria-label="How intense is it right now, 1 to 10"><div class="ticks">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<span>${n}</span>`).join('')}</div></div><div id="resetres">`+resetResult()+`</div>`,
 
 'me-act':()=>head('Your profile','Jenna','Toddler Years · Denver & Front Range')+post('Jenna','Just now','Did it in my parked car.',['Root'],'moms'),
@@ -399,7 +481,7 @@ perks:()=>head('Members only','Perks','Your membership, extended.')+
 welcome:()=>head('Start here','Your welcome form','About 3 minutes. It helps us point you to what fits.')+
  `<div class="v2 stack">${[['The basics','Name, email, where you live.'],['Your season of life','Pregnancy, postpartum, toddler years, big kids, teens.'],['What you\'re craving','Move, feel, play, learn, together.'],['How you like to show up','Live, replays, on your own, with others.'],['Community and connection','Groups and chat preferences.'],['Care note and agreement','Read the care note and agree to the community guidelines.']].map(([a,b],i)=>`<div class="card sec"><span class="tag">Section ${i+1} of 6</span><h3>${a}</h3><p class="small">${b}</p></div>`).join('')}<button class="btn">Submit</button></div>`,
 feedback:()=>head('Beta','Feedback','Anytime, mid-month, and at the end of the month.')+`<div class="v2 stack"><div class="card"><span class="tag">Anytime</span><h3>Jot a thought</h3><p class="small">Use the Feedback button, as often as you like.</p></div><div class="card row"><div class="grow"><span class="tag">Mid-month · Dec 14</span><h3>Check-in survey</h3><p class="small">3 minutes.</p></div><button class="btn alt">Start</button></div><div class="card row"><div class="grow"><span class="tag">End of month · Dec 29</span><h3>Look-back survey</h3><p class="small">10 minutes.</p></div><button class="btn alt">Start</button></div></div>`,
-join:()=>head('CLUB MFT','Come back to yourself.','Practices for moms, a community that gets it, and live Club Night every Wednesday.')+`<div class="grid">${tile('Practice','Five strands','Move, Feel, Play, Learn, Together.')+tile('Reset','The Reset Button','For when you\'re feeling way too much.')+tile('Gather','Club Night','Live, every Wednesday.')}</div><div class="react"><a class="btn" href="#checkout">Join CLUB MFT</a><a class="btn alt" href="#login">Log in</a></div>`,
+join:()=>head('CLUB MFT','Come back to yourself.','Practices for moms, a community that gets it, and live Club Night every Wednesday.')+`<div class="grid">${tile('Practice','Five strands','Move, Feel, Play, Learn, Together.')+tile('Reset','The Reset Button','For when you\'re feeling way too much.')+tile('Gather','Club Night','Live, every Wednesday.').replace(/<\/div>$/,`<div class="evcta">${addCal('club-night')}</div></div>`)}</div><div class="react"><a class="btn" href="#checkout">Join CLUB MFT</a><a class="btn alt" href="#login">Log in</a></div>`,
 checkout:()=>head('Join','Checkout','')+`<div class="card stack">${field('Name')+field('Email')+field('Card number')}<a class="btn" href="#login">Pay and join</a><p class="small">Mockup: nothing is charged.</p></div>`,
 login:()=>head('Member login','Log in','')+`<div class="card stack">${field('Email')+field('Password')}<button class="btn">Log in</button><a class="small" href="#lost">Lost your password?</a></div>`,
 lost:()=>head('Member login','Lost your password?','We\'ll email you a reset link.')+`<div class="card stack">${field('Email')}<button class="btn">Send link</button></div>`,
@@ -408,7 +490,7 @@ agreement:()=>legalText('Membership Agreement'),guidelines:()=>legalText('Commun
 for(const k in strands) views[k]=()=>strandView(k);
 const video=(label,h=220)=>`<div role="img" aria-label="${label}" style="aspect-ratio:16/9;max-height:${h*2}px;width:100%;background:#ddd;border-radius:6px;display:flex;align-items:center;justify-content:center"><span aria-hidden="true" style="width:64px;height:64px;border-radius:50%;background:#222;color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;padding-left:4px">▶</span></div>`;
 const classList=[...classes.map(([s,t])=>[t,s]),...Object.values(strands).flatMap(([tag,,,ls])=>ls.map(([t])=>[t,tag])),['My Smart Friend: Gravitational Security','Learn'],['The Drop with NRG · Learn It','Move']];
-const classView=(t,s)=>{const back=s==='Start here'||s==='Start Here'?'start-here':s.toLowerCase();const next=[...new Map(classList.filter(([x,y])=>y.toLowerCase()===s.toLowerCase()&&slug(x)!==slug(t)).map(c=>[slug(c[0]),c])).values()].slice(0,2);return `<a class="small" href="#${back}">← ${s}</a><div class="v2 stack">${video('Video: '+t)}<div><span class="tag">${s}</span><h2>${t.split(' · Rooting')[0]}</h2><p class="small">Watch or just listen. Stop any time; it'll be here.</p></div><div class="react"><button type="button" class="btn alt" aria-pressed="false">Save</button><button type="button" class="btn alt" aria-pressed="false">That helped</button></div>${next.length?`<h3>When you're ready</h3>${next.map(([x,y])=>`<a class="card row" href="${hrefFor(x,y)}" style="text-decoration:none"><span class="grow"><b>${x.split(' · Rooting')[0]}</b></span>▶</a>`).join('')}`:''}</div>`;};
+const classView=(t,s)=>{const back=s==='Start here'||s==='Start Here'?'start-here':s.toLowerCase();const next=[...new Map(classList.filter(([x,y])=>y.toLowerCase()===s.toLowerCase()&&slug(x)!==slug(t)).map(c=>[slug(c[0]),c])).values()].slice(0,2);return `<a class="small" href="#${back}">← ${s}</a><div class="v2 stack">${video('Video: '+t)}<div><span class="tag">${s}</span><h2>${t.split(' · Rooting')[0]}</h2><p class="small">Watch or just listen. Stop any time; it'll be here.</p></div>${t.startsWith('Reset Button 101')?'<div class="v3"><a class="btn" href="#reset">Try the Reset Button</a></div>':''}<div class="react"><button type="button" class="btn alt" aria-pressed="false">Save</button><button type="button" class="btn alt" aria-pressed="false">That helped</button></div>${next.length?`<h3>When you're ready</h3>${next.map(([x,y])=>`<a class="card row" href="${hrefFor(x,y)}" style="text-decoration:none"><span class="grow"><b>${x.split(' · Rooting')[0]}</b></span>▶</a>`).join('')}`:''}</div>`;};
 for(const [t,s] of classList) if(hrefFor(t,s).startsWith('#class-')) views['class-'+slug(t)]||=()=>classView(t,s);
 const skillView=(name,band,others)=>`<a class="small" href="#reset">← Reset</a><div class="v2 stack"><div><span class="tag">${band} · 2–3 minutes</span><h2>${name}</h2></div>${video('Video: '+name)}<p class="small">Watch, or close your eyes and just listen.</p><div class="card"><b>Steps</b><p class="small">The written steps from Elizabeth go here, for when she can't play sound.</p></div>${crisis}<div class="row" style="flex-wrap:wrap;gap:8px"><a class="btn" href="#reset">Check in again</a>${others.map(x=>`<a class="btn alt" href="#skill-${slug(x)}">Try ${x.split(' · ')[1]} instead</a>`).join('')}</div></div>`;
 for(const [,band,sk] of bands) for(const name of sk) views['skill-'+slug(name)]=()=>skillView(name,band,sk.filter(x=>x!==name));
@@ -448,9 +530,6 @@ addEventListener('hashchange',()=>{route=location.hash.slice(1);show();});show()
 document.addEventListener('click',e=>{
   const b=e.target.closest('button'); if(!b) return;
   if(b.id==='hl'){const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);document.body.classList.toggle('hl',on);return;}
-  if(b.dataset.notime){timeOpen=b.dataset.notime==='open';timeMax=0;$('#daycar').innerHTML=dayCard();return;}
-  if(b.dataset.mins){timeMax=timeMax===+b.dataset.mins?0:+b.dataset.mins;$('#daycar').innerHTML=dayCard();return;}
-  if(b.dataset.day||b.dataset.dayGo){timeOpen=false;timeMax=0;dayIdx=b.dataset.dayGo!==undefined?+b.dataset.dayGo:(dayIdx+ +b.dataset.day+days.length)%days.length;const c=$('#daycar');c.innerHTML=dayCard();return;}
   if(b.dataset.month){calM={y:calM.y+Math.floor((calM.m+ +b.dataset.month)/12),m:(calM.m+ +b.dataset.month+12)%12};show();return;}
   if(b.closest('#calmode')){calMode=b.textContent;show();return;}
   if(b.closest('#evf')){calFilter=b.textContent;show();return;}
@@ -524,6 +603,22 @@ document.addEventListener('keydown',e=>{if(!e.target.matches?.('.dotpad'))return
 document.addEventListener('click',e=>{const f=e.target.closest('[data-forget]');if(f){const c=allChecks()[+f.dataset.forget];if(c[0]==='Today')todayGone=feelIdx;else checks.splice(checks.indexOf(c),1);again();return;}
  if(e.target.closest('[data-clearchecks]')){checks.length=0;todayGone=feelIdx;again();}});
 document.addEventListener('change',e=>{if(e.target.id==='keepchecks'){keepChecks=e.target.checked;again();}});}
+// v3: this week, making it work
+{const view=()=>document.querySelector('.wkview'),go=j=>{if(j<0||j>6||j===dayIdx)return;const dir=j-dayIdx;dayIdx=j;view().innerHTML=wkDay(dir);};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-wk]');if(!b)return;e.stopPropagation();const [k,v]=b.dataset.wk.split(':');
+ if(k==='sample'){week7[0]=v==='gap'?wkGap:wkFull;document.querySelectorAll('[data-wk^=sample]').forEach(x=>x.setAttribute('aria-pressed',x===b));if(view())view().innerHTML=wkLen?wkList():wkDay();return;}
+ if(k==='sw'){wkLen=!wkLen;wkOpen=dayIdx;b.classList.toggle('len',wkLen);b.setAttribute('aria-checked',wkLen);b.querySelectorAll('span').forEach((s,j)=>s.classList.toggle('on',!!j===wkLen));view().innerHTML=wkLen?wkList(true):wkDay();return;}
+ if(k==='step')go(dayIdx+ +v);
+ if(k==='row'){wkOpen=wkOpen===+v?-1:+v;if(wkOpen>=0)dayIdx=wkOpen;view().innerHTML=wkList();}
+ document.querySelector(`[data-wk="${b.dataset.wk}"]`)?.focus({preventScroll:true});},true);
+let sx=null,sy=0;
+document.addEventListener('pointerdown',e=>{if(e.target.closest('.wkstage')&&!e.target.closest('button')){sx=e.clientX;sy=e.clientY;}});
+document.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))go(dayIdx+(dx<0?1:-1));});
+document.addEventListener('pointercancel',()=>{sx=null;});}
+// v3: add to calendar
+document.addEventListener('click',e=>{const b=e.target.closest('[data-calgo]');if(!b)return;const k=b.closest('.cal').dataset.cal,g=b.dataset.calgo;calState[k]=g==='undo'?'':g==='open'?(k.startsWith('tbd')?'tbd':'open'):g;
+ const near=b.closest('.cal');document.querySelectorAll('.cal').forEach(c=>{if(c.dataset.cal===k&&(calState[k]!=='open'||c===near))c.innerHTML=calInner(k);});near.querySelector('button')?.focus({preventScroll:true});if(calState[k]==='open')calState[k]='';});
+$$('[data-calslot]').forEach(x=>x.innerHTML=addCal(x.dataset.calslot));
 </script>
 </body>
 </html>
