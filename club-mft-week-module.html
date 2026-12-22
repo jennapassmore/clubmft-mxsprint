@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CLUB MFT: your week, one moment at a time</title>
+<style>
+:root{--bg:#faf4f2;--ink:#1e1b18;--mute:#66525a;--red:#a52834;--live:#cd3340;--maroon:#66363f;--pink:#e9c4cc;--soft:#f1e6e4;--line:#eadfdd}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:16px/1.55 Poppins,"Avenir Next",Arial,sans-serif;color:var(--ink);background:var(--bg);padding:32px 16px}
+.module{max-width:720px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:24px;padding:40px 32px;text-align:center}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--red)}
+h1{font:900 clamp(28px,5vw,42px)/1.12 "Titan One","Arial Rounded MT Bold","Arial Black",sans-serif;margin:10px 0 8px}
+.lede{color:var(--mute);max-width:28em;margin:0 auto}
+.ask{font-weight:700;margin:28px 0 10px}
+.moments{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.moments button{font:inherit;cursor:pointer;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 8px;color:var(--ink);line-height:1.3}
+.moments button b{display:block;font-size:14px}
+.moments button span{font-size:12px;color:var(--mute)}
+.moments button[aria-pressed=true]{background:var(--soft);border-color:var(--live)}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--live);outline-offset:2px}
+.pick{margin-top:14px;background:var(--maroon);color:#fff;border-radius:18px;padding:26px 24px}
+.pick .tag{display:inline-block;background:var(--pink);color:var(--maroon);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border-radius:99px;padding:3px 12px}
+.pick h2{font-size:23px;line-height:1.25;margin:12px 0 4px}
+.pick p{color:#f3dde1;font-size:15px}
+.live{margin-top:14px;font-size:14px;color:var(--mute)}
+.live b{color:var(--live)}
+details{margin-top:22px;border-top:1px solid var(--line);padding-top:16px;text-align:left}
+summary{cursor:pointer;font-weight:700;color:var(--red);text-align:center;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:" ▾"}
+details[open] summary::after{content:" ▴"}
+h3{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--maroon);margin:20px 0 4px}
+ul{list-style:none}
+li{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+li>b{width:42px;flex:none;color:var(--red);text-transform:uppercase;font-size:12px;padding-top:2px}
+li span{flex:1}
+li i{font-style:normal;color:var(--mute);white-space:nowrap}
+.up li>b{width:96px;text-transform:none}
+.foot{margin-top:22px;color:var(--mute);font-size:15px}
+.compare{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+figcaption{font-size:14px;color:var(--mute);margin-bottom:10px}
+figcaption b{color:var(--ink);text-transform:uppercase;letter-spacing:.1em;font-size:12px}
+.compare img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:14px}
+.compare .module{max-width:none}
+.compare .moments{grid-template-columns:1fr 1fr}
+@media(max-width:860px){.compare{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){body{padding:12px 8px}.module{padding:28px 16px}.moments{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<main class="compare">
+<figure>
+  <figcaption><b>Before</b> · your week, all at once</figcaption>
+  <a href="img/week-module-before.jpg" target="_blank" rel="noopener"><img src="img/week-module-before.jpg" alt="The current module: a headline and paragraph, a seven-day schedule table and a list of five upcoming events"></a>
+</figure>
+<figure>
+  <figcaption><b>After</b> · one thing for this moment</figcaption>
+<section class="module" aria-labelledby="t">
+  <div class="eyebrow">What’s inside</div>
+  <h1 id="t">Start with the minutes you’ve got.</h1>
+  <p class="lede">We go deep, and we dance it out. One small thing counts.</p>
+
+  <p class="ask" id="ask">Where are you right now?</p>
+  <div class="moments" role="group" aria-labelledby="ask">
+    <button type="button" aria-pressed="true" data-m="0"><b>Pickup line</b><span>2–3 min</span></button>
+    <button type="button" aria-pressed="false" data-m="1"><b>Nursing chair</b><span>one hand free</span></button>
+    <button type="button" aria-pressed="false" data-m="2"><b>After bedtime</b><span>10 min</span></button>
+    <button type="button" aria-pressed="false" data-m="3"><b>A real window</b><span>20+ min</span></button>
+  </div>
+
+  <div class="pick" aria-live="polite">
+    <span class="tag" id="tag">Reset</span>
+    <h2 id="name">Overstimulated: Go Dark &amp; Sigh</h2>
+    <p id="why">Breathwork, 2–3 minutes. Once you’re parked.</p>
+  </div>
+
+  <p class="live"><b>Want people?</b> The Mom Rage Jam at Club Night, live every Wednesday, 7:30pm MT.</p>
+
+  <details>
+    <summary>See the whole week</summary>
+    <h3>This week</h3>
+    <ul>
+      <li><b>Mon</b><span>Overstimulated (Go Dark &amp; Sigh)</span><i>2–3 min</i></li>
+      <li><b>Tue</b><span>Calm TF Down playlist</span><i>Playlist</i></li>
+      <li><b>Wed</b><span>The Mom Rage Jam at Club Night, live</span><i>7:30pm MT</i></li>
+      <li><b>Thu</b><span>Recess with Shelby</span><i>22 min</i></li>
+      <li><b>Fri</b><span>Freek-a-Leek with NRG</span><i>Dance it</i></li>
+      <li><b>Sat</b><span>10 Minutes Today, together</span><i>10 min</i></li>
+      <li><b>Sun</b><span>This week’s Feelin’ Journal page</span><i>5 min</i></li>
+    </ul>
+    <h3>Coming up</h3>
+    <ul class="up">
+      <li><b>Mon Dec 14</b><span>My Smart Friend with Ann Odom, live (replay in your library)</span></li>
+      <li><b>Monthly</b><span>A live DJ set from Samala + DJ Mama K</span></li>
+      <li><b>Wed Dec 30</b><span>Monthly Breakdown, live with Elizabeth</span></li>
+      <li><b>Thu Jan 14</b><span>CLUB MFT launch party, Denver (member pricing)</span></li>
+    </ul>
+  </details>
+
+  <p class="foot">You don’t have to finish the week. Every Sunday, a new one opens.</p>
+</section>
+</figure>
+</main>
+<script>
+const picks=[
+ ['Reset','Overstimulated: Go Dark & Sigh','Breathwork, 2–3 minutes. Once you’re parked.'],
+ ['Play','Calm TF Down','A mood playlist. Press play and that’s it.'],
+ ['Together','10 Minutes Today','Practice together, 10 minutes.'],
+ ['Move','Recess with Shelby','A nervous-system reset, 22 minutes.']
+];
+const buttons=document.querySelectorAll('.moments button');
+buttons.forEach(b=>b.addEventListener('click',()=>{
+  buttons.forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const [t,n,w]=picks[b.dataset.m];
+  document.getElementById('tag').textContent=t;
+  document.getElementById('name').textContent=n;
+  document.getElementById('why').textContent=w;
+}));
+</script>
+</body>
+</html>
