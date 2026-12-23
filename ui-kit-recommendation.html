@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Club MFT · UI Kit Proposal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,400;0,500;0,700;0,800;1,500;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets.css"><!-- Caprasimo + logo/icon masks -->
+<style>
+:root{--red:#D33141;--petal:#F7D1E8;--lipstick:#ED79B9;--midnight:#443055;--lilac:#E0CEFB;--sunshine:#F4B84F;--sand:#F5EDE2}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--midnight);font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.45}
+h1,h2,h3,h4,p{margin:0}
+.m{background-color:var(--fill);-webkit-mask:center/contain no-repeat;mask:center/contain no-repeat}
+.logo{aspect-ratio:2000/1296;-webkit-mask-image:var(--img-logo);mask-image:var(--img-logo)}
+[class*="i-"].m{aspect-ratio:4/3}
+.i-feel{-webkit-mask-image:var(--img-feel);mask-image:var(--img-feel)}
+.i-move{-webkit-mask-image:var(--img-move);mask-image:var(--img-move)}
+.i-play{-webkit-mask-image:var(--img-play);mask-image:var(--img-play)}
+.i-learn{-webkit-mask-image:var(--img-learn);mask-image:var(--img-learn)}
+.i-together{-webkit-mask-image:var(--img-together);mask-image:var(--img-together)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 28px}
+
+/* page chrome */
+.top{position:sticky;top:0;z-index:30;display:flex;gap:10px;align-items:center;padding:10px 28px;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);border-bottom:1px solid #0001;font-size:14px;font-weight:700}
+.top .logo{width:54px;--fill:var(--red)}
+.top a{white-space:nowrap;color:var(--midnight);text-decoration:none;padding:6px 14px;border-radius:99px}
+.top a:hover{background:var(--lilac)}
+.top .sp{flex:1}
+.intro{padding:56px 0 36px;background:var(--sand)}
+.intro h1{font-family:"Caprasimo";font-weight:400;font-size:clamp(40px,6vw,68px);line-height:1;color:var(--red);margin-bottom:14px}
+.intro p.lede{font-size:19px;max-width:700px}
+.kick{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--red);margin-bottom:10px}
+.intro h1{margin-top:0}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+@media(max-width:900px){.pgrid{grid-template-columns:1fr}}
+.pcard{background:#FBF7F0;border-radius:20px;padding:18px;box-shadow:0 10px 30px rgba(68,48,85,.08);display:flex;flex-direction:column;gap:4px}
+.pcard small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--red)}
+.pcard b{display:block;font-size:19px;margin:4px 0}
+.pcard span{font-size:14px;opacity:.8}
+.plink{margin-top:auto;padding-top:10px;font-weight:700;font-size:14px;color:var(--midnight)}
+.ask{margin-top:38px;background:var(--lilac);border-radius:24px;padding:26px 28px}
+.ask h2{font-family:"Caprasimo";font-weight:400;font-size:32px;color:var(--midnight);margin:0 0 10px}
+.ask ol{padding-left:22px;display:grid;gap:10px;font-size:16px}
+.ask .small-note{margin-top:14px;font-size:13px;opacity:.75}
+.ask a,.howto a{color:var(--midnight);font-weight:700}
+.howto{margin-top:22px;font-size:14px;opacity:.85}
+.recipe{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
+@media(max-width:900px){.recipe{grid-template-columns:repeat(2,1fr)}}
+.ing{background:#FBF7F0;border-radius:20px;padding:16px;box-shadow:0 10px 30px rgba(68,48,85,.08)}
+.ing small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--red)}
+.ing b{display:block;font-size:19px;margin:6px 0 4px}
+.ing span{font-size:14px;opacity:.78}
+.rules{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.rule{border-radius:16px;padding:14px 16px;font-size:14px;background:var(--lilac)}
+.rule b{display:block;margin-bottom:2px}
+
+/* v2 signature screens */
+.vid{position:relative;border-radius:18px;overflow:hidden;margin:10px 0 0;aspect-ratio:16/9;background:var(--soft)}
+.vid.wide{aspect-ratio:21/8}
+.vid img{width:100%;height:100%;object-fit:cover;object-position:50% 60%;display:block}
+.vid .play{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;background:rgba(251,247,240,.92);color:var(--midnight);display:grid;place-items:center;font-size:17px;padding-left:3px;box-shadow:0 6px 16px rgba(68,48,85,.3)}
+.vid .badge{position:absolute;right:10px;top:10px;width:46px;height:46px;border-radius:50%;background:var(--sunshine);display:grid;place-items:center;box-shadow:0 4px 12px rgba(68,48,85,.28)}
+.vid .badge .m{width:32px;--fill:var(--midnight)}
+.phone .vid .play{width:40px;height:40px;margin:-20px 0 0 -20px;font-size:14px}
+.phone .vid .badge{width:36px;height:36px;right:8px;top:8px}.phone .vid .badge .m{width:25px}
+.card.tall .sm{display:block}
+
+.board .hs{display:block}
+.hs-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.hs-grid{display:grid;grid-template-columns:172px minmax(0,1fr) 232px;gap:20px;align-items:start}
+@media(max-width:940px){.hs-grid{grid-template-columns:1fr}}
+.kitlabel{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 8px;font-size:13px}
+.kitlabel span{font-weight:700;opacity:.75}
+.kit{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.kit div{background:rgba(255,255,255,.55);border-radius:14px;padding:16px 8px;text-align:center;font-size:12px;font-weight:700;color:var(--midnight)}
+.kit.scroll{grid-template-columns:repeat(3,86px);overflow:hidden}
+.kit.scroll div{padding:12px 6px;font-size:11px}
+.card.tall{min-height:230px;display:flex;flex-direction:column}
+.sbtn{display:flex;align-items:center;gap:10px;padding:9px 12px;margin-bottom:8px;border-radius:20px;background:var(--glass);border:var(--glass-bd);box-shadow:var(--shadow)}
+.sbtn .ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none}
+.sbtn .ic .m{width:28px}
+.sbtn b{display:block;font-size:14px}
+.sbtn .d{display:block;font-size:11.5px;opacity:.75}
+.sbtn i{font-style:normal;font-weight:800;opacity:.6}
+.phone .card.slider{padding:12px 14px 16px}
+/* ===== boards ===== */
+.board{padding:64px 0 84px;background:var(--bg);color:var(--ink);font-size:15px}
+.mode-day{
+  --bg:radial-gradient(55% 32% at 10% 4%,rgba(237,121,185,.42),transparent 70%),radial-gradient(45% 30% at 94% 14%,rgba(244,184,79,.48),transparent 70%),radial-gradient(60% 30% at 55% 46%,rgba(224,206,251,.7),transparent 70%),radial-gradient(50% 28% at 8% 78%,rgba(247,209,232,.9),transparent 70%),radial-gradient(45% 26% at 92% 92%,rgba(244,184,79,.35),transparent 70%),#F5EDE2;
+  --canvas:#F5EDE2;--glass:rgba(251,247,240,.64);--glass-bd:1px solid rgba(255,255,255,.85);--shadow:0 18px 44px rgba(237,121,185,.16),0 2px 6px rgba(68,48,85,.05);
+  --ink:var(--midnight);--ink2:rgba(68,48,85,.66);--line:rgba(68,48,85,.16);--eyebrow:var(--red);
+  --cta:var(--midnight);--on-cta:var(--sand);--cta-line:var(--midnight);
+  --soft:rgba(68,48,85,.07);--tile:var(--petal);--tile-fg:var(--red);
+  --chip:rgba(68,48,85,.07);--chip-fg:var(--midnight);--chip-on:var(--sunshine);--chip-on-fg:var(--midnight);
+  --tab-on:var(--petal);--tab-on-fg:var(--red);--logo:var(--red);--h-color:var(--midnight);
+  --glow-y:0 20px 44px rgba(244,184,79,.5);--glow-l:0 20px 44px rgba(160,120,230,.32);
+  --in-bg:rgba(68,48,85,.07);--in-fg:var(--midnight);--out-bg:var(--lilac);--out-fg:var(--midnight);
+  --phone-bd:var(--midnight);--phone-bg:linear-gradient(180deg,#F5EDE2,#F7D1E8);--field:rgba(251,247,240,.7);
+}
+.mode-night{
+  --bg:radial-gradient(50% 30% at 8% 4%,rgba(237,121,185,.30),transparent 70%),radial-gradient(42% 28% at 94% 16%,rgba(244,184,79,.20),transparent 70%),radial-gradient(60% 30% at 52% 50%,rgba(224,206,251,.16),transparent 70%),radial-gradient(48% 26% at 6% 82%,rgba(237,121,185,.18),transparent 70%),radial-gradient(45% 26% at 92% 94%,rgba(224,206,251,.18),transparent 70%),#2D1F3C;
+  --canvas:#2D1F3C;--glass:rgba(68,48,85,.58);--glass-bd:1px solid rgba(224,206,251,.2);--shadow:0 18px 44px rgba(0,0,0,.34);
+  --ink:var(--sand);--ink2:#C9B6E6;--line:rgba(224,206,251,.28);--eyebrow:var(--lipstick);
+  --cta:var(--lilac);--on-cta:var(--midnight);--cta-line:var(--lilac);
+  --soft:rgba(224,206,251,.12);--tile:rgba(237,121,185,.2);--tile-fg:var(--lipstick);
+  --chip:rgba(224,206,251,.12);--chip-fg:var(--lilac);--chip-on:var(--sunshine);--chip-on-fg:var(--midnight);
+  --tab-on:rgba(237,121,185,.9);--tab-on-fg:var(--midnight);--logo:var(--sunshine);--h-color:var(--sand);
+  --glow-y:0 20px 50px rgba(244,184,79,.3);--glow-l:0 20px 50px rgba(224,206,251,.22);
+  --in-bg:rgba(245,237,226,.1);--in-fg:var(--sand);--out-bg:var(--lipstick);--out-fg:var(--midnight);
+  --phone-bd:#150d1d;--phone-bg:linear-gradient(180deg,#2D1F3C,#3b2a4d);--field:rgba(245,237,226,.07);
+}
+
+/* type — Caprasimo is ONLY h1/h2 */
+.h1,.h2{font-family:"Caprasimo",serif;font-weight:400;letter-spacing:0;color:var(--h-color)}
+.h1{font-size:clamp(40px,6vw,72px);line-height:1}
+.h2{font-size:28px;line-height:1.08}
+.h3{font-weight:800;font-size:20px;letter-spacing:-.02em;line-height:1.15}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--eyebrow)}
+.voice{font-style:italic;font-weight:500;font-size:19px}
+.sm{font-size:13px;color:var(--ink2)}
+.sec{margin-top:56px}
+.sec>.h2{margin-bottom:6px}
+.sec>p.n{color:var(--ink2);max-width:660px;margin-bottom:22px}
+
+.head{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end}
+@media(max-width:900px){.head{grid-template-columns:1fr}}
+.head .h1{margin:10px 0 14px}
+.head .modes{display:grid;gap:8px}
+.mrow{display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:center;font-size:13px;color:var(--ink2)}
+.mrow i{display:block;height:10px;border-radius:99px;background:var(--c);width:var(--w);box-shadow:0 0 0 1px var(--line)}
+
+.g{background:var(--glass);border:var(--glass-bd);border-radius:24px;box-shadow:var(--shadow);backdrop-filter:blur(14px);padding:18px}
+.cap{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--ink2);display:block;margin-bottom:12px}
+
+/* type + roles */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+.scale{display:grid;gap:12px}
+.scale>div{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:baseline;padding-bottom:10px;border-bottom:1px dashed var(--line)}
+.scale small{font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:800;color:var(--ink2)}
+.roles{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}
+@media(max-width:900px){.roles{grid-template-columns:repeat(4,1fr)}}
+.role{border-radius:18px;padding:12px;min-height:126px;display:flex;flex-direction:column;justify-content:flex-end;font-size:12px;box-shadow:var(--shadow)}
+.role b{font-size:14px;display:block}.role em{font-style:normal;opacity:.85}
+
+/* components */
+.comps{column-count:3;column-gap:22px}
+.comps>*{break-inside:avoid;margin-bottom:22px}
+@media(max-width:980px){.comps{column-count:2}}@media(max-width:640px){.comps{column-count:1}}
+.stack{display:grid;gap:10px}
+.btn{font:inherit;font-weight:700;font-size:15px;border:0;border-radius:99px;padding:13px 22px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .12s}
+.btn:hover{transform:translateY(-1px)}
+.btn.cta{background:var(--cta);color:var(--on-cta)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--cta-line)}
+.btn.soft{background:var(--soft);color:var(--ink)}
+.btn.sm{padding:8px 16px;font-size:13px}
+.btn svg{width:18px;height:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border-radius:99px;padding:6px 13px;font-size:13px;font-weight:700;background:var(--chip);color:var(--chip-fg)}
+.chip.on{background:var(--chip-on);color:var(--chip-on-fg)}
+.tabbar{display:flex;justify-content:space-between;background:var(--glass);border:var(--glass-bd);border-radius:99px;padding:8px;box-shadow:var(--shadow)}
+.tabbar button{flex:1;border:0;background:transparent;display:grid;gap:3px;justify-items:center;padding:7px 2px;border-radius:99px;font:inherit;font-size:11px;font-weight:700;color:var(--ink2)}
+.tabbar .m{width:36px;--fill:currentColor}
+.tabbar button.on{background:var(--tab-on);color:var(--tab-on-fg)}
+.tabbar button.rs{background:var(--cta);color:var(--on-cta);margin-top:-16px;box-shadow:0 8px 18px rgba(68,48,85,.3)}
+.input{display:flex;align-items:center;gap:10px;background:var(--field);border:1px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--ink2)}
+.input svg{width:18px;height:18px;flex:none}
+.field label{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);margin-bottom:6px}
+.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}
+.avs{display:flex}.avs .av{width:30px;height:30px;font-size:11px;margin-left:-8px;border:2px solid var(--canvas)}.avs .av:first-child{margin-left:0}
+.row{display:flex;gap:12px;align-items:center}
+.event .hd{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.tile{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:var(--tile);flex:none}
+.tile .m{width:40px;--fill:var(--tile-fg)}
+.event .ft{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.glowy{background:var(--sunshine);color:var(--midnight);border-radius:24px;padding:20px;box-shadow:var(--glow-y)}
+.glowl{background:var(--lilac);color:var(--midnight);border-radius:24px;padding:20px;box-shadow:var(--glow-l)}
+.card.glowy{background:var(--sunshine);box-shadow:var(--glow-y);border:0}
+.grad{background:linear-gradient(120deg,var(--lipstick),var(--sunshine));color:var(--midnight)}
+.next{position:relative;overflow:hidden}
+.next .deco{position:absolute;right:-14px;top:-10px;width:92px;transform:rotate(10deg);--fill:var(--midnight);opacity:.85}
+.bub{max-width:84%;padding:10px 14px;border-radius:20px;font-size:14px;line-height:1.4}
+.bub.in{background:var(--in-bg);color:var(--in-fg);border-bottom-left-radius:4px;justify-self:start}
+.bub.out{background:var(--out-bg);color:var(--out-fg);border-bottom-right-radius:4px;justify-self:end}
+.chat{display:grid;gap:8px}
+.cal .mo{display:flex;justify-content:space-between;margin-bottom:8px}
+.cal .gr{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;font-size:13px}
+.cal .gr b{font-size:11px;color:var(--ink2);padding:4px 0}
+.cal .gr i{font-style:normal;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;position:relative}
+.cal .gr i.dim{opacity:.4}
+.cal .gr i.ev::after{content:"";position:absolute;bottom:3px;width:4px;height:4px;border-radius:50%;background:var(--lipstick)}
+.cal .gr i.today{box-shadow:inset 0 0 0 1.5px var(--h-color);font-weight:800}
+.cal .gr i.sel{background:var(--sunshine);color:var(--midnight);font-weight:800}
+.toast{display:flex;gap:12px;align-items:flex-start;border-radius:20px;padding:14px;background:var(--petal);color:var(--midnight);box-shadow:var(--shadow)}
+.toast .m{width:44px;flex:none;--fill:var(--red)}
+.toast b{display:block;font-size:14px}.toast span{font-size:13px}
+.spark{display:inline-grid;place-items:center;font-weight:800;line-height:1;text-align:center;transform:rotate(var(--r))}
+.s1{width:88px;height:88px;border-radius:50%;background:var(--lipstick);color:var(--midnight);font-size:13px;padding:8px}
+.s2{padding:10px 16px;border-radius:99px;background:var(--sunshine);color:var(--midnight);font-style:italic;font-size:15px}
+.s3{width:80px;height:80px;border-radius:18px;background:var(--lilac);color:var(--midnight);font-size:12px;padding:8px}
+.slider .lab{display:flex;justify-content:space-between;font-weight:700;font-size:13px;margin-bottom:12px}
+.slider .tr{height:8px;border-radius:99px;background:var(--line);position:relative}
+.slider .fl{position:absolute;inset:0 38% 0 0;background:var(--cta);border-radius:99px}
+.slider .th{position:absolute;left:62%;top:50%;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:var(--sunshine);border:4px solid var(--canvas);box-shadow:0 0 0 2px var(--cta)}
+
+/* signature: Home */
+.hs-label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--ink2);margin-bottom:12px}
+.hs{display:grid;grid-template-columns:172px minmax(0,1fr) 232px;gap:20px;padding:22px;border-radius:30px;background:var(--glass);border:var(--glass-bd);box-shadow:var(--shadow);align-items:start}
+@media(max-width:940px){.hs{grid-template-columns:1fr}}
+.hs-left{display:grid;gap:18px;position:sticky;top:64px}
+.hs-logo{--fill:var(--logo);width:92px}
+.hs-nav{display:grid;gap:4px}
+.hs-nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;font-weight:700;font-size:14px;color:var(--ink)}
+.hs-nav a .m{width:30px;--fill:currentColor}
+.hs-nav a.on{background:var(--tab-on);color:var(--tab-on-fg)}
+.hs-main,.hs-right{display:grid;gap:14px;min-width:0}
+.hs-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.card{background:var(--glass);border:var(--glass-bd);border-radius:24px;box-shadow:var(--shadow);padding:16px;backdrop-filter:blur(14px)}
+.card .h2{margin:6px 0 2px}
+.media{border-radius:18px;padding:28px 18px;margin:10px 0 0}
+.media .h2{color:var(--midnight);font-size:26px;margin:0 0 4px}
+.media span{font-size:13px;opacity:.85}
+.convo{background:var(--sunshine);color:var(--midnight);box-shadow:var(--glow-y);border:0}
+.convo .eyebrow{color:var(--midnight);opacity:.75}
+.convo .h2{color:var(--midnight);font-size:26px;margin:8px 0 12px}
+.convo .input{background:rgba(255,255,255,.55);border:0;color:var(--midnight)}
+.appcard{background:var(--lilac);color:var(--midnight);box-shadow:var(--glow-l);border:0}
+.appcard .eyebrow,.appcard .sm{color:var(--midnight);opacity:.8}
+.appcard .btn.cta{background:var(--midnight);color:var(--sand)}
+.hs .react{margin-top:12px}
+
+/* phones */
+.phones{display:flex;gap:26px;flex-wrap:wrap;align-items:flex-start}
+.phone{width:296px;border:9px solid var(--phone-bd);border-radius:44px;padding:32px 14px 90px;position:relative;overflow:hidden;box-shadow:0 30px 60px rgba(68,48,85,.24);background:var(--phone-bg);color:var(--ink);min-height:560px}
+.phone::before{content:"";position:absolute;top:8px;left:50%;width:76px;height:20px;margin-left:-38px;border-radius:99px;background:var(--phone-bd)}
+.phone .sb{position:absolute;top:10px;left:22px;right:22px;display:flex;justify-content:space-between;font-size:11px;font-weight:800}
+.phone .card{padding:12px;border-radius:20px;margin-bottom:10px}
+.phone .tabbar{position:absolute;left:10px;right:10px;bottom:10px;padding:6px}
+.phone .tabbar .m{width:30px}
+.tabbar .navic{width:22px;height:22px}.phone .tabbar button{font-size:10px;padding:6px 0}
+.ph-head{display:flex;justify-content:space-between;align-items:center;margin:6px 0 10px}
+.phone .h1{font-size:34px;margin:4px 0 6px}
+.phone p.sm{margin-bottom:10px}
+.band{border-radius:20px;padding:12px;margin-bottom:10px}
+.crisis{border-left:4px solid var(--red);border-radius:6px 18px 18px 6px;padding:10px 12px;margin-bottom:10px;font-size:12px;background:var(--glass)}
+.notes{max-width:420px;font-size:14px}
+.notes ul{padding-left:18px;margin:8px 0 0;display:grid;gap:6px}
+.todo{margin-top:56px;padding:26px 0 8px}
+.todo .card{max-width:860px}
+.todo li{margin:6px 0}
+.foot{padding:30px 0 50px;font-size:13px;opacity:.7;text-align:center}
+
+
+.strandmedia{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.bigicon{width:104px;--fill:var(--midnight);flex:none;transform:rotate(-6deg)}
+.chip.sc{display:inline-flex;align-items:center;gap:6px}
+.chip.sc .m{width:22px;--fill:currentColor;display:inline-block}
+.toast .tick{width:34px;height:34px;border-radius:50%;background:var(--red);color:var(--sand);display:grid;place-items:center;font-weight:800;flex:none}
+.phone .tabbar{gap:2px;padding:6px 8px}
+.phone .tabbar button{padding:12px 0;font-size:10.5px;min-width:0}
+.phone .tabbar button.rs{flex:0 0 54px;border-radius:99px;margin:-14px 4px 0}
+.phone .tabbar button.rs{padding:15px 0;margin-top:-14px}
+.strands{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px}
+.strand{text-align:center;font-weight:800;font-size:13px}
+.strand .ic{width:100%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;margin-bottom:8px}
+.strand .ic .m{width:62%}
+.dont{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px}
+@media(max-width:700px){.dont{grid-template-columns:1fr}}
+.do,.nodo{border-radius:18px;padding:14px;font-size:13px}
+.do{background:rgba(120,200,140,.18)}.nodo{background:rgba(211,49,65,.12)}
+.do b,.nodo b{display:block;margin-bottom:8px;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+/* imagery */
+.stk{display:inline-block;line-height:0}
+.stk img{width:100%;height:auto;display:block;filter:drop-shadow(0 5px 8px rgba(68,48,85,.25))}
+.stk .retro{font-family:"Caprasimo",serif;font-weight:400}
+.mstk{position:absolute;transform:rotate(var(--r,0deg));z-index:2;pointer-events:none}
+.card,.media,.phone,.convo{position:relative}
+.fav{display:inline-block;border-radius:50%;overflow:hidden;flex:none;line-height:0}
+.fav svg{width:100%;height:100%;display:block}
+.fav .stk,.fav>svg{width:100%}
+.media{overflow:visible}
+.rail-stk{position:relative;height:240px;margin-top:8px}
+.rail-stk .stk{position:absolute;transform:rotate(var(--r,0deg));transition:transform .2s}
+.rail-stk .stk:hover{transform:rotate(var(--r,0deg)) scale(1.06)}
+.stkgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:center;justify-items:center}
+.stkgrid .stk{width:100%;max-width:96px;transform:rotate(var(--r,0deg))}
+.initials{display:flex;gap:12px;flex-wrap:wrap}
+.photos{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:12px;align-items:end}
+.ph{background:linear-gradient(160deg,var(--petal),var(--lilac));display:grid;place-items:center;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:rgba(68,48,85,.55);text-align:center;position:relative}
+.mode-night .ph{background:linear-gradient(160deg,rgba(237,121,185,.5),rgba(224,206,251,.4));color:rgba(245,237,226,.7)}
+.ph.arch{aspect-ratio:3/4;border-radius:999px 999px 20px 20px}
+.ph.circle{aspect-ratio:1;border-radius:50%}
+.ph.blob{aspect-ratio:1;border-radius:62% 38% 55% 45%/48% 58% 42% 52%}
+.ph.polaroid{aspect-ratio:4/5;border-radius:10px;border:8px solid #FBF7F0;border-bottom-width:22px;transform:rotate(-4deg);box-shadow:var(--shadow)}
+.eventhero{display:grid;grid-template-columns:200px 1fr;gap:26px;align-items:center}
+@media(max-width:700px){.eventhero{grid-template-columns:1fr}}
+.eventhero .ph{width:100%}
+.empties{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.empties{grid-template-columns:1fr}}
+.empty{text-align:center;padding:22px 16px}
+</style>
+</head>
+<body>
+
+<nav class="top"><div class="m logo" role="img" aria-label="Club MFT"></div><strong>UI kit · proposal</strong><span class="sp"></span><a href="#recipe">Proposal</a><a href="#ask">Decisions</a><a href="#day">Nap time</a><a href="#bedtime">Bedtime</a><a href="#confirm">To confirm</a><a href="#appendix">Appendix</a></nav>
+
+<header class="intro" id="recipe"><div class="wrap">
+  <div class="kick">December 2026 · A proposal for Elizabeth and Sarah</div>
+  <h1>One kit, two moods.</h1>
+  <p class="lede">I'm proposing one look for the CLUB MFT member experience: soft, warm and calm, with a single button color so a mom always knows what to tap next. It comes in two modes, Nap time and Bedtime, which is the same kit after dark.</p>
+
+  <div class="pgrid">
+    <div class="pcard"><small>Where this fits</small><b>The structure is set. This is the look.</b><span>The MX Design Sprint settled what lives where. This page shows how those same screens could look and feel.</span><a class="plink" href="../02_UX/2026-1219_v2-Sitemap+Wireframes/index.html">See the MX Design Sprint &rarr;</a></div>
+    <div class="pcard"><small>The problem it answers</small><b>"Too much, too fast."</b><span>Your beta members say the site is overwhelming and hard on a phone. One button color, quiet cards and no clutter give each screen one obvious next step.</span></div>
+    <div class="pcard"><small>What I explored</small><b>Several directions, one recommendation</b><span>This kit takes the best parts of each option I tried and combines them. The options are still there if you want to compare.</span><a class="plink" href="ui-kit-directions.html">See the options &rarr;</a></div>
+  </div>
+
+  <div class="ask" id="ask">
+    <div class="kick" style="color:var(--midnight)">What I need from you</div>
+    <h2>Three decisions</h2>
+    <ol>
+      <li><b>The direction.</b> Does this feel like CLUB MFT? Scroll Nap time for the signature screens: Home on desktop, then Today, Practice and Reset on mobile.</li>
+      <li><b>Bedtime.</b> Do you want a dark mode at all? If so, its buttons are Lilac, because a midnight button disappears on a midnight card. I can use Sand instead.</li>
+      <li><b>The serif.</b> Are you happy with the retro headline font used only on the biggest headlines and nowhere else?</li>
+    </ol>
+    <p class="small-note">Smaller details are listed under <a href="#confirm">To confirm</a> at the bottom. Screens use made-up names and posts.</p>
+  </div>
+
+  <p class="howto"><b>How to read this page:</b> the decisions above, then <a href="#day">Nap time</a>, the same screens in <a href="#bedtime">Bedtime</a>, then <a href="#confirm">what I still need to confirm</a>, and last, <a href="#appendix">the appendix</a> with the recipe and rules behind the kit.</p>
+</div></header>
+
+<div id="mount"></div>
+
+<script>
+
+const stk=(n,cls='',style='')=>`<span class="stk ${cls}" style="${style}"><img src="stickers/${n}.svg" alt=""></span>`;
+/* ---------- builders ---------- */
+const chips=(l,on=0)=>'<div class="chips">'+l.map((c,i)=>`<span class="chip${i===on?' on':''}">${c}</span>`).join('')+'</div>';
+const react=(...r)=>'<div class="chips react">'+r.map(x=>`<span class="chip">${x}</span>`).join('')+'</div>';
+const INI={E:'ES',M:'MR',MR:'MR',S:'SM',J:'JA',A:'AB',T:'TC'};
+const AVC={E:['sunshine','midnight'],M:['petal','red'],MR:['petal','red'],S:['lilac','midnight'],J:['lipstick','midnight'],A:['petal','red'],T:['lilac','midnight'],'10':['sunshine','midnight']};
+const av=(t,c,sz)=>{const x=sz||42,[bg,fg]=AVC[t]||['petal','red'];return `<div class="av" style="background:var(--${bg});color:var(--${fg});width:${x}px;height:${x}px;font-size:${Math.round(x*.36)}px">${INI[t]||t}</div>`};
+const post=(who,i,c,meta,body,r)=>`<div class="card"><div class="row">${av(i,c)}<div><b>${who}</b><div class="sm">${meta}</div></div></div><p style="margin-top:10px">${body}</p>${react(...r)}</div>`;
+const gsvg='<svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.5 12.2c0-.8-.1-1.5-.2-2.2H12v4.3h5.9a5 5 0 0 1-2.2 3.3v2.7h3.5c2.1-1.9 3.3-4.7 3.3-8.1z"/><path fill="#34A853" d="M12 23c3 0 5.4-1 7.2-2.7l-3.5-2.7c-1 .7-2.2 1-3.7 1-2.8 0-5.2-1.9-6-4.5H2.4v2.8A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M6 14.1a6.6 6.6 0 0 1 0-4.2V7.1H2.4a11 11 0 0 0 0 9.8z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3 .6 4.2 1.6l3.1-3.1A11 11 0 0 0 2.4 7.1L6 9.9c.8-2.6 3.2-4.5 6-4.5z"/></svg>';
+const msg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
+function cal(){let c='<b>S</b><b>M</b><b>T</b><b>W</b><b>T</b><b>F</b><b>S</b><i class="dim">29</i><i class="dim">30</i>';for(let d=1;d<=31;d++){const k=[];if([5,12,19,22].includes(d))k.push('ev');if(d===18)k.push('today');if(d===19)k.push('sel');c+=`<i class="${k.join(' ')}">${d}</i>`}return c}
+const dial=(rows)=>rows.map(([n,w,c])=>`<div class="mrow"><span>${n}</span><i style="--w:${w}%;--c:${c}"></i></div>`).join('');
+const role=(n,r,hex,fg,extra='')=>`<div class="role" style="background:${hex};color:${fg};${extra}"><b>${n}</b><em>${r}</em><em>${hex}</em></div>`;
+const NAVI={Today:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>',Practice:'<circle cx="12" cy="12" r="9"/><path d="M10 8.4l5.6 3.6-5.6 3.6z"/>',Connect:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.4 2.7-6 6-6s6 2.6 6 6"/><circle cx="17.2" cy="9" r="2.6"/><path d="M16.6 14.2c2.7.2 4.4 2.3 4.4 5.8"/>',Gather:'<rect x="3.5" y="5" width="17" height="15" rx="3.5"/><path d="M3.5 10.2h17M8 3v4M16 3v4"/>',Reset:'<path d="M12 3c.9 3.6 5.2 5.6 5.2 10a5.2 5.2 0 0 1-10.4 0c0-2.1 1-3.4 2.1-4.4.2 1.5.9 2.3 1.7 2.8C10.2 8.7 10.6 5.9 12 3z"/>'};
+const navIc=n=>`<svg class="navic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NAVI[n]}</svg>`;
+const nav5=(on)=>`<div class="tabbar">${['Today','Practice','Connect','Gather','Reset'].map(n=>`<button class="${n===on?'on':''}">${navIc(n)}${n}</button>`).join('')}</div>`;
+
+function board(mode){
+  const night=mode==='night';
+  const title=night?'Bedtime':'Nap time';
+  const roles=night?
+   [role('Deep midnight','Canvas (derived)','#2D1F3C','#F5EDE2','box-shadow:inset 0 0 0 1px rgba(224,206,251,.3)'),role('Midnight','Frosted cards','#443055','#F5EDE2','box-shadow:inset 0 0 0 1px rgba(224,206,251,.3)'),role('Lilac','CTAs, selected','#E0CEFB','#443055'),role('Lipstick','Glow, outgoing','#ED79B9','#443055'),role('Sunshine','Glow card, H1/H2','#F4B84F','#443055'),role('Sand','Text','#F5EDE2','#443055'),role('Red','Alerts only','#D33141','#F5EDE2')].join(''):
+   [role('Sand','Canvas','#F5EDE2','#443055','box-shadow:inset 0 0 0 1px rgba(68,48,85,.15)'),role('Paper tint','Frosted cards (derived)','#FBF7F0','#443055','box-shadow:inset 0 0 0 1px rgba(68,48,85,.15)'),role('Midnight','Every CTA, text','#443055','#F5EDE2'),role('Red','H1/H2, logo, accents','#D33141','#F5EDE2'),role('Sunshine','Glow card','#F4B84F','#443055'),role('Lilac','Glow card, chat','#E0CEFB','#443055'),role('Petal + Lipstick','Gradient, icon circles','linear-gradient(120deg,#F7D1E8,#ED79B9)','#443055')].join('');
+  const dl=night?dial([['Deep midnight',52,'#2D1F3C'],['Midnight',22,'#443055'],['Lilac',9,'#E0CEFB'],['Lipstick',8,'#ED79B9'],['Sunshine',7,'#F4B84F'],['Sand',2,'#F5EDE2']]):dial([['Sand',50,'#F5EDE2'],['Gradient glow',20,'#ED79B9'],['Midnight',14,'#443055'],['Sunshine',7,'#F4B84F'],['Lilac',6,'#E0CEFB'],['Red',3,'#D33141']]);
+
+  return `<section class="board mode-${mode}" id="${night?'bedtime':'day'}"><div class="wrap">
+  <div class="head"><div><div class="eyebrow">${night?'Dark mode':'Light mode'}</div><h2 class="h1">${title}</h2>
+   <p style="font-size:18px;max-width:520px">${night?'The same kit after the baby is asleep. Deep midnight takes the room, the glow turns into a nightlight, and buttons flip to Lilac because a dark purple button would vanish on a dark purple card.':'Warm sand under a blurry sunrise gradient, frosted cards floating on top, and one dark purple button per card. Red is the logo and the big headlines, not the buttons.'}</p></div>
+   <div class="modes" aria-label="Color share">${dl}</div></div>
+
+  <div class="sec"><h3 class="h2">Typography</h3><p class="n">Red Hat Display does nearly everything. Caprasimo (the retro serif from Hot Mom Summer) appears only at H1 and H2 so it stays a loud, joyful moment instead of wallpaper.</p>
+   <div class="two"><div class="g"><span class="cap">Display · Caprasimo, H1 and H2 only</span><div class="h1" style="font-size:96px;line-height:.9">Aa</div><div class="h2" style="margin-top:10px;font-size:32px">It goes so fast.</div><p style="margin-top:12px">Red Hat Display for everything else. Moms deserve joy, identity, connection and mental-health support that doesn't create more work for them.</p></div>
+   <div class="g scale"><span class="cap" style="margin:0">Scale</span>
+    <div><small>H1</small><span class="h1" style="font-size:44px">Find your people</span></div>
+    <div><small>H2</small><span class="h2">Stroller Strut &amp; Stretch</span></div>
+    <div><small>H3</small><span class="h3">Club Night</span></div>
+    <div><small>Voice</small><span class="voice">No goals. No catching up. Just start where you are.</span></div>
+    <div><small>Body</small><span>Bring the baby, a coffee, and whatever mood you're in.</span></div>
+    <div><small>Label</small><span class="eyebrow" style="color:var(--ink)">Coming up · Wednesdays 7:30pm MT</span></div></div></div></div>
+
+  <div class="sec"><h3 class="h2">Color roles</h3><p class="n">${night?'Red nearly disappears: it fails contrast on midnight, so it is reserved for alerts. Headlines move from Red to Sunshine for the same reason.':'The buttons stop being red. Midnight owns every call to action, and Red keeps the logo, the headlines and tiny accents like today\'s date.'}</p><div class="roles">${roles}</div></div>
+
+  <div class="sec"><h3 class="h2">Imagery &amp; illustration</h3><p class="n">The kit leans on the brand's own sticker sheet as its illustration system, scattered in the margins like a trapper keeper rather than placed in cards. Members are initial circles, and photography is reserved for real moments, cropped into brand shapes.</p>
+   <div class="two">
+    <div class="g"><span class="cap">Stickers · the illustration system</span>
+     <div class="stkgrid">${['hot-mom-summer|-6deg','you-re-not-behind|5deg','mom-joy-sunshine|-4deg','kitchen-dance-floor-is-open|6deg','cry-when-the-baby-cries|-5deg','in-my-matrescence-era|4deg','scallop-flower-red|-8deg','smiley-sunshine|7deg','good-mom-petal|-3deg','heart-running-lilac|6deg','it-takes-a-village-circle-petal|-6deg','the-laundry-can-wait-circle-sunshine|5deg'].map(x=>{const [n,r]=x.split('|');return stk(n,'',`--r:${r}`)}).join('')}</div>
+     <p class="sm" style="margin-top:14px">Tilt −8° to +8° and pile three together, overlapping like a trapper keeper: left rail, empty states, page headers, loading screens. Never inside a card, never over text or a button. Slogans stay Caprasimo because they are headlines too.</p></div>
+    <div class="g"><span class="cap">Member avatars</span>
+     <div class="initials">${['J','M','S','E','A','T'].map(k=>av(k,0,52)).join('')}</div>
+     <div class="row" style="margin:14px 0 4px"><div class="avs">${av('A',0)}${av('S',0)}${av('T',0)}</div><span class="sm">+ 18 moms</span></div>
+     <p class="sm" style="margin:10px 0 18px">A circle with first and last initials, in Red Hat Display bold. Each member gets one palette tint and keeps it. Midnight letters on every tint; Red only on Petal.</p>
+     <span class="cap">Photo slots · crop shapes</span>
+     <div class="photos"><div class="ph arch">Photo</div><div class="ph circle">Photo</div><div class="ph blob">Photo</div><div class="ph polaroid">Photo</div></div>
+     <p class="sm" style="margin-top:12px">Candid, warm, a little messy: members at Club Night, strollers at the park. Never stock smiles.</p></div>
+   </div>
+   <div class="two" style="margin-top:22px">
+    <div class="g"><span class="cap">Event hero</span><div class="eventhero"><div style="position:relative"><div class="ph arch">Event photo</div></div>
+     <div><span class="eyebrow">Sat, Dec 19 · 9:00 am</span><h2 class="h1" style="font-size:40px;margin:6px 0 10px">Stroller Strut</h2><p class="sm" style="margin-bottom:14px">Bring the baby, a coffee, and whatever mood you're in.</p><button class="btn cta">RSVP</button></div></div></div>
+    <div class="g"><span class="cap">Empty states</span><div class="empties">
+     <div class="empty">${stk('smiley-sunshine','','width:64px;transform:rotate(-6deg)')}<h4 class="h3" style="margin-top:10px">Nothing saved yet</h4><p class="sm">Practices you save show up here.</p></div>
+     <div class="empty">${stk('feelin-myself-lilac','','width:140px;transform:rotate(-3deg)')}<h4 class="h3" style="margin-top:10px">No messages yet</h4><p class="sm">Say hi to a mom nearby.</p></div></div></div>
+   </div>
+   <div class="g" style="margin-top:22px"><span class="cap">Strand icons · only for the five strands</span>
+    <div class="strands">${[['feel','Feel','petal','red'],['move','Move','sunshine','midnight'],['play','Play','lilac','midnight'],['learn','Learn','lipstick','midnight'],['together','Together','petal','red']].map(([k,n,bg,fg])=>`<div class="strand"><div class="ic" style="background:var(--${bg})"><div class="m i-${k}" style="--fill:var(--${fg})"></div></div>${n}</div>`).join('')}</div>
+    <div class="dont"><div class="do"><b>Use for</b>A practice, event, group or playlist that belongs to a strand: Get Grounded with MB wears the Move heart, Glitter &amp; Glue wears the Play dice, strand filters carry their own icon.</div><div class="nodo"><b>Never for</b>Buttons, toasts or decoration. Navigation has its own simple line icons, and stickers handle the fun in the margins.</div></div></div>
+   </div>
+
+  <div class="sec"><h3 class="h2">Components</h3><p class="n">Frosted glass cards, 24px corners, shadows doing the separating. Pills for buttons.</p>
+   <div class="comps">
+    <div class="g"><span class="cap">Buttons</span><div class="stack"><button class="btn cta">Let's go</button><button class="btn ghost">Not now</button><button class="btn soft">Save for later</button><button class="btn ghost">${gsvg}Sign up with Google</button></div></div>
+    <div class="g"><span class="cap">Strand tabs · the five icons</span><div class="tabbar" style="box-shadow:none;background:transparent;border:0;padding:0"><button class="on"><div class="m i-feel"></div>Feel</button><button><div class="m i-move"></div>Move</button><button><div class="m i-play"></div>Play</button><button><div class="m i-learn"></div>Learn</button><button><div class="m i-together"></div>Together</button></div></div>
+    <div class="glowl next"><div class="m i-play deco"></div><div class="eyebrow" style="color:var(--midnight)">Up next · tomorrow 10:00</div><h4 class="h2" style="color:var(--midnight);margin:6px 0 10px">Glitter &amp; Glue Playdate</h4><div class="row" style="justify-content:space-between;align-items:flex-end;font-size:13px"><span>Maple Park pavilion<br>6 moms going</span><button class="btn cta sm" style="background:var(--midnight);color:var(--sand)">I'm in</button></div></div>
+    <div class="g event"><div class="hd"><div class="tile"><div class="m i-move"></div></div><div><h4 class="h3">Stroller Strut</h4><div class="sm">Sat, Dec 19 · 9:00 am · 1.2 mi</div></div></div>${chips(['Move','Babies 0–12 mo','Free'])}<div class="ft"><span class="sm"><b style="color:${night?'var(--sunshine)':'var(--red)'}">4 spots</b> left of 12</span><button class="btn cta sm">RSVP</button></div></div>
+    <div class="g cal"><span class="cap">Calendar</span><div class="mo"><span class="h3">December 2026</span><span class="sm">‹ &nbsp;›</span></div><div class="gr">${cal()}</div></div>
+    <div class="g slider"><span class="cap">Filters</span><div class="lab"><span>Distance from you</span><span>4 mi</span></div><div class="tr"><div class="fl"></div><div class="th"></div></div><div style="height:20px"></div>${chips(['Today','This weekend','Evenings','Virtual'])}</div>
+    <div class="g"><span class="cap">Fields</span><div class="stack"><div class="field"><label>Search</label><div class="input">${msg}<span>Events, groups, moms…</span></div></div><div class="field"><label>Your name</label><div class="input" style="color:var(--ink)">Jordan</div><div class="sm" style="margin-top:6px">Just a first name is fine.</div></div></div></div>
+    <div class="g"><span class="cap">Chat</span><div class="chat"><div class="bub in">Anyone else running on iced coffee and spite? Stroller Strut tomorrow?</div><div class="bub out">Yes. I'll bring the good snacks.</div><div class="bub in">You're an angel. Save me a spot 💛</div></div></div>
+    <div class="g"><span class="cap">Mom friends nearby</span><div class="stack" style="gap:14px"><div class="row">${av('MR','petal')}<div style="flex:1"><b>Maya R.</b><div class="sm">Baby 7 mo · 0.8 mi</div></div><button class="btn cta sm">Say hi</button></div><div class="row"><div class="avs">${av('A','petal')}${av('S','sunshine')}${av('T','lilac')}</div><div><b>Tuesday Together</b><div class="sm">+ 18 moms · meets weekly</div></div></div></div></div>
+    <div class="toast"><div class="tick">✓</div><div><b>You're on the list</b><span>Stroller Strut, Sat 9:00 am. We'll nudge you the night before.</span></div></div>
+    <div class="g"><span class="cap">Stickers</span><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">${stk('you-re-not-behind','','width:104px;--r:-6deg;transform:rotate(-6deg)')}${stk('cry-when-the-baby-cries','','width:84px;transform:rotate(3deg)')}${stk('kitchen-dance-floor-is-open','','width:104px;transform:rotate(5deg)')}</div></div></div>
+   </div></div>
+
+  <div class="sec"><h3 class="h2">Signature screens</h3><p class="n">Built from the v2 wireframes: the member Home on desktop, then Today, Practice and Reset on mobile. The structure is the wireframe's. Only the look is new.</p>
+   <div class="hs-label">Desktop · Home</div>
+   <div class="hs">
+    <div class="hs-bar"><div class="m logo hs-logo"></div>${av('J','petal',38)}</div>
+    <div class="hs-grid">
+    <aside class="hs-left">
+     <nav class="hs-nav"><a class="on">Home</a><a>Practice</a><a>Connect</a><a>Gather</a><a>Reset</a></nav>
+     <div class="rail-stk" aria-hidden="true">${night?`${stk('it-takes-a-village-circle-petal','','left:10px;top:0;width:128px;--r:-4deg')}${stk('bouncing-forward-lilac','','left:-8px;top:108px;width:104px;--r:-6deg')}${stk('mom-joy-sunshine','','left:78px;top:92px;width:96px;--r:8deg')}`:`${stk('in-my-matrescence-era','','left:-4px;top:34px;width:150px;--r:-6deg')}${stk('daisy-lipstick','','left:86px;top:0;width:66px;--r:12deg')}${stk('the-laundry-can-wait-circle-midnight','','left:56px;top:112px;width:108px;--r:6deg')}`}</div></aside>
+    <main class="hs-main">
+     <div class="card"><span class="eyebrow">Week 3 · Dec 14–20</span><h1 class="h1" style="font-size:34px;margin:6px 0 14px">Jenna, find your feet</h1>
+      <div class="row" style="justify-content:space-between"><span class="eyebrow">Thursday · Today · Move</span><div class="row" style="gap:6px"><button class="btn ghost sm">‹</button><button class="btn ghost sm">›</button></div></div>
+      <div class="vid wide"><img src="img/grounded-with-mb.jpg" alt="MB kneeling on a mat in a bright studio"><span class="play">▶</span><div class="badge" title="Move"><div class="m i-move"></div></div></div><h3 class="h2" style="margin:12px 0 2px">Get Grounded with MB</h3><span class="sm">Move · Week 1: Arrive</span>
+      <div class="row" style="justify-content:space-between;margin-top:12px;flex-wrap:wrap">${chips(['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],3)}<button class="btn cta sm">Open</button></div>
+      <p class="sm" style="margin-top:14px">Take what fits today. New practices open every Sunday, and everything waits in your replay library, so there's nothing to catch up on.</p></div>
+     ${post('Elizabeth + Sarah','E','sunshine','Pinned · Beta welcome',"Use the club as much or as little as feels doable, then tell us what's working and what isn't.",['Rock on','Share feedback'])}
+     <div class="card convo"><span class="eyebrow">This month · Rooted</span><h3 class="h2">Rooted</h3><p class="sm" style="margin-bottom:12px">Slow practices that root you into your body.</p><div class="vid wide"><img src="img/rooting-with-elizabeth.jpg" alt="Elizabeth introducing the Rooting teaching" style="object-position:50% 22%"><span class="play">▶</span></div><button class="btn cta sm" style="margin-top:12px">▶ Watch Elizabeth's teaching</button>
+      <div class="kitlabel"><b>Your Rooting kit</b><span>See the whole kit →</span></div>
+      <div class="kit"><div>Feelin' Journal</div><div>Soundtrack</div><div>Conversation Cards</div><div>Rooting card</div></div></div>
+     <div class="card"><span class="eyebrow">Your community</span>
+      <div class="row" style="margin:10px 0 12px"><div class="avs">${av('A',0)}${av('S',0)}${av('T',0)}${av('M',0)}</div><b>12 moms around today</b></div>
+      <div class="row" style="align-items:flex-start">${av('S','lilac')}<div><b>Sample Member</b><div class="sm">Denver · 2h</div><p style="margin:6px 0 8px">Hid in the pantry and did the 4-6 breath. Ate three crackers. Counting it.</p><button class="btn ghost sm">Reply</button></div></div></div>
+     <div class="card row">${av('10','sunshine')}<div style="flex:1"><b>10 Minutes Today</b><div class="sm">Someone has ten minutes free. Practice together?</div></div><button class="btn cta sm">I'm in</button></div>
+     <div style="text-align:center;padding:6px 0">${stk('the-laundry-can-wait-circle-sunshine','','width:96px;transform:rotate(-6deg)')}<p class="sm" style="margin-top:8px">You're caught up. Go be a person.</p></div>
+    </main>
+    <aside class="hs-right">
+     <div class="card"><span class="eyebrow">Wednesdays · 7:30pm MT</span><h4 class="h3" style="margin:6px 0 2px">Club Night</h4><div class="sm">9:30 ET · 8:30 CT · 6:30 PT</div><button class="btn cta sm" style="margin-top:12px;width:100%">Join live</button></div>
+     <div class="card"><span class="eyebrow">Coming up</span><p style="margin:6px 0 0;line-height:1.7"><b>Dec 14</b> · My Smart Friend: Ann Odom<br><b>Dec 30</b> · Monthly Breakdown<br><b>Jan 14</b> · Launch Party, Denver</p><div class="sm" style="margin-top:8px">See more events →</div></div>
+     <div class="card"><span class="eyebrow">December soundtrack</span><h4 class="h3" style="margin-top:6px">Rooting</h4><div class="sm">Open →</div></div>
+     <div class="card appcard"><span class="eyebrow">Companion app · idea</span><h4 class="h3" style="margin:6px 0 2px">CLUB MFT in your pocket</h4><div class="sm">Reset skills, today's practice and chat, one thumb away.</div><button class="btn cta sm" style="margin-top:12px;width:100%">Preview the app</button></div>
+    </aside>
+    </div>
+   </div>
+
+   <div class="hs-label" style="margin-top:36px">Mobile · Today, Practice, Reset</div>
+   <div class="phones">
+    <div class="phone"><div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+     <div class="ph-head"><div class="m logo" style="width:54px;--fill:var(--logo)"></div>${av('J',0,34)}</div>
+     <span class="eyebrow">Week 3 · Dec 14–20</span><h1 class="h1" style="font-size:25px;margin:4px 0 10px">Jenna, find your feet</h1>
+     <div class="card tall"><span class="eyebrow">Today · Thursday · Move</span><div class="vid"><img src="img/grounded-with-mb.jpg" alt="MB kneeling on a mat in a bright studio"><span class="play">▶</span><div class="badge" title="Move"><div class="m i-move"></div></div></div><h3 class="h2" style="font-size:19px;margin:10px 0 0">Get Grounded with MB</h3><span class="sm" style="margin-bottom:10px">Week 1: Arrive</span>
+      <div class="row" style="justify-content:space-between;margin-top:auto"><button class="btn ghost sm">‹</button><button class="btn cta sm">Open</button><button class="btn ghost sm">›</button></div><p class="sm" style="font-size:11.5px;margin:10px 0 0">Take what fits today. New practices open every Sunday, and everything waits in your replay library, so there's nothing to catch up on.</p></div>
+     <div class="card convo"><span class="eyebrow">This month · Rooted</span><h3 class="h2" style="font-size:20px;margin:4px 0 8px">Rooted</h3><div class="vid" style="aspect-ratio:16/7"><img src="img/rooting-with-elizabeth.jpg" alt="Elizabeth introducing the Rooting teaching" style="object-position:50% 20%"><span class="play">▶</span></div><button class="btn cta sm" style="width:100%;margin-top:10px">▶ Watch Elizabeth's teaching</button><div class="kitlabel"><b>Your Rooting kit</b><span>See all</span></div><div class="kit scroll"><div>Feelin' Journal</div><div>Soundtrack</div><div>Conversation Cards</div></div></div>
+     ${nav5('Today')}</div>
+
+    <div class="phone"><div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+     <div class="eyebrow" style="margin-top:8px">Five strands, one whole you</div><h1 class="h1">Practice</h1>
+     ${[['move','Move','Out of your head, into your body.','sunshine','midnight'],['feel','Feel','Use your feelings as fuel.','petal','red'],['play','Play','Joy with no agenda.','lilac','midnight'],['learn','Learn','Without the 3am Google rabbit hole.','lipstick','midnight'],['together','Together',"Let's get weird together.",'petal','red']].map(([k,nm,d,bg,fg])=>`<div class="sbtn"><div class="ic" style="background:var(--${bg})"><div class="m i-${k}" style="--fill:var(--${fg})"></div></div><div style="flex:1"><b>${nm}</b><span class="d">${d}</span></div><i>›</i></div>`).join('')}
+     <div class="sbtn"><div style="flex:1"><b>All classes</b><span class="d">Every practice in one place.</span></div><i>›</i></div>
+     ${nav5('Practice')}</div>
+
+    <div class="phone"><div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+     <div class="eyebrow" style="margin-top:8px">The Reset Button</div><h1 class="h1" style="font-size:27px">How hot is it in there?</h1><p class="sm">Drag to where you are right now. Two to three minutes, no judgment.</p>
+     <div class="crisis"><b>For hard moments, not emergencies.</b> In crisis, call or text 988, or call 911.</div>
+     <div class="card slider"><div class="lab"><span>1</span><span style="font-size:20px">6</span><span>10</span></div><div class="tr"><div class="fl" style="inset:0 44% 0 0"></div><div class="th" style="left:56%"></div></div></div>
+     <div class="card band glowy"><span class="eyebrow" style="color:var(--midnight)">6 out of 10 · Frayed</span><h3 class="h2" style="color:var(--midnight);font-size:19px;margin:4px 0 8px">Running on fumes and loose wires.</h3><div class="stack" style="gap:6px"><button class="btn cta sm" style="background:var(--midnight);color:var(--sand)">▶ Touched out · Palm Press</button><button class="btn cta sm" style="background:var(--midnight);color:var(--sand)">▶ Mental load · Brain Dump</button></div></div>
+     ${nav5('Reset')}</div>
+    </div>
+
+    <div class="notes g"><b>What this shows</b><ul><li>The same screens as the v2 wireframes, in the same order: this week first, one day at a time, then the monthly theme, then your community.</li><li>Caprasimo shows up only on H1s and H2s: the week title, the practice title and "Rooted".</li><li>Every action (Open, Watch, Join live, I'm in) is the same dark purple pill. ${night?'In Bedtime it flips to Lilac.':''}</li><li>The only glow is the monthly Rooted card; everything else is frosted glass over the gradient.</li><li>The five strand icons appear only on strand content: the Move heart on Get Grounded with MB and the five rows on Practice. Mobile tabs carry simple line icons that are separate from the strand art, with Reset as the last tab as in the wireframe.</li></ul></div>
+   </div></div>
+ </div></section>`;
+}
+document.getElementById('mount').innerHTML=board('day')+board('night')+`<section class="board mode-day todo" id="confirm" style="padding:56px 0"><div class="wrap"><h2 class="h2" style="margin-bottom:12px">To confirm</h2><div class="card"><ul style="margin:0;padding-left:20px"><li><b>Bedtime buttons are Lilac, not dark purple.</b> A midnight button on a midnight card disappears, so the dark mode inverts the rule: the lightest purple in the palette does the job. Say the word if you'd rather use Sand.</li><li><b>Two derived tints,</b> both not in the original seven: the paper tint behind frosted cards (#FBF7F0) and the deep midnight canvas for Bedtime (#2D1F3C).</li><li><b>Headlines turn Sunshine in Bedtime</b> because Red on midnight fails contrast.</li><li><b>Photography:</b> there are no photos in the project, so photo slots are placeholders.</li><li><b>Avatars</b> show first and last initials; the sample initials (JA, SM, MR and so on) are made up.</li><li><b>Selected tabs and chips</b> are now Sunshine in both modes, so purple stays reserved for buttons.</li><li><b>Navigation:</b> desktop is text only, as in the wireframe; the mobile tab bar gets five simple line icons (sun, play, people, calendar, flame) that are not the strand illustrations. The five strand icons appear only on strand content; the strand filter chips and strand tabs carry their own icons.</li><li><b>Fonts</b> load from Google Fonts. Caprasimo is embedded from your brand files.</li></ul></div></div></section><section class="board mode-day todo" id="appendix" style="padding:56px 0"><div class="wrap"><div class="kick">Appendix</div><h2 class="h2" style="margin-bottom:4px">The recipe and the rules</h2><p class="sm" style="margin-bottom:6px">For reference: what the kit is made of, and four rules that keep it consistent.</p>  <div class="kick" style="margin-top:24px">The recipe</div>
+  <div class="recipe" style="margin-top:12px">
+    <div class="ing"><small>Base</small><b>Baby Mobile</b><span>Soft floating cards, big gentle shadows, no borders, Red Hat Display for everything.</span></div>
+    <div class="ing"><small>Buttons</small><b>Dark purple CTAs</b><span>Every call to action is Midnight with Sand text. Red steps back to logo and small accents.</span></div>
+    <div class="ing"><small>Headlines</small><b>Hot Mom Summer serif</b><span>Caprasimo, only on H1s and H2s. Never on buttons, nav, labels or body.</span></div>
+    <div class="ing"><small>Texture</small><b>Morning Snuggles</b><span>Blurry petal, lipstick, sunshine and lilac glow behind frosted, translucent cards.</span></div>
+  </div>
+
+  <div class="kick" style="margin-top:34px">Four rules that keep it consistent</div>
+  <div class="rules" style="margin-top:12px">
+    <div class="rule"><b>Caprasimo rule</b>One H1 per screen, H2s for card and section titles. Everything smaller is Red Hat Display.</div>
+    <div class="rule"><b>CTA rule</b>One dark purple button per card. Secondary actions are outlined or soft, never colored.</div>
+    <div class="rule"><b>Imagery rule</b>Stickers are the illustration, piled up in the left rail and empty states, never inside cards. The five strand icons mark strand content only; the mobile tab bar has its own simple line icons. Members are initial circles; photos only when they are real.</div>
+    <div class="rule"><b>Glow rule</b>At most two glowing cards (sunshine or lilac) per screen. Everything else is frosted glass.</div>
+  </div>
+
+</div></section><div class="foot">Club MFT · UI kit proposal · working draft</div>`;
+</script>
+</body>
+</html>
